@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.7
+
+- Fixed `KSampler (Efficient)` / `KKR efficiency` cache missing prompt-weight changes:
+  conditioning hashes now include full per-entry metadata (`t5xxl_weights`, `t5xxl_ids`,
+  `attention_mask`, `pooled_output`, etc.), not only the main hidden-state tensor.
+- Changing an Anima prompt weight (e.g. `white latex kneehighs:1.2`) now invalidates the
+  cached latent and forces a new generation. Applied to both `efficiency-nodes-comfyui`
+  and the KKR `efficiency_port` copy.
+- `tensor_to_hash` also handles bf16 / non-contiguous / nested tensors robustly.
+
 ## 1.1.6
 
 - Fixed main-button circle/label misalignment: the SVG shape host is now absolutely positioned so the 6px viewBox padding is actually applied and the circle is centered on the label container.

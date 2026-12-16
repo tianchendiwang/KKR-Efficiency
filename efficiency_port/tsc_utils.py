@@ -93,12 +93,56 @@ def quick_resize(source_tensor: torch.Tensor, target_shape: tuple) -> torch.Tens
 # Create a function to compute the hash of a tensor
 import hashlib
 def tensor_to_hash(tensor):
-    byte_repr = tensor.cpu().numpy().tobytes()  # Convert tensor to bytes
+    if getattr(tensor, "is_nested", False):
+        digest = hashlib.sha256()
+        for part in tensor.unbind():
+            digest.update(tensor_to_hash(part).encode())
+        return digest.hexdigest()
     # Shape and dtype must be part of the hash: an all-zero latent keeps the
     # same bytes when its width/height are swapped, so a content-only hash
     # would incorrectly reuse the previous sampler result.
     shape_repr = f"{tuple(tensor.shape)}|{tensor.dtype}".encode()
+    contiguous = tensor.detach().cpu().contiguous()
+    try:
+        byte_repr = contiguous.numpy().tobytes()
+    except (TypeError, ValueError):
+        # bfloat16 / negative-stride views are not accepted by numpy directly
+        byte_repr = contiguous.float().numpy().tobytes()
     return hashlib.sha256(shape_repr + byte_repr).hexdigest()
+
+
+def conditioning_to_hash(conditioning):
+    """Hash conditioning tensors AND their metadata.
+
+    Anima stores prompt weights in ``t5xxl_weights`` and token ids in
+    ``t5xxl_ids``; these live in the per-entry extras dict, not in the main
+    hidden-state tensor. Hashing only ``conditioning[0][0]`` therefore misses
+    prompt-weight changes and causes KSampler (Efficient) to reuse the cached
+    latent instead of sampling again.
+    """
+    parts = []
+    for index, entry in enumerate(conditioning or []):
+        if isinstance(entry, (list, tuple)) and len(entry) >= 2:
+            tensor, extras = entry[0], entry[1]
+        else:
+            tensor, extras = entry, {}
+        parts.append(f"entry:{index}")
+        if torch.is_tensor(tensor):
+            parts.append(tensor_to_hash(tensor))
+        else:
+            parts.append(repr(tensor))
+        if isinstance(extras, dict):
+            for key in sorted(extras):
+                value = extras[key]
+                if torch.is_tensor(value):
+                    parts.append(f"{key}:{tensor_to_hash(value)}")
+                elif isinstance(value, (str, int, float, bool)) or value is None:
+                    parts.append(f"{key}:{value!r}")
+                elif isinstance(value, (list, tuple)) and all(
+                    isinstance(v, (str, int, float, bool)) or v is None for v in value
+                ):
+                    parts.append(f"{key}:{value!r}")
+    return hashlib.sha256("|".join(parts).encode("utf-8", "surrogatepass")).hexdigest()
 
 # Color coded messages functions
 MESSAGE_COLOR = "\033[36m"  # Cyan

@@ -526,10 +526,10 @@ class TSC_KSampler:
                 # ------------------------------------------------------------------------------------------------------
                 # Store run parameters as strings. Load previous stored samples if all parameters match.
                 latent_image_hash = tensor_to_hash(latent_image["samples"])
-                positive_hash = tensor_to_hash(positive[0][0])
-                negative_hash = tensor_to_hash(negative[0][0])
-                refiner_positive_hash = tensor_to_hash(refiner_positive[0][0]) if refiner_positive is not None else None
-                refiner_negative_hash = tensor_to_hash(refiner_negative[0][0]) if refiner_negative is not None else None
+                positive_hash = conditioning_to_hash(positive)
+                negative_hash = conditioning_to_hash(negative)
+                refiner_positive_hash = conditioning_to_hash(refiner_positive) if refiner_positive is not None else None
+                refiner_negative_hash = conditioning_to_hash(refiner_negative) if refiner_negative is not None else None
 
                 # Include motion_model, beta_schedule, and context_options as unique identifiers if they exist.
                 model_identifier = [original_model_str, motion_model, beta_schedule, context_options] if keys_exist_in_script("anim")\
