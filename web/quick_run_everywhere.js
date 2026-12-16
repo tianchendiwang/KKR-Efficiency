@@ -83,6 +83,10 @@ const I18N = {
     colorTitle: "KKR eff. button 颜色",
     hotkey: "自定义热键（默认 Alt + -）",
     noNonRunningBound: "没有绑定的非运行节点",
+    wheelCancel: "停止",
+    wheelCancelTip: "取消所有任务",
+    wheelCancelDone: "已取消所有任务",
+    wheelCancelFailed: "取消任务部分失败",
     noTarget: "没有可运行的目标节点",
     noTargetHint: "请先选中一个节点，或右键悬浮球固定绑定一个节点。",
     nodeDisabled: "目标节点被禁用（静音/绕过）或未连接到可执行图，无法运行。",
@@ -215,6 +219,10 @@ Alt + - = 在绑定的非运行节点之间依次快速移动（可在设置中�
     colorTitle: "KKR eff. button colors",
     hotkey: "Custom hotkey (default Alt + -)",
     noNonRunningBound: "No bound non-running nodes",
+    wheelCancel: "Stop",
+    wheelCancelTip: "Cancel all tasks",
+    wheelCancelDone: "All tasks cancelled",
+    wheelCancelFailed: "Failed to cancel some tasks",
     noTarget: "No runnable target",
     noTargetHint: "Select a node first, or right-click the ball to pin one.",
     nodeDisabled: "Target node is muted/bypassed or not part of the executable graph.",
@@ -348,6 +356,10 @@ Programmatic API (F12 console):
     colorTitle: "KKR eff. button の色",
     hotkey: "カスタムショートカット（既定 Alt + -）",
     noNonRunningBound: "バインドされた非実行ノードがありません",
+    wheelCancel: "停止",
+    wheelCancelTip: "すべてのタスクをキャンセル",
+    wheelCancelDone: "すべてのタスクをキャンセルしました",
+    wheelCancelFailed: "一部のタスクをキャンセルできませんでした",
     noTarget: "実行可能な対象ノードがありません",
     noTargetHint: "先にノードを選択するか、ボールを右クリックして固定バインドしてください。",
     nodeDisabled: "対象ノードがミュート/バイパスされているか、実行可能グラフに接続されていないため実行できません。",
@@ -466,6 +478,10 @@ Alt + - = バインド済みの非実行ノードを順に移動（設定で変�
     colorTitle: "KKR eff. button 색상",
     hotkey: "사용자 지정 단축키 (기본 Alt + -)",
     noNonRunningBound: "바인딩된 비실행 노드가 없습니다",
+    wheelCancel: "중지",
+    wheelCancelTip: "모든 작업 취소",
+    wheelCancelDone: "모든 작업을 취소했습니다",
+    wheelCancelFailed: "일부 작업을 취소하지 못했습니다",
     noTarget: "실행 가능한 대상 노드가 없습니다",
     noTargetHint: "먼저 노드를 선택하거나 볼을 마우스 오른쪽 버튼으로 클릭해 고정 바인딩하세요.",
     nodeDisabled: "대상 노드가 음소거/우회되었거나 실행 가능한 그래프에 연결되지 않아 실행할 수 없습니다.",
@@ -561,7 +577,8 @@ const T = (key, vars) => {
 /* -------------------------------------------------------------------------- */
 
 const SHAPES = [
-  { key: "square", zh: "方形", en: "Square" },
+  { key: "circle", zh: "圆形", en: "Circle" },
+  { key: "square", zh: "矩形", en: "Rectangle" },
 ];
 
 const shapeLabel = (key) => {
@@ -687,7 +704,7 @@ const DEFAULT_CONFIG = {
   highlight: true,
   showId: true,
   color: "#b8693a",
-  shape: "square",
+  shape: "circle",
   highlightFollow: true,
   highlightColor: "#b8693a",
   labelOnNode: true,
@@ -1436,6 +1453,24 @@ async function runToTarget() {
   }
 }
 
+/** 轮盘「停止」：中断正在运行的任务 + 清空所有排队任务。 */
+async function cancelAllTasks() {
+  const headers = { "Content-Type": "application/json" };
+  const post = (path, body) =>
+    api.fetchApi(path, { method: "POST", headers, body: JSON.stringify(body) });
+  const results = await Promise.allSettled([
+    post("/interrupt", {}),
+    post("/queue", { clear: true }),
+  ]);
+  setPhase("idle");
+  runtime.progress = 0;
+  const failed = results.some(
+    (r) => r.status === "rejected" || (r.value && r.value.ok === false)
+  );
+  toast(failed ? T("wheelCancelFailed") : T("wheelCancelDone"), failed ? "error" : "ok", failed ? 4000 : 1800);
+  return !failed;
+}
+
 /** 「当前目标」的简短描述：单节点是 标题 #id，多节点是 标题 #id +N */
 function describeTargets() {
   const nodes = (runtime.targets ?? []).filter(Boolean);
@@ -1529,6 +1564,7 @@ let wheelItems = [];
 let wheelOpen = false;
 let wheelActiveId = null;
 let wheelCloseTimer = null;
+let wheelTipEl = null;
 let hotkeyCycleIndex = 0;
 
 const WHEEL_SPEC = [
@@ -1575,6 +1611,15 @@ const WHEEL_SPEC = [
     titleKey: "wheelColorHint",
     action: () => openColorDialog(),
   },
+  {
+    id: "cancel",
+    icon: "✕",
+    labelKey: "wheelCancel",
+    titleKey: "wheelCancelTip",
+    tipKey: "wheelCancelTip",
+    className: "qre-wheel-cancel",
+    action: () => cancelAllTasks(),
+  },
 ];
 
 function injectStyle() {
@@ -1591,6 +1636,8 @@ function injectStyle() {
   backdrop-filter:blur(10px) saturate(1.06);
   will-change: left, top;
 }
+.qre-ball[data-shape="circle"]{ border-radius:50%; }
+.qre-ball[data-shape="square"]{ border-radius:12%; }
 .qre-ball.qre-dragging{ cursor:grabbing; }
 .qre-ball.qre-idle{ filter:grayscale(.55) saturate(.7); opacity:.62; }
 .qre-ball.qre-hidden{ opacity:0; pointer-events:none; }
@@ -1649,6 +1696,24 @@ function injectStyle() {
   -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
 }
 @keyframes qre-border-flow{ from{ background-position:0 0; } to{ background-position:200% 0; } }
+.qre-wheel-item.qre-wheel-cancel{
+  border-radius:50%; border-color:rgba(255,90,90,.55);
+  background:radial-gradient(circle at 35% 30%, rgba(110,34,34,.92), rgba(38,12,12,.96));
+}
+.qre-wheel-item.qre-wheel-cancel .qre-wheel-label{ display:none; }
+.qre-wheel-item.qre-wheel-cancel .qre-wheel-ico{ color:#ff4d4d; font-size:1.55em; font-weight:900; }
+.qre-ball.qre-wheel-open .qre-wheel-item.qre-wheel-cancel.qre-wheel-active{
+  border-color:#ff6b6b;
+  box-shadow:0 0 0 1px rgba(255,90,90,.45), 0 6px 18px rgba(0,0,0,.45);
+}
+.qre-wheel-tip{
+  position:fixed; z-index:100005; pointer-events:none; white-space:nowrap;
+  background:rgba(24,18,14,.96); color:#fff; border:1px solid rgba(255,110,110,.55);
+  border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; line-height:1.4;
+  box-shadow:0 8px 22px rgba(0,0,0,.45); opacity:0; transform:translateY(4px);
+  transition:opacity .15s ease, transform .15s ease;
+}
+.qre-wheel-tip.show{ opacity:1; transform:translateY(0); }
 .qre-shape-host, .qre-zone-run{ transform-origin:50% 50%; transition:transform .18s ease; }
 .qre-ball.qre-wheel-open.qre-wheel-has-active .qre-shape-host,
 .qre-ball.qre-wheel-open.qre-wheel-has-active .qre-zone-run{ transform:scale(.82); }
@@ -1873,7 +1938,7 @@ function createWheel() {
 
   wheelItems = WHEEL_SPEC.map((spec) => {
     const itemEl = el("div", `qre-wheel-item${spec.className ? ` ${spec.className}` : ""}`);
-    itemEl.title = T(spec.titleKey);
+    itemEl.title = spec.tipKey ? "" : T(spec.titleKey);
     itemEl.append(
       el("span", "qre-wheel-ico", spec.icon),
       el("span", "qre-wheel-label", T(spec.labelKey))
@@ -1885,7 +1950,10 @@ function createWheel() {
       spec.action?.();
     });
     itemEl.addEventListener("mouseenter", () => {
-      if (wheelOpen) setActiveWheelItem(spec.id);
+      if (!wheelOpen) return;
+      setActiveWheelItem(spec.id);
+      if (spec.tipKey) showWheelTip(spec, itemEl);
+      else hideWheelTip();
     });
     return { ...spec, el: itemEl };
   });
@@ -1907,7 +1975,7 @@ function layoutWheel() {
   wheelStageEl.style.left = `${size / 2 - stageSize / 2}px`;
   wheelStageEl.style.top = `${size / 2 - stageSize / 2}px`;
 
-  const angles = [0, -52, -104, -156, -208];
+  const angles = [0, -48, -96, -144, -192, -240];
   const cx = stageSize / 2;
   const cy = stageSize / 2;
   wheelItems.forEach((item, i) => {
@@ -1935,6 +2003,7 @@ function openWheel() {
   for (const item of wheelItems) item.el.classList.remove("qre-wheel-active");
   layoutWheel();
   hideTip();
+  hideWheelTip();
 }
 
 function closeWheel() {
@@ -1945,6 +2014,7 @@ function closeWheel() {
   wheelActiveId = null;
   ballEl?.classList.remove("qre-wheel-open", "qre-wheel-has-active");
   for (const item of wheelItems) item.el.classList.remove("qre-wheel-active");
+  hideWheelTip();
 }
 
 function setActiveWheelItem(id) {
@@ -1958,6 +2028,28 @@ function scheduleCloseWheel() {
   wheelCloseTimer = setTimeout(() => {
     if (wheelOpen && ballEl && !ballEl.matches(":hover")) closeWheel();
   }, 120);
+}
+
+function ensureWheelTip() {
+  if (wheelTipEl) return wheelTipEl;
+  wheelTipEl = el("div", "qre-wheel-tip");
+  document.body.appendChild(wheelTipEl);
+  return wheelTipEl;
+}
+
+function showWheelTip(spec, itemEl) {
+  const tip = ensureWheelTip();
+  tip.textContent = T(spec.tipKey);
+  tip.classList.add("show");
+  const r = itemEl.getBoundingClientRect();
+  const w = tip.offsetWidth || 120;
+  const h = tip.offsetHeight || 30;
+  tip.style.left = `${clamp(r.left + r.width / 2 - w / 2, 8, Math.max(8, window.innerWidth - w - 8))}px`;
+  tip.style.top = `${Math.max(8, r.top - h - 8)}px`;
+}
+
+function hideWheelTip() {
+  wheelTipEl?.classList.remove("show");
 }
 
 function ensureBall() {

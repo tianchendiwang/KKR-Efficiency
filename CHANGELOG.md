@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2
+
+- Added a circular red-X Stop button to the KKR eff. button wheel.
+  It interrupts the running prompt and clears the whole pending queue in one click.
+- Hovering the Stop button enlarges it and shows a bold "Cancel all tasks" tooltip.
+- Restored Circle as the default shape; shape options are now Circle and Rectangle only.
+
 ## 1.1.1
 
 - **ColorSuperCaller / ColorMigrationScheduler UI**: shared inline color panel with a small swatch, SV area, hue bar, S/V sliders and HEX input directly in the node.
