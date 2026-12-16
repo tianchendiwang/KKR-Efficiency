@@ -2,7 +2,7 @@
 
 ## 1.0.0
 
-- Renamed the node pack from SELF_Nodes to **KKR efficiency**.
+- Renamed the node pack to **KKR efficiency**.
 - All nodes are grouped under the `KKR efficiency` root category in the node sidebar.
 - Efficiency port node ids and display names use the `KKR efficiency ...` prefix.
 - Added `KKRSetNode` / `KKRGetNode`, `KKRSaveImagePlus`, `KKRWildcard` / `KKRWildcardPicker`.
