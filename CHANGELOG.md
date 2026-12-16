@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- **KKR eff. button 1.9.0**: hover wheel UI with Move / Bind / Edit bindings / Settings / Color buttons.
+- Direct binding from the wheel (no right-click required); edit-bindings and color dialogs added.
+- Shape setting reduced to square; left-side move paddle removed and replaced by the wheel Move button.
+- Custom hotkey (default `Alt + -`) cycles through bound non-running nodes in binding order.
+- Matte glass + subtle starlight styling; colors are clamped in saturation/lightness to avoid candy-bright highlights.
+- Full `zh` / `en` / `ja` / `ko` locales for all 58 nodes (947 inputs, 127 outputs per language).
+- `KKR eff. button` UI translations for zh/en/ja/ko; other locales fall back to English.
+
 ## 1.0.0
 
 - Renamed the node pack to **KKR efficiency**.

@@ -61,6 +61,6 @@ for _mapping, _names in (
     NODE_DISPLAY_NAME_MAPPINGS.update(_names)
 
 WEB_DIRECTORY = "./web"
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY", "__version__"]
