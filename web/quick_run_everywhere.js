@@ -1738,19 +1738,19 @@ function injectStyle() {
   position:absolute; inset:0; z-index:2;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1em;
 }
-.qre-zone-run{ flex-direction:column; cursor:pointer; }
+.qre-zone-run{ flex-direction:column; cursor:pointer; text-align:center; }
 .qre-zone:hover{ filter:brightness(1.07); }
 .qre-zone.qre-pressed{ filter:brightness(.88); }
 .qre-ball.qre-no-paddle .qre-zone-focus{ display:none; }
 .qre-ball.qre-paddle-dim .qre-zone-focus{ opacity:.45; }
 
-.qre-zone-run .qre-ico{ display:block; line-height:0; }
+.qre-zone-run .qre-ico{ display:block; line-height:0; margin-left:auto; margin-right:auto; }
 .qre-zone-run .qre-ico svg{ width:.92em; height:.92em; display:block; }
 .qre-zone-run .qre-name{
-  font-size:.44em; font-weight:700; letter-spacing:.01em; margin-top:.1em;
-  max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;
+  font-size:.44em; font-weight:700; letter-spacing:.01em; margin-top:0;
+  width:100%; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;
 }
-.qre-zone-run .qre-id{ font-size:.42em; font-weight:700; margin-top:.18em; letter-spacing:.02em; opacity:.96; }
+.qre-zone-run .qre-id{ font-size:.42em; font-weight:700; margin-top:.18em; letter-spacing:.02em; opacity:.96; width:100%; text-align:center; }
 .qre-ball.qre-named .qre-id{ font-size:.3em; margin-top:.12em; opacity:.85; }
 
 /* 运行球独有的「边框读条」：沿形状描边走一圈的进度 */

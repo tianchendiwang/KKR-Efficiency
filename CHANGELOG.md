@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5
+
+- Fixed KKR eff. button main-button label centering in the normal (non-wheel) state:
+  icon/name/id now use full-width centered layout, and the custom name's top margin was removed.
+
 ## 1.1.4
 
 - KKR eff. button wheel: main button no longer shrinks; it shifts slightly away from the hovered wheel item.
