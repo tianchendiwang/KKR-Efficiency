@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- **ColorSuperCaller / ColorMigrationScheduler UI**: shared inline color panel with a small swatch, SV area, hue bar, S/V sliders and HEX input directly in the node.
+- Clicking the swatch opens the floating palette; Eyedropper is now a separate rainbow-gradient long button, with the palette button and small actions placed below it.
+- Floating palette keeps SV / hue / HEX / preset swatches and stays in sync with the inline controls.
+- `ColorMigrationScheduler` now has the same color picker; `color` is an optional widget and can still be connected to an upstream hex output. Old workflow links and `widgets_values` remain compatible.
+- `ColorMigrationScheduler` returns `target_color` / `source_color` / `deltas` UI data so the panel can show the actual picked colors; outputs and type ids are unchanged.
+
 ## 1.1.0
 
 - **KKR eff. button 1.9.0**: hover wheel UI with Move / Bind / Edit bindings / Settings / Color buttons.

@@ -1,7 +1,9 @@
-// 色彩超级调用器 - 前端扩展（ComfyUI 2.0 兼容，支持屏幕取色）
+// KKR 色彩节点前端扩展：ColorSuperCaller + ColorMigrationScheduler
+// 共用：小色块 + 右侧内联 HSV 调节 + 彩虹取色长条 + 浮动调色板
 const { app } = window.comfyAPI.app;
 
-const NODE_TYPE = "ColorSuperCaller";
+const SUPER_NODE = "ColorSuperCaller";
+const MIGRATION_NODE = "ColorMigrationScheduler";
 
 function findWidget(node, name) {
   return (node.widgets || []).find((w) => w.name === name);
@@ -32,15 +34,30 @@ function ensureStyle() {
   const style = document.createElement("style");
   style.id = "super-color-style";
   style.textContent = `
-    .sc-wrap{display:flex;flex-direction:column;gap:6px;min-height:210px;color:#d7d7d7;font:11px sans-serif;padding:2px}
-    .sc-swatch{height:64px;border-radius:6px;border:1px solid #555;cursor:crosshair;background:#ffffff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-    .sc-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-    .sc-btn{background:#303030;color:#eee;border:1px solid #555;border-radius:4px;padding:4px 10px;font-size:11px;cursor:pointer}
+    .sc-wrap{display:flex;flex-direction:column;gap:6px;min-height:245px;color:#d7d7d7;font:11px sans-serif;padding:2px;box-sizing:border-box}
+    .sc-top{display:flex;gap:8px;align-items:stretch}
+    .sc-left{width:84px;flex:0 0 84px;display:flex;flex-direction:column;gap:5px}
+    .sc-swatch{height:46px;border-radius:6px;border:1px solid #555;cursor:pointer;background:#ffffff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+    .sc-swatch:hover{border-color:#9be}
+    .sc-hex{width:100%;background:#141414;color:#eee;border:1px solid #444;border-radius:4px;padding:3px 5px;font:10px monospace;box-sizing:border-box}
+    .sc-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+    .sc-sv{position:relative;height:76px;border-radius:4px;cursor:crosshair;background-color:#f00;background-image:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,rgba(255,255,255,0));touch-action:none}
+    .sc-sv-knob{position:absolute;width:11px;height:11px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000,0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:none}
+    .sc-hue{position:relative;height:10px;border-radius:5px;cursor:pointer;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);touch-action:none}
+    .sc-hue-knob{position:absolute;top:50%;width:10px;height:14px;border:2px solid #fff;border-radius:3px;box-shadow:0 0 0 1px #000,0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:none}
+    .sc-sliders{display:flex;gap:6px}
+    .sc-slider{flex:1;display:flex;align-items:center;gap:4px;min-width:0}
+    .sc-slider span{width:10px;color:#b8c7d9;font-size:9px;text-align:center}
+    .sc-slider input[type=range]{flex:1;min-width:0;height:12px;accent-color:#9be;cursor:pointer}
+    .sc-eyedrop{position:relative;width:100%;height:28px;border-radius:6px;border:1px solid #555;background:#252525;cursor:pointer;padding:0 8px;overflow:hidden;font:600 12px sans-serif;letter-spacing:.5px}
+    .sc-eyedrop span{background-image:linear-gradient(90deg,#ff5f6d,#ffc371,#f6f06a,#5be36b,#4dd7ff,#6f7bff,#c86bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    .sc-eyedrop:hover{border-color:#9be;background:#2c2c2c}
+    .sc-smallrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .sc-btn{background:#303030;color:#eee;border:1px solid #555;border-radius:4px;padding:3px 9px;font-size:11px;cursor:pointer}
     .sc-btn:hover{border-color:#9be;color:#fff}
-    .sc-btn.sc-primary{background:#1f3a4f;border-color:#3a6b8f}
-    .sc-hex{flex:1;min-width:120px;background:#141414;color:#eee;border:1px solid #444;border-radius:4px;padding:4px 6px;font:11px monospace}
     .sc-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
-    .sc-field{background:#1d1d1d;border:1px solid #333;border-radius:4px;padding:3px 6px;font-size:10px;color:#b8c7d9}
+    .sc-info-2{grid-template-columns:1fr 1fr}
+    .sc-field{background:#1d1d1d;border:1px solid #333;border-radius:4px;padding:3px 6px;font-size:10px;color:#b8c7d9;min-width:0}
     .sc-field b{color:#e8e8e8;font-weight:600}
     .sc-anima{background:#1d1d1d;border:1px solid #333;border-radius:4px;padding:4px 6px;font-size:10px;color:#b8c7d9}
     .sc-anima b{color:#e8e8e8;font-weight:600}
@@ -50,14 +67,7 @@ function ensureStyle() {
   document.head.appendChild(style);
 }
 
-// ---------- 悬浮调色板（锚定按钮、可拖动、不依赖原生 color input） ----------
-const PALETTE_PRESETS = [
-  "#FFFFFF", "#000000", "#FF0000", "#FF7F00", "#FFFF00", "#00FF00",
-  "#00FFFF", "#0000FF", "#8B00FF", "#FF00FF", "#808080", "#8B4513",
-];
-
-let scPalette = null;
-
+// ---------- 颜色换算 ----------
 function clampNumber(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
@@ -110,6 +120,14 @@ function rgbToHex({ r, g, b }) {
   return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
+// ---------- 浮动调色板 ----------
+const PALETTE_PRESETS = [
+  "#FFFFFF", "#000000", "#FF0000", "#FF7F00", "#FFFF00", "#00FF00",
+  "#00FFFF", "#0000FF", "#8B00FF", "#FF00FF", "#808080", "#8B4513",
+];
+
+let scPalette = null;
+
 function ensurePaletteStyle() {
   if (document.getElementById("super-color-palette-style")) return;
   const style = document.createElement("style");
@@ -122,10 +140,10 @@ function ensurePaletteStyle() {
     .sc-palette-close{background:none;border:none;color:#9a9a9a;font-size:13px;line-height:1;cursor:pointer;padding:2px 5px;border-radius:3px;flex:0 0 auto}
     .sc-palette-close:hover{color:#fff;background:#444}
     .sc-palette-body{padding:8px;display:flex;flex-direction:column;gap:8px}
-    .sc-sv{position:relative;height:132px;border-radius:4px;cursor:crosshair;background-color:#f00;background-image:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,rgba(255,255,255,0));touch-action:none}
-    .sc-sv-knob{position:absolute;width:12px;height:12px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000,0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:none}
-    .sc-hue{position:relative;height:12px;border-radius:6px;cursor:pointer;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);touch-action:none}
-    .sc-hue-knob{position:absolute;top:50%;width:14px;height:16px;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 1px #000,0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:none}
+    .sc-palette .sc-sv{position:relative;height:132px;border-radius:4px;cursor:crosshair;background-color:#f00;background-image:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,rgba(255,255,255,0));touch-action:none}
+    .sc-palette .sc-sv-knob{position:absolute;width:12px;height:12px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000,0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:none}
+    .sc-palette .sc-hue{position:relative;height:12px;border-radius:6px;cursor:pointer;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);touch-action:none}
+    .sc-palette .sc-hue-knob{position:absolute;top:50%;width:14px;height:16px;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 1px #000,0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:none}
     .sc-palette-row{display:flex;gap:6px;align-items:center}
     .sc-palette-hex{flex:1;min-width:0;background:#141414;color:#eee;border:1px solid #444;border-radius:4px;padding:4px 6px;font:11px monospace;box-sizing:border-box}
     .sc-presets{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
@@ -200,7 +218,6 @@ function buildPalette() {
     const rgb = hexToRgb(value);
     if (!rgb) return false;
     const hsv = rgbToHsv(rgb);
-    // 灰色没有色相：保留上次的 h，避免色相条跳回红色
     if (hsv.s > 0.0001) api.h = hsv.h;
     api.s = hsv.s;
     api.v = hsv.v;
@@ -344,6 +361,10 @@ function buildPalette() {
     hexInput.blur();
   };
 
+  api.sync = function (value) {
+    setHex(value, false);
+  };
+
   return api;
 }
 
@@ -353,7 +374,7 @@ function openPalette(anchor, value, onPick) {
     scPalette = buildPalette();
     document.addEventListener("pointerdown", (e) => {
       if (!scPalette || scPalette.root.style.display === "none") return;
-      if (e.target === scPalette.anchor) return;
+      if (scPalette.anchor && (e.target === scPalette.anchor || scPalette.anchor.contains?.(e.target))) return;
       if (!scPalette.root.contains(e.target)) hidePalette();
     }, true);
     document.addEventListener("keydown", (e) => {
@@ -367,174 +388,412 @@ function openPalette(anchor, value, onPick) {
   scPalette.show(anchor, value, onPick);
 }
 
+// ---------- 节点内联取色面板 ----------
+function createColorPanel(node, colorWidget, options = {}) {
+  ensureStyle();
+  const {
+    showMeta = true,
+    footText = "点击色块打开调色板；屏幕取色需要 Chrome/Edge（EyeDropper）",
+  } = options;
+  const markDirty = () => app.graph?.setDirtyCanvas?.(true, true);
+
+  const wrap = document.createElement("div");
+  wrap.className = "sc-wrap";
+
+  // 顶部：左小色块 + 右侧内联 HSV 调节
+  const top = document.createElement("div");
+  top.className = "sc-top";
+
+  const left = document.createElement("div");
+  left.className = "sc-left";
+  const swatch = document.createElement("div");
+  swatch.className = "sc-swatch";
+  swatch.title = "点击打开调色板";
+  const hexInput = document.createElement("input");
+  hexInput.className = "sc-hex";
+  hexInput.value = "#FFFFFF";
+  hexInput.title = "直接输入 HEX 后回车";
+  hexInput.spellcheck = false;
+  left.append(swatch, hexInput);
+
+  const right = document.createElement("div");
+  right.className = "sc-right";
+  const sv = document.createElement("div");
+  sv.className = "sc-sv";
+  const svKnob = document.createElement("div");
+  svKnob.className = "sc-sv-knob";
+  sv.append(svKnob);
+  const hue = document.createElement("div");
+  hue.className = "sc-hue";
+  const hueKnob = document.createElement("div");
+  hueKnob.className = "sc-hue-knob";
+  hue.append(hueKnob);
+  const sliders = document.createElement("div");
+  sliders.className = "sc-sliders";
+
+  const makeSlider = (label, title) => {
+    const wrapEl = document.createElement("label");
+    wrapEl.className = "sc-slider";
+    const tag = document.createElement("span");
+    tag.textContent = label;
+    const input = document.createElement("input");
+    input.type = "range";
+    input.min = "0";
+    input.max = "100";
+    input.step = "1";
+    input.title = title;
+    wrapEl.append(tag, input);
+    return { wrapEl, input };
+  };
+  const sSlider = makeSlider("S", "饱和度");
+  const vSlider = makeSlider("V", "明度");
+  const sRange = sSlider.input;
+  const vRange = vSlider.input;
+  sliders.append(sSlider.wrapEl, vSlider.wrapEl);
+  right.append(sv, hue, sliders);
+  top.append(left, right);
+
+  // 屏幕取色：横向长条大按钮，文字彩虹渐变
+  const pickBtn = document.createElement("button");
+  pickBtn.type = "button";
+  pickBtn.className = "sc-eyedrop";
+  const pickText = document.createElement("span");
+  pickText.textContent = "屏幕取色 · EyeDropper";
+  pickBtn.append(pickText);
+
+  // 小按钮行：放在取色长条下方
+  const smallRow = document.createElement("div");
+  smallRow.className = "sc-smallrow";
+  const paletteBtn = document.createElement("button");
+  paletteBtn.type = "button";
+  paletteBtn.className = "sc-btn";
+  paletteBtn.textContent = "🎨 调色板";
+  paletteBtn.title = "打开浮动调色板（SV / 色相 / HEX / 预设色）";
+  smallRow.append(paletteBtn);
+
+  // 信息区
+  const info = document.createElement("div");
+  info.className = showMeta ? "sc-info" : "sc-info sc-info-2";
+  const fHex = document.createElement("div");
+  fHex.className = "sc-field";
+  fHex.innerHTML = "<b>HEX</b> <span>#FFFFFF</span>";
+  const fRgb = document.createElement("div");
+  fRgb.className = "sc-field";
+  fRgb.innerHTML = "<b>RGB</b> <span>255, 255, 255</span>";
+  const fName = document.createElement("div");
+  fName.className = "sc-field";
+  fName.innerHTML = "<b>NAME</b> <span>—</span>";
+  info.append(fHex, fRgb);
+  if (showMeta) info.append(fName);
+
+  const animaLine = document.createElement("div");
+  animaLine.className = "sc-anima";
+  animaLine.innerHTML = "<b>ANIMA</b> <span>—</span>";
+  if (!showMeta) animaLine.style.display = "none";
+
+  const extra = document.createElement("div");
+  extra.className = "sc-foot";
+  extra.style.display = showMeta ? "none" : "";
+
+  const err = document.createElement("div");
+  err.className = "sc-err";
+  err.style.display = "none";
+
+  const foot = document.createElement("div");
+  foot.className = "sc-foot";
+  foot.textContent = footText;
+
+  wrap.append(top, pickBtn, smallRow, info, animaLine, extra, err, foot);
+
+  const state = { h: 0, s: 1, v: 1, hex: "#FFFFFF", raf: 0, drag: null };
+
+  function setInfo(hex) {
+    fHex.querySelector("span").textContent = hex;
+    fRgb.querySelector("span").textContent = rgbTextOf(hex);
+    err.style.display = "none";
+  }
+
+  function render(emit = true) {
+    const hex = rgbToHex(hsvToRgb({ h: state.h, s: state.s, v: state.v }));
+    state.hex = hex;
+    sv.style.backgroundColor = `hsl(${state.h}, 100%, 50%)`;
+    svKnob.style.left = `${state.s * 100}%`;
+    svKnob.style.top = `${(1 - state.v) * 100}%`;
+    hueKnob.style.left = `${(state.h / 360) * 100}%`;
+    sRange.value = String(Math.round(state.s * 100));
+    vRange.value = String(Math.round(state.v * 100));
+    sRange.style.background = `linear-gradient(to right, hsl(${state.h}, 0%, 50%), hsl(${state.h}, 100%, 50%))`;
+    vRange.style.background = `linear-gradient(to right, #000, hsl(${state.h}, ${Math.round(state.s * 100)}%, 50%))`;
+    swatch.style.background = hex;
+    if (document.activeElement !== hexInput) hexInput.value = hex;
+    if (emit) {
+      if (state.raf) cancelAnimationFrame(state.raf);
+      state.raf = requestAnimationFrame(() => {
+        state.raf = 0;
+        applyHex(state.hex);
+      });
+    }
+  }
+
+  function setHex(value, emit = false) {
+    const rgb = hexToRgb(value);
+    if (!rgb) return false;
+    const hsv = rgbToHsv(rgb);
+    // 灰色没有色相：保留上次 h，避免色相条跳回红色
+    if (hsv.s > 0.0001) state.h = hsv.h;
+    state.s = hsv.s;
+    state.v = hsv.v;
+    render(emit);
+    return true;
+  }
+
+  function applyHex(raw, { fromExecuted = false } = {}) {
+    const hex = normalizeHex(raw);
+    if (!hex) {
+      err.textContent = "无效的颜色值，需要 #RRGGBB 或 #RGB";
+      err.style.display = "";
+      return;
+    }
+    if (colorWidget) colorWidget.value = hex;
+    state.hex = hex;
+    swatch.style.background = hex;
+    hexInput.value = hex;
+    if (!fromExecuted) {
+      if (showMeta) fName.querySelector("span").textContent = "—";
+      animaLine.querySelector("span").textContent = "—";
+    }
+    setInfo(hex);
+    setHex(hex, false);
+    if (scPalette && scPalette.root.style.display !== "none" && scPalette.anchor && wrap.contains(scPalette.anchor)) {
+      scPalette.sync(hex);
+    }
+    markDirty();
+  }
+
+  function pointToSv(e) {
+    const r = sv.getBoundingClientRect();
+    state.s = clampNumber((e.clientX - r.left) / r.width, 0, 1);
+    state.v = clampNumber(1 - (e.clientY - r.top) / r.height, 0, 1);
+    render();
+  }
+
+  function pointToHue(e) {
+    const r = hue.getBoundingClientRect();
+    state.h = clampNumber((e.clientX - r.left) / r.width, 0, 0.99999) * 360;
+    render();
+  }
+
+  function endAreaDrag(e) {
+    if (state.drag && state.drag.id === e.pointerId) {
+      state.drag = null;
+      sv.releasePointerCapture?.(e.pointerId);
+      hue.releasePointerCapture?.(e.pointerId);
+    }
+  }
+
+  sv.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    state.drag = { area: "sv", id: e.pointerId };
+    sv.setPointerCapture?.(e.pointerId);
+    pointToSv(e);
+  });
+  sv.addEventListener("pointermove", (e) => {
+    if (state.drag?.area === "sv" && state.drag.id === e.pointerId) {
+      e.preventDefault();
+      pointToSv(e);
+    }
+  });
+  sv.addEventListener("pointerup", endAreaDrag);
+  sv.addEventListener("pointercancel", endAreaDrag);
+
+  hue.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    state.drag = { area: "hue", id: e.pointerId };
+    hue.setPointerCapture?.(e.pointerId);
+    pointToHue(e);
+  });
+  hue.addEventListener("pointermove", (e) => {
+    if (state.drag?.area === "hue" && state.drag.id === e.pointerId) {
+      e.preventDefault();
+      pointToHue(e);
+    }
+  });
+  hue.addEventListener("pointerup", endAreaDrag);
+  hue.addEventListener("pointercancel", endAreaDrag);
+
+  sRange.addEventListener("input", () => {
+    state.s = clampNumber(Number(sRange.value) / 100, 0, 1);
+    render();
+  });
+  vRange.addEventListener("input", () => {
+    state.v = clampNumber(Number(vRange.value) / 100, 0, 1);
+    render();
+  });
+
+  hexInput.addEventListener("keydown", (e) => {
+    e.stopPropagation();
+    if (e.key === "Enter") {
+      if (normalizeHex(hexInput.value)) {
+        applyHex(hexInput.value);
+        hexInput.blur();
+      } else {
+        applyHex(hexInput.value);
+        hexInput.select();
+      }
+    } else if (e.key === "Escape") {
+      hexInput.blur();
+    }
+  });
+  hexInput.addEventListener("blur", () => {
+    if (normalizeHex(hexInput.value)) {
+      applyHex(hexInput.value);
+    } else {
+      applyHex(hexInput.value);
+      hexInput.value = state.hex;
+    }
+  });
+
+  function togglePalette(anchor) {
+    const openForThis =
+      scPalette &&
+      scPalette.root.style.display !== "none" &&
+      scPalette.anchor === anchor;
+    if (openForThis) {
+      hidePalette();
+      return;
+    }
+    openPalette(anchor, normalizeHex(colorWidget?.value) || state.hex || "#FFFFFF", applyHex);
+  }
+
+  swatch.addEventListener("click", (e) => {
+    e.stopPropagation();
+    togglePalette(swatch);
+  });
+  paletteBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    togglePalette(paletteBtn);
+  });
+
+  async function pickScreen() {
+    if (typeof window.EyeDropper !== "function") {
+      err.textContent = "当前浏览器不支持屏幕取色（需要 Chrome/Edge），请用调色板或输入 HEX";
+      err.style.display = "";
+      return;
+    }
+    try {
+      const result = await new window.EyeDropper().open();
+      applyHex(result.sRGBHex);
+    } catch (_) {
+      // 用户取消
+    }
+  }
+  pickBtn.addEventListener("click", pickScreen);
+
+  wrap.addEventListener("pointerdown", (e) => e.stopPropagation());
+  wrap.addEventListener("wheel", (e) => e.stopPropagation(), { passive: true });
+  wrap.addEventListener("contextmenu", (e) => e.stopPropagation());
+
+  function setExtra(text) {
+    extra.textContent = text || "";
+    extra.style.display = text ? "" : (showMeta ? "none" : "");
+  }
+
+  // 初始值
+  applyHex(colorWidget?.value || "#FFFFFF", { fromExecuted: true });
+
+  return {
+    wrap, applyHex, setHex, pickScreen, togglePalette,
+    swatch, paletteBtn, pickBtn, hexInput, fHex, fRgb, fName, animaLine, extra, err, foot,
+    setExtra,
+  };
+}
+
+// ---------- 注册扩展 ----------
 app.registerExtension({
-  name: "super.color.caller",
+  name: "kkr.color.ui",
   beforeRegisterNodeDef(nodeType, nodeData) {
-    if (nodeData.name !== NODE_TYPE) return;
+    const isSuper = nodeData.name === SUPER_NODE;
+    const isMigration = nodeData.name === MIGRATION_NODE;
+    if (!isSuper && !isMigration) return;
 
     const originalOnCreated = nodeType.prototype.onNodeCreated;
     nodeType.prototype.onNodeCreated = function () {
       originalOnCreated?.apply(this, arguments);
 
       const node = this;
-      ensureStyle();
-
       const colorWidget = findWidget(node, "color");
       hideWidget(colorWidget);
 
-      const markDirty = () => app.graph?.setDirtyCanvas?.(true, true);
-
-      const wrap = document.createElement("div");
-      wrap.className = "sc-wrap";
-
-      const swatch = document.createElement("div");
-      swatch.className = "sc-swatch";
-      swatch.title = "点击直接屏幕取色";
-
-      const row = document.createElement("div");
-      row.className = "sc-row";
-
-      const pickBtn = document.createElement("button");
-      pickBtn.className = "sc-btn sc-primary";
-      pickBtn.textContent = "🖱 屏幕取色";
-      pickBtn.title = "从屏幕任意位置取色（EyeDropper）";
-
-      const paletteBtn = document.createElement("button");
-      paletteBtn.className = "sc-btn";
-      paletteBtn.textContent = "🎨 调色板";
-
-      const hexInput = document.createElement("input");
-      hexInput.className = "sc-hex";
-      hexInput.value = "#FFFFFF";
-      hexInput.title = "直接输入 HEX 后回车";
-
-      row.append(pickBtn, paletteBtn, hexInput);
-
-      const info = document.createElement("div");
-      info.className = "sc-info";
-      const fHex = document.createElement("div");
-      fHex.className = "sc-field";
-      fHex.innerHTML = "<b>HEX</b> <span>#FFFFFF</span>";
-      const fRgb = document.createElement("div");
-      fRgb.className = "sc-field";
-      fRgb.innerHTML = "<b>RGB</b> <span>255, 255, 255</span>";
-      const fName = document.createElement("div");
-      fName.className = "sc-field";
-      fName.innerHTML = "<b>NAME</b> <span>—</span>";
-      info.append(fHex, fRgb, fName);
-
-      const animaLine = document.createElement("div");
-      animaLine.className = "sc-anima";
-      animaLine.innerHTML = "<b>ANIMA</b> <span>—</span>";
-
-      const err = document.createElement("div");
-      err.className = "sc-err";
-      err.style.display = "none";
-
-      const foot = document.createElement("div");
-      foot.className = "sc-foot";
-      foot.textContent = "屏幕取色需要 Chrome/Edge（EyeDropper）；点色块也可直接取色";
-
-      wrap.append(swatch, row, info, animaLine, err, foot);
-
-      function setInfo(hex) {
-        fHex.querySelector("span").textContent = hex;
-        fRgb.querySelector("span").textContent = rgbTextOf(hex);
-        err.style.display = "none";
-      }
-
-      function applyHex(raw, { fromExecuted = false } = {}) {
-        const hex = normalizeHex(raw);
-        if (!hex) {
-          err.textContent = "无效的颜色值，需要 #RRGGBB 或 #RGB";
-          err.style.display = "";
-          return;
-        }
-        if (colorWidget) colorWidget.value = hex;
-        swatch.style.background = hex;
-        hexInput.value = hex;
-        if (!fromExecuted) fName.querySelector("span").textContent = "—";
-        if (!fromExecuted) animaLine.querySelector("span").textContent = "—";
-        setInfo(hex);
-        markDirty();
-      }
-
-      async function pickScreen() {
-        if (typeof window.EyeDropper !== "function") {
-          err.textContent = "当前浏览器不支持屏幕取色（需要 Chrome/Edge），请用调色板或输入 HEX";
-          err.style.display = "";
-          return;
-        }
-        try {
-          const result = await new window.EyeDropper().open();
-          applyHex(result.sRGBHex);
-        } catch (_) {
-          // 用户取消
-        }
-      }
-
-      swatch.addEventListener("click", pickScreen);
-      pickBtn.addEventListener("click", pickScreen);
-
-      paletteBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const openForThis =
-          scPalette &&
-          scPalette.root.style.display !== "none" &&
-          scPalette.anchor === paletteBtn;
-        if (openForThis) {
-          hidePalette();
-          return;
-        }
-        openPalette(paletteBtn, normalizeHex(colorWidget?.value) || "#FFFFFF", applyHex);
+      const panel = createColorPanel(node, colorWidget, {
+        showMeta: isSuper,
+        footText: isSuper
+          ? "点击色块打开调色板；屏幕取色需要 Chrome/Edge（EyeDropper）"
+          : "点击色块打开调色板；执行后显示实际目标色与源色",
       });
 
-      hexInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") applyHex(hexInput.value);
-      });
-      hexInput.addEventListener("blur", () => applyHex(hexInput.value));
+      node.addDOMWidget(
+        isSuper ? "super_color_picker" : "color_migration_picker",
+        isSuper ? "SuperColor" : "ColorMigrationPicker",
+        panel.wrap,
+        {
+          serialize: false,
+          hideOnZoom: false,
+          getMinHeight: () => (isSuper ? 270 : 245),
+        }
+      );
 
-      node.addDOMWidget("super_color_picker", "SuperColor", wrap, {
-        serialize: false,
-        hideOnZoom: false,
-        getMinHeight: () => 220,
-      });
       node.resizable = true;
-      if (node.size[0] < 340 || node.size[1] < 420) {
-        node.setSize([Math.max(node.size[0], 340), Math.max(node.size[1], 420)]);
+      const minW = 340;
+      const minH = isSuper ? 500 : 450;
+      if (node.size[0] < minW || node.size[1] < minH) {
+        node.setSize([Math.max(node.size[0], minW), Math.max(node.size[1], minH)]);
       }
 
       const originalOnRemoved = node.onRemoved;
       node.onRemoved = function () {
-        if (scPalette?.anchor === paletteBtn) hidePalette();
+        if (scPalette && (scPalette.anchor === panel.swatch || scPalette.anchor === panel.paletteBtn)) {
+          hidePalette();
+        }
         originalOnRemoved?.apply(this, arguments);
       };
 
-      // 执行后回填真实计算值（HEX/RGB/颜色名）
+      const originalOnExecuted = node.onExecuted;
+      const first = (value) => (Array.isArray(value) ? value[0] : value);
       node.onExecuted = function (message) {
-        // ComfyUI 的 ui 输出是“每项一个数组”，这里统一取第一项；
-        // 兼容旧版直接给字符串的情况。
-        const first = (value) => (Array.isArray(value) ? value[0] : value);
-        const hexMsg = first(message?.hex);
-        if (hexMsg) {
-          applyHex(hexMsg, { fromExecuted: true });
-          const rgbMsg = first(message.rgb);
-          const nameMsg = first(message.name);
-          const animaMsg = first(message.anima_name);
-          if (rgbMsg) fRgb.querySelector("span").textContent = String(rgbMsg);
-          if (nameMsg) fName.querySelector("span").textContent = String(nameMsg);
-          if (animaMsg) animaLine.querySelector("span").textContent = String(animaMsg);
-          markDirty();
+        originalOnExecuted?.apply(this, arguments);
+        if (isSuper) {
+          const hexMsg = first(message?.hex);
+          if (hexMsg) {
+            panel.applyHex(hexMsg, { fromExecuted: true });
+            const rgbMsg = first(message.rgb);
+            const nameMsg = first(message.name);
+            const animaMsg = first(message.anima_name);
+            if (rgbMsg) panel.fRgb.querySelector("span").textContent = String(rgbMsg);
+            if (nameMsg) panel.fName.querySelector("span").textContent = String(nameMsg);
+            if (animaMsg) panel.animaLine.querySelector("span").textContent = String(animaMsg);
+          }
+        } else {
+          const target = first(message?.target_color);
+          if (target) panel.applyHex(target, { fromExecuted: true });
+          const src = first(message?.source_color);
+          const deltas = first(message?.deltas);
+          const parts = [];
+          if (src) parts.push(`源色 ${src}`);
+          if (deltas) parts.push(String(deltas));
+          if (parts.length) panel.setExtra(parts.join(" · "));
         }
       };
-
-      // 初始值
-      applyHex(colorWidget?.value || "#FFFFFF", { fromExecuted: true });
 
       const originalConfigure = node.onConfigure;
       node.onConfigure = function () {
         originalConfigure?.apply(this, arguments);
-        applyHex(colorWidget?.value || "#FFFFFF", { fromExecuted: true });
+        panel.applyHex(colorWidget?.value || "#FFFFFF", { fromExecuted: true });
+        if (isMigration) {
+          const linked = (node.inputs || []).some((i) => i.name === "color" && i.link != null);
+          if (linked) panel.setExtra("已连接上游颜色；执行后显示实际目标色");
+        }
       };
     };
   },

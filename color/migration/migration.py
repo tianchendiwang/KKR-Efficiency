@@ -99,12 +99,13 @@ class ColorMigrationScheduler:
         return {
             "required": {
                 "image": ("IMAGE",),
-                # 目标色：直接接「色彩超级调用器」的 hex 输出
-                "color": ("STRING", {"forceInput": True, "default": "#FFFFFF"}),
                 "method": (["主色调", "平均色", "参考色"], {"default": "主色调"}),
                 "strength": ("FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}),
             },
             "optional": {
+                # 目标色：可接「色彩超级调用器」的 hex 输出，也可直接作为颜色控件使用。
+                # 放在 method/strength 之后，避免旧工作流 widgets_values 错位。
+                "color": ("STRING", {"default": "#FFFFFF"}),
                 "source_color": ("STRING", {"forceInput": True, "default": ""}),
                 "mask": ("MASK",),
             },
@@ -124,7 +125,8 @@ class ColorMigrationScheduler:
         source_color="",
         mask=None,
     ):
-        target_hex = str(color or "#FFFFFF").strip()
+        color_value = str(color or "#FFFFFF").strip() or "#FFFFFF"
+        target_hex = "#{:02X}{:02X}{:02X}".format(*_parse_hex(color_value))
         target_h, target_s, target_v = _hex_to_hsv(target_hex)
 
         batch = image
@@ -170,7 +172,7 @@ class ColorMigrationScheduler:
             dv = (target_v - src_v) * 100.0
 
             src_hex = _hsv_to_hex(src_h, src_s, src_v)
-            target_hex = "#{:02X}{:02X}{:02X}".format(*_parse_hex(color))
+            target_hex = "#{:02X}{:02X}{:02X}".format(*_parse_hex(color_value))
 
             # 施加（带强度）
             pil_img = Image.fromarray((frame_np * 255.0).astype(np.uint8), mode="RGB")
@@ -190,7 +192,15 @@ class ColorMigrationScheduler:
         deltas_text = "色相 {:+.1f}°  饱和度 {:+.0f}  亮度 {:+.0f}  (强度 {:d}%)".format(
             dh, ds, dv, int(round(strength * 100))
         )
-        return (out, src_hex, target_hex, float(dh), float(ds), float(dv), deltas_text)
+        return {
+            "ui": {
+                # ComfyUI 的 ui 输出按列表展开；每个值必须是单元素列表。
+                "target_color": [target_hex],
+                "source_color": [src_hex],
+                "deltas": [deltas_text],
+            },
+            "result": (out, src_hex, target_hex, float(dh), float(ds), float(dv), deltas_text),
+        }
 
 
 NODE_CLASS_MAPPINGS = {NODE_NAME: ColorMigrationScheduler}
