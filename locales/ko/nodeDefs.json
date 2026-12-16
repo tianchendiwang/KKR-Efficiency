@@ -1,0 +1,3635 @@
+{
+  "ColorMigrationScheduler": {
+    "display_name": "KKR Color Migration Scheduler",
+    "inputs": {
+      "image": {
+        "name": "이미지"
+      },
+      "method": {
+        "name": "방법"
+      },
+      "strength": {
+        "name": "강도"
+      },
+      "color": {
+        "name": "색상"
+      },
+      "source_color": {
+        "name": "원본 색상"
+      },
+      "mask": {
+        "name": "마스크"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "이미지"
+      },
+      "1": {
+        "name": "원본 색상"
+      },
+      "2": {
+        "name": "대상 색상"
+      },
+      "3": {
+        "name": "색조 변화"
+      },
+      "4": {
+        "name": "채도 변화"
+      },
+      "5": {
+        "name": "명도 변화"
+      },
+      "6": {
+        "name": "변화량"
+      }
+    }
+  },
+  "ColorSuperCaller": {
+    "display_name": "KKR Color Super Caller",
+    "inputs": {
+      "color": {
+        "name": "색상"
+      },
+      "size": {
+        "name": "크기"
+      },
+      "custom_width": {
+        "name": "사용자 지정 너비"
+      },
+      "custom_height": {
+        "name": "사용자 지정 높이"
+      },
+      "pastel": {
+        "name": "파스텔"
+      },
+      "size_as": {
+        "name": "크기 기준"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "색상"
+      },
+      "1": {
+        "name": "HEX"
+      },
+      "2": {
+        "name": "RGB"
+      },
+      "3": {
+        "name": "색 이름"
+      },
+      "4": {
+        "name": "이미지"
+      },
+      "5": {
+        "name": "ANIMA 색 이름"
+      }
+    }
+  },
+  "ConditioningRebalanceABC": {
+    "display_name": "KKR 条件重平衡 ABC",
+    "description": "Schedules subject / enhancement / detail conditioning over step ranges (aba, abc, abac, abca) and outputs the ranged conditioning plus total steps.",
+    "inputs": {
+      "text_a": {
+        "name": "텍스트 A"
+      },
+      "text_b": {
+        "name": "텍스트 B"
+      },
+      "text_c": {
+        "name": "텍스트 C"
+      },
+      "mode": {
+        "name": "모드"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "clip_b": {
+        "name": "CLIP B"
+      },
+      "clip_c": {
+        "name": "CLIP C"
+      },
+      "conditioning_a": {
+        "name": "컨디셔닝 A"
+      },
+      "conditioning_b": {
+        "name": "컨디셔닝 B"
+      },
+      "conditioning_c": {
+        "name": "컨디셔닝 C"
+      },
+      "steps": {
+        "name": "스텝 수"
+      },
+      "split1": {
+        "name": "분할 1"
+      },
+      "split2": {
+        "name": "분할 2"
+      },
+      "split3": {
+        "name": "분할 3"
+      },
+      "stage_merge": {
+        "name": "단계 병합"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "컨디셔닝"
+      },
+      "1": {
+        "name": "스텝 수"
+      }
+    }
+  },
+  "ConditioningRebalanceV1": {
+    "display_name": "KKR 条件重平衡 v1",
+    "description": "Merge subject + enhancement conditioning. Text is encoded in-node with CLIP; non-empty text masks that side's conditioning input. t5xxl metadata is stitched so Anima keeps both prompts' tokens.",
+    "inputs": {
+      "text_a": {
+        "name": "텍스트 A"
+      },
+      "text_b": {
+        "name": "텍스트 B"
+      },
+      "order": {
+        "name": "순서"
+      },
+      "priority_a": {
+        "name": "우선순위 A"
+      },
+      "priority_b": {
+        "name": "우선순위 B"
+      },
+      "renormalize_priority": {
+        "name": "우선순위 재정규화"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "clip_b": {
+        "name": "CLIP B"
+      },
+      "conditioning_a": {
+        "name": "컨디셔닝 A"
+      },
+      "conditioning_b": {
+        "name": "컨디셔닝 B"
+      },
+      "pooled_from": {
+        "name": "pooled 소스"
+      },
+      "merge_attention_mask": {
+        "name": "어텐션 마스크 병합"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "컨디셔닝"
+      }
+    }
+  },
+  "InhumanCharacterSelectCN": {
+    "display_name": "KKR Inhuman Character Select",
+    "inputs": {
+      "character": {
+        "name": "캐릭터"
+      },
+      "random_action_seed": {
+        "name": "랜덤 동작 시드"
+      },
+      "character_weight": {
+        "name": "캐릭터 가중치"
+      },
+      "insert_before_character": {
+        "name": "캐릭터 앞에 삽입"
+      },
+      "custom_prompt": {
+        "name": "사용자 지정 프롬프트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "프롬프트"
+      },
+      "1": {
+        "name": "정보"
+      }
+    }
+  },
+  "KKR efficiency ADV. Ksampler": {
+    "display_name": "KKR efficiency ADV. Ksampler",
+    "inputs": {
+      "model": {
+        "name": "모델"
+      },
+      "add_noise": {
+        "name": "노이즈 추가"
+      },
+      "noise_seed": {
+        "name": "노이즈 시드"
+      },
+      "steps": {
+        "name": "스텝 수"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "샘플러"
+      },
+      "scheduler": {
+        "name": "스케줄러"
+      },
+      "positive": {
+        "name": "긍정"
+      },
+      "negative": {
+        "name": "부정"
+      },
+      "latent_image": {
+        "name": "잠재 이미지"
+      },
+      "start_at_step": {
+        "name": "시작 스텝"
+      },
+      "end_at_step": {
+        "name": "종료 스텝"
+      },
+      "return_with_leftover_noise": {
+        "name": "남은 노이즈 반환"
+      },
+      "preview_method": {
+        "name": "미리보기 방식"
+      },
+      "vae_decode": {
+        "name": "VAE 디코드"
+      },
+      "optional_vae": {
+        "name": "선택 VAE"
+      },
+      "script": {
+        "name": "스크립트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "모델"
+      },
+      "1": {
+        "name": "CONDITIONING+"
+      },
+      "2": {
+        "name": "CONDITIONING-"
+      },
+      "3": {
+        "name": "잠재"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "이미지"
+      }
+    }
+  },
+  "KKR efficiency HighRes-Fix Script": {
+    "display_name": "KKR efficiency HighRes-Fix Script",
+    "inputs": {
+      "upscale_type": {
+        "name": "업스케일 유형"
+      },
+      "hires_ckpt_name": {
+        "name": "고해상도 체크포인트"
+      },
+      "latent_upscaler": {
+        "name": "잠재 업스케일러"
+      },
+      "pixel_upscaler": {
+        "name": "픽셀 업스케일러"
+      },
+      "upscale_by": {
+        "name": "업스케일 배율"
+      },
+      "use_same_seed": {
+        "name": "동일 시드 사용"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "hires_steps": {
+        "name": "고해상도 스텝"
+      },
+      "denoise": {
+        "name": "디노이즈"
+      },
+      "iterations": {
+        "name": "반복 횟수"
+      },
+      "use_controlnet": {
+        "name": "ControlNet 사용"
+      },
+      "control_net_name": {
+        "name": "ControlNet 이름"
+      },
+      "strength": {
+        "name": "강도"
+      },
+      "preprocessor": {
+        "name": "전처리기"
+      },
+      "preprocessor_imgs": {
+        "name": "전처리 이미지"
+      },
+      "script": {
+        "name": "스크립트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "스크립트"
+      }
+    }
+  },
+  "KKR efficiency Image Overlay": {
+    "display_name": "KKR efficiency Image Overlay",
+    "inputs": {
+      "base_image": {
+        "name": "기본 이미지"
+      },
+      "overlay_image": {
+        "name": "오버레이 이미지"
+      },
+      "overlay_resize": {
+        "name": "오버레이 크기 조정"
+      },
+      "resize_method": {
+        "name": "크기 조정 방식"
+      },
+      "rescale_factor": {
+        "name": "재조정 계수"
+      },
+      "width": {
+        "name": "너비"
+      },
+      "height": {
+        "name": "높이"
+      },
+      "x_offset": {
+        "name": "X 오프셋"
+      },
+      "y_offset": {
+        "name": "Y 오프셋"
+      },
+      "rotation": {
+        "name": "회전"
+      },
+      "opacity": {
+        "name": "불투명도"
+      },
+      "optional_mask": {
+        "name": "선택 마스크"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "이미지"
+      }
+    }
+  },
+  "KKR efficiency Join XY Inputs of Same Type": {
+    "display_name": "KKR efficiency Join XY Inputs of Same Type",
+    "inputs": {
+      "XY_1": {
+        "name": "XY 1"
+      },
+      "XY_2": {
+        "name": "XY 2"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency Ksampler": {
+    "display_name": "KKR efficiency Ksampler",
+    "inputs": {
+      "model": {
+        "name": "모델"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "steps": {
+        "name": "스텝 수"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "샘플러"
+      },
+      "scheduler": {
+        "name": "스케줄러"
+      },
+      "positive": {
+        "name": "긍정"
+      },
+      "negative": {
+        "name": "부정"
+      },
+      "latent_image": {
+        "name": "잠재 이미지"
+      },
+      "denoise": {
+        "name": "디노이즈"
+      },
+      "preview_method": {
+        "name": "미리보기 방식"
+      },
+      "vae_decode": {
+        "name": "VAE 디코드"
+      },
+      "optional_vae": {
+        "name": "선택 VAE"
+      },
+      "script": {
+        "name": "스크립트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "모델"
+      },
+      "1": {
+        "name": "CONDITIONING+"
+      },
+      "2": {
+        "name": "CONDITIONING-"
+      },
+      "3": {
+        "name": "잠재"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "이미지"
+      }
+    }
+  },
+  "KKR efficiency LoRA Stack to String": {
+    "display_name": "KKR efficiency LoRA Stack to String",
+    "inputs": {
+      "lora_stack": {
+        "name": "LoRA 스택"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "LoRA 문자열"
+      }
+    }
+  },
+  "KKR efficiency Manual XY Entry Info": {
+    "display_name": "KKR efficiency Manual XY Entry Info",
+    "inputs": {
+      "notes": {
+        "name": "메모"
+      }
+    }
+  },
+  "KKR efficiency Noise Control Script": {
+    "display_name": "KKR efficiency Noise Control Script",
+    "inputs": {
+      "rng_source": {
+        "name": "난수 소스"
+      },
+      "cfg_denoiser": {
+        "name": "CFG 디노이저"
+      },
+      "add_seed_noise": {
+        "name": "시드 노이즈 추가"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "weight": {
+        "name": "가중치"
+      },
+      "script": {
+        "name": "스크립트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "스크립트"
+      }
+    }
+  },
+  "KKR efficiency SDXL Ksampler": {
+    "display_name": "KKR efficiency SDXL Ksampler",
+    "inputs": {
+      "sdxl_tuple": {
+        "name": "SDXL 튜플"
+      },
+      "noise_seed": {
+        "name": "노이즈 시드"
+      },
+      "steps": {
+        "name": "스텝 수"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "샘플러"
+      },
+      "scheduler": {
+        "name": "스케줄러"
+      },
+      "latent_image": {
+        "name": "잠재 이미지"
+      },
+      "start_at_step": {
+        "name": "시작 스텝"
+      },
+      "refine_at_step": {
+        "name": "리파인 스텝"
+      },
+      "preview_method": {
+        "name": "미리보기 방식"
+      },
+      "vae_decode": {
+        "name": "VAE 디코드"
+      },
+      "optional_vae": {
+        "name": "선택 VAE"
+      },
+      "script": {
+        "name": "스크립트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "SDXL 튜플"
+      },
+      "1": {
+        "name": "잠재"
+      },
+      "2": {
+        "name": "VAE"
+      },
+      "3": {
+        "name": "이미지"
+      }
+    }
+  },
+  "KKR efficiency Tiled Upscaler Script": {
+    "display_name": "KKR efficiency Tiled Upscaler Script",
+    "inputs": {
+      "upscale_by": {
+        "name": "업스케일 배율"
+      },
+      "tile_size": {
+        "name": "타일 크기"
+      },
+      "tiling_strategy": {
+        "name": "타일링 전략"
+      },
+      "tiling_steps": {
+        "name": "타일링 스텝"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "denoise": {
+        "name": "디노이즈"
+      },
+      "use_controlnet": {
+        "name": "ControlNet 사용"
+      },
+      "tile_controlnet": {
+        "name": "타일 ControlNet"
+      },
+      "strength": {
+        "name": "강도"
+      },
+      "script": {
+        "name": "스크립트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "스크립트"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Add/Return Noise": {
+    "display_name": "KKR efficiency XY Input: Add/Return Noise",
+    "inputs": {
+      "XY_type": {
+        "name": "XY 유형"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Aesthetic Score": {
+    "display_name": "KKR efficiency XY Input: Aesthetic Score",
+    "inputs": {
+      "target_ascore": {
+        "name": "목표 미적 점수"
+      },
+      "batch_count": {
+        "name": "배치 수"
+      },
+      "first_ascore": {
+        "name": "시작 미적 점수"
+      },
+      "last_ascore": {
+        "name": "종료 미적 점수"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: CFG Scale": {
+    "display_name": "KKR efficiency XY Input: CFG Scale",
+    "inputs": {
+      "batch_count": {
+        "name": "배치 수"
+      },
+      "first_cfg": {
+        "name": "시작 CFG"
+      },
+      "last_cfg": {
+        "name": "종료 CFG"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Checkpoint": {
+    "display_name": "KKR efficiency XY Input: Checkpoint",
+    "inputs": {
+      "target_ckpt": {
+        "name": "대상 체크포인트"
+      },
+      "input_mode": {
+        "name": "입력 모드"
+      },
+      "batch_path": {
+        "name": "배치 경로"
+      },
+      "subdirectories": {
+        "name": "하위 폴더"
+      },
+      "batch_sort": {
+        "name": "배치 정렬"
+      },
+      "batch_max": {
+        "name": "배치 최대"
+      },
+      "ckpt_count": {
+        "name": "체크포인트 수"
+      },
+      "ckpt_name_1": {
+        "name": "체크포인트 1"
+      },
+      "clip_skip_1": {
+        "name": "클립 스킵 1"
+      },
+      "vae_name_1": {
+        "name": "VAE 1"
+      },
+      "ckpt_name_2": {
+        "name": "체크포인트 2"
+      },
+      "clip_skip_2": {
+        "name": "클립 스킵 2"
+      },
+      "vae_name_2": {
+        "name": "VAE 2"
+      },
+      "ckpt_name_3": {
+        "name": "체크포인트 3"
+      },
+      "clip_skip_3": {
+        "name": "클립 스킵 3"
+      },
+      "vae_name_3": {
+        "name": "VAE 3"
+      },
+      "ckpt_name_4": {
+        "name": "체크포인트 4"
+      },
+      "clip_skip_4": {
+        "name": "클립 스킵 4"
+      },
+      "vae_name_4": {
+        "name": "VAE 4"
+      },
+      "ckpt_name_5": {
+        "name": "체크포인트 5"
+      },
+      "clip_skip_5": {
+        "name": "클립 스킵 5"
+      },
+      "vae_name_5": {
+        "name": "VAE 5"
+      },
+      "ckpt_name_6": {
+        "name": "체크포인트 6"
+      },
+      "clip_skip_6": {
+        "name": "클립 스킵 6"
+      },
+      "vae_name_6": {
+        "name": "VAE 6"
+      },
+      "ckpt_name_7": {
+        "name": "체크포인트 7"
+      },
+      "clip_skip_7": {
+        "name": "클립 스킵 7"
+      },
+      "vae_name_7": {
+        "name": "VAE 7"
+      },
+      "ckpt_name_8": {
+        "name": "체크포인트 8"
+      },
+      "clip_skip_8": {
+        "name": "클립 스킵 8"
+      },
+      "vae_name_8": {
+        "name": "VAE 8"
+      },
+      "ckpt_name_9": {
+        "name": "체크포인트 9"
+      },
+      "clip_skip_9": {
+        "name": "클립 스킵 9"
+      },
+      "vae_name_9": {
+        "name": "VAE 9"
+      },
+      "ckpt_name_10": {
+        "name": "체크포인트 10"
+      },
+      "clip_skip_10": {
+        "name": "클립 스킵 10"
+      },
+      "vae_name_10": {
+        "name": "VAE 10"
+      },
+      "ckpt_name_11": {
+        "name": "체크포인트 11"
+      },
+      "clip_skip_11": {
+        "name": "클립 스킵 11"
+      },
+      "vae_name_11": {
+        "name": "VAE 11"
+      },
+      "ckpt_name_12": {
+        "name": "체크포인트 12"
+      },
+      "clip_skip_12": {
+        "name": "클립 스킵 12"
+      },
+      "vae_name_12": {
+        "name": "VAE 12"
+      },
+      "ckpt_name_13": {
+        "name": "체크포인트 13"
+      },
+      "clip_skip_13": {
+        "name": "클립 스킵 13"
+      },
+      "vae_name_13": {
+        "name": "VAE 13"
+      },
+      "ckpt_name_14": {
+        "name": "체크포인트 14"
+      },
+      "clip_skip_14": {
+        "name": "클립 스킵 14"
+      },
+      "vae_name_14": {
+        "name": "VAE 14"
+      },
+      "ckpt_name_15": {
+        "name": "체크포인트 15"
+      },
+      "clip_skip_15": {
+        "name": "클립 스킵 15"
+      },
+      "vae_name_15": {
+        "name": "VAE 15"
+      },
+      "ckpt_name_16": {
+        "name": "체크포인트 16"
+      },
+      "clip_skip_16": {
+        "name": "클립 스킵 16"
+      },
+      "vae_name_16": {
+        "name": "VAE 16"
+      },
+      "ckpt_name_17": {
+        "name": "체크포인트 17"
+      },
+      "clip_skip_17": {
+        "name": "클립 스킵 17"
+      },
+      "vae_name_17": {
+        "name": "VAE 17"
+      },
+      "ckpt_name_18": {
+        "name": "체크포인트 18"
+      },
+      "clip_skip_18": {
+        "name": "클립 스킵 18"
+      },
+      "vae_name_18": {
+        "name": "VAE 18"
+      },
+      "ckpt_name_19": {
+        "name": "체크포인트 19"
+      },
+      "clip_skip_19": {
+        "name": "클립 스킵 19"
+      },
+      "vae_name_19": {
+        "name": "VAE 19"
+      },
+      "ckpt_name_20": {
+        "name": "체크포인트 20"
+      },
+      "clip_skip_20": {
+        "name": "클립 스킵 20"
+      },
+      "vae_name_20": {
+        "name": "VAE 20"
+      },
+      "ckpt_name_21": {
+        "name": "체크포인트 21"
+      },
+      "clip_skip_21": {
+        "name": "클립 스킵 21"
+      },
+      "vae_name_21": {
+        "name": "VAE 21"
+      },
+      "ckpt_name_22": {
+        "name": "체크포인트 22"
+      },
+      "clip_skip_22": {
+        "name": "클립 스킵 22"
+      },
+      "vae_name_22": {
+        "name": "VAE 22"
+      },
+      "ckpt_name_23": {
+        "name": "체크포인트 23"
+      },
+      "clip_skip_23": {
+        "name": "클립 스킵 23"
+      },
+      "vae_name_23": {
+        "name": "VAE 23"
+      },
+      "ckpt_name_24": {
+        "name": "체크포인트 24"
+      },
+      "clip_skip_24": {
+        "name": "클립 스킵 24"
+      },
+      "vae_name_24": {
+        "name": "VAE 24"
+      },
+      "ckpt_name_25": {
+        "name": "체크포인트 25"
+      },
+      "clip_skip_25": {
+        "name": "클립 스킵 25"
+      },
+      "vae_name_25": {
+        "name": "VAE 25"
+      },
+      "ckpt_name_26": {
+        "name": "체크포인트 26"
+      },
+      "clip_skip_26": {
+        "name": "클립 스킵 26"
+      },
+      "vae_name_26": {
+        "name": "VAE 26"
+      },
+      "ckpt_name_27": {
+        "name": "체크포인트 27"
+      },
+      "clip_skip_27": {
+        "name": "클립 스킵 27"
+      },
+      "vae_name_27": {
+        "name": "VAE 27"
+      },
+      "ckpt_name_28": {
+        "name": "체크포인트 28"
+      },
+      "clip_skip_28": {
+        "name": "클립 스킵 28"
+      },
+      "vae_name_28": {
+        "name": "VAE 28"
+      },
+      "ckpt_name_29": {
+        "name": "체크포인트 29"
+      },
+      "clip_skip_29": {
+        "name": "클립 스킵 29"
+      },
+      "vae_name_29": {
+        "name": "VAE 29"
+      },
+      "ckpt_name_30": {
+        "name": "체크포인트 30"
+      },
+      "clip_skip_30": {
+        "name": "클립 스킵 30"
+      },
+      "vae_name_30": {
+        "name": "VAE 30"
+      },
+      "ckpt_name_31": {
+        "name": "체크포인트 31"
+      },
+      "clip_skip_31": {
+        "name": "클립 스킵 31"
+      },
+      "vae_name_31": {
+        "name": "VAE 31"
+      },
+      "ckpt_name_32": {
+        "name": "체크포인트 32"
+      },
+      "clip_skip_32": {
+        "name": "클립 스킵 32"
+      },
+      "vae_name_32": {
+        "name": "VAE 32"
+      },
+      "ckpt_name_33": {
+        "name": "체크포인트 33"
+      },
+      "clip_skip_33": {
+        "name": "클립 스킵 33"
+      },
+      "vae_name_33": {
+        "name": "VAE 33"
+      },
+      "ckpt_name_34": {
+        "name": "체크포인트 34"
+      },
+      "clip_skip_34": {
+        "name": "클립 스킵 34"
+      },
+      "vae_name_34": {
+        "name": "VAE 34"
+      },
+      "ckpt_name_35": {
+        "name": "체크포인트 35"
+      },
+      "clip_skip_35": {
+        "name": "클립 스킵 35"
+      },
+      "vae_name_35": {
+        "name": "VAE 35"
+      },
+      "ckpt_name_36": {
+        "name": "체크포인트 36"
+      },
+      "clip_skip_36": {
+        "name": "클립 스킵 36"
+      },
+      "vae_name_36": {
+        "name": "VAE 36"
+      },
+      "ckpt_name_37": {
+        "name": "체크포인트 37"
+      },
+      "clip_skip_37": {
+        "name": "클립 스킵 37"
+      },
+      "vae_name_37": {
+        "name": "VAE 37"
+      },
+      "ckpt_name_38": {
+        "name": "체크포인트 38"
+      },
+      "clip_skip_38": {
+        "name": "클립 스킵 38"
+      },
+      "vae_name_38": {
+        "name": "VAE 38"
+      },
+      "ckpt_name_39": {
+        "name": "체크포인트 39"
+      },
+      "clip_skip_39": {
+        "name": "클립 스킵 39"
+      },
+      "vae_name_39": {
+        "name": "VAE 39"
+      },
+      "ckpt_name_40": {
+        "name": "체크포인트 40"
+      },
+      "clip_skip_40": {
+        "name": "클립 스킵 40"
+      },
+      "vae_name_40": {
+        "name": "VAE 40"
+      },
+      "ckpt_name_41": {
+        "name": "체크포인트 41"
+      },
+      "clip_skip_41": {
+        "name": "클립 스킵 41"
+      },
+      "vae_name_41": {
+        "name": "VAE 41"
+      },
+      "ckpt_name_42": {
+        "name": "체크포인트 42"
+      },
+      "clip_skip_42": {
+        "name": "클립 스킵 42"
+      },
+      "vae_name_42": {
+        "name": "VAE 42"
+      },
+      "ckpt_name_43": {
+        "name": "체크포인트 43"
+      },
+      "clip_skip_43": {
+        "name": "클립 스킵 43"
+      },
+      "vae_name_43": {
+        "name": "VAE 43"
+      },
+      "ckpt_name_44": {
+        "name": "체크포인트 44"
+      },
+      "clip_skip_44": {
+        "name": "클립 스킵 44"
+      },
+      "vae_name_44": {
+        "name": "VAE 44"
+      },
+      "ckpt_name_45": {
+        "name": "체크포인트 45"
+      },
+      "clip_skip_45": {
+        "name": "클립 스킵 45"
+      },
+      "vae_name_45": {
+        "name": "VAE 45"
+      },
+      "ckpt_name_46": {
+        "name": "체크포인트 46"
+      },
+      "clip_skip_46": {
+        "name": "클립 스킵 46"
+      },
+      "vae_name_46": {
+        "name": "VAE 46"
+      },
+      "ckpt_name_47": {
+        "name": "체크포인트 47"
+      },
+      "clip_skip_47": {
+        "name": "클립 스킵 47"
+      },
+      "vae_name_47": {
+        "name": "VAE 47"
+      },
+      "ckpt_name_48": {
+        "name": "체크포인트 48"
+      },
+      "clip_skip_48": {
+        "name": "클립 스킵 48"
+      },
+      "vae_name_48": {
+        "name": "VAE 48"
+      },
+      "ckpt_name_49": {
+        "name": "체크포인트 49"
+      },
+      "clip_skip_49": {
+        "name": "클립 스킵 49"
+      },
+      "vae_name_49": {
+        "name": "VAE 49"
+      },
+      "ckpt_name_50": {
+        "name": "체크포인트 50"
+      },
+      "clip_skip_50": {
+        "name": "클립 스킵 50"
+      },
+      "vae_name_50": {
+        "name": "VAE 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Clip Skip": {
+    "display_name": "KKR efficiency XY Input: Clip Skip",
+    "inputs": {
+      "target_ckpt": {
+        "name": "대상 체크포인트"
+      },
+      "batch_count": {
+        "name": "배치 수"
+      },
+      "first_clip_skip": {
+        "name": "시작 클립 스킵"
+      },
+      "last_clip_skip": {
+        "name": "종료 클립 스킵"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Control Net": {
+    "display_name": "KKR efficiency XY Input: Control Net",
+    "inputs": {
+      "control_net": {
+        "name": "ControlNet"
+      },
+      "image": {
+        "name": "이미지"
+      },
+      "target_parameter": {
+        "name": "대상 매개변수"
+      },
+      "batch_count": {
+        "name": "배치 수"
+      },
+      "first_strength": {
+        "name": "시작 강도"
+      },
+      "last_strength": {
+        "name": "종료 강도"
+      },
+      "first_start_percent": {
+        "name": "시작 시작 %"
+      },
+      "last_start_percent": {
+        "name": "종료 시작 %"
+      },
+      "first_end_percent": {
+        "name": "시작 종료 %"
+      },
+      "last_end_percent": {
+        "name": "종료 종료 %"
+      },
+      "strength": {
+        "name": "강도"
+      },
+      "start_percent": {
+        "name": "시작 %"
+      },
+      "end_percent": {
+        "name": "종료 %"
+      },
+      "cnet_stack": {
+        "name": "ControlNet 스택"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Control Net Plot": {
+    "display_name": "KKR efficiency XY Input: Control Net Plot",
+    "inputs": {
+      "control_net": {
+        "name": "ControlNet"
+      },
+      "image": {
+        "name": "이미지"
+      },
+      "plot_type": {
+        "name": "플롯 유형"
+      },
+      "strength": {
+        "name": "강도"
+      },
+      "start_percent": {
+        "name": "시작 %"
+      },
+      "end_percent": {
+        "name": "종료 %"
+      },
+      "X_batch_count": {
+        "name": "X 배치 수"
+      },
+      "X_first_value": {
+        "name": "X 시작 값"
+      },
+      "X_last_value": {
+        "name": "X 종료 값"
+      },
+      "Y_batch_count": {
+        "name": "Y 배치 수"
+      },
+      "Y_first_value": {
+        "name": "Y 시작 값"
+      },
+      "Y_last_value": {
+        "name": "Y 종료 값"
+      },
+      "cnet_stack": {
+        "name": "ControlNet 스택"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X"
+      },
+      "1": {
+        "name": "Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Denoise": {
+    "display_name": "KKR efficiency XY Input: Denoise",
+    "inputs": {
+      "batch_count": {
+        "name": "배치 수"
+      },
+      "first_denoise": {
+        "name": "시작 디노이즈"
+      },
+      "last_denoise": {
+        "name": "종료 디노이즈"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA": {
+    "display_name": "KKR efficiency XY Input: LoRA",
+    "inputs": {
+      "input_mode": {
+        "name": "입력 모드"
+      },
+      "batch_path": {
+        "name": "배치 경로"
+      },
+      "subdirectories": {
+        "name": "하위 폴더"
+      },
+      "batch_sort": {
+        "name": "배치 정렬"
+      },
+      "batch_max": {
+        "name": "배치 최대"
+      },
+      "lora_count": {
+        "name": "LoRA 수"
+      },
+      "model_strength": {
+        "name": "모델 강도"
+      },
+      "clip_strength": {
+        "name": "CLIP 강도"
+      },
+      "lora_name_1": {
+        "name": "LoRA 1"
+      },
+      "model_str_1": {
+        "name": "모델 강도 1"
+      },
+      "clip_str_1": {
+        "name": "CLIP 강도 1"
+      },
+      "lora_name_2": {
+        "name": "LoRA 2"
+      },
+      "model_str_2": {
+        "name": "모델 강도 2"
+      },
+      "clip_str_2": {
+        "name": "CLIP 강도 2"
+      },
+      "lora_name_3": {
+        "name": "LoRA 3"
+      },
+      "model_str_3": {
+        "name": "모델 강도 3"
+      },
+      "clip_str_3": {
+        "name": "CLIP 강도 3"
+      },
+      "lora_name_4": {
+        "name": "LoRA 4"
+      },
+      "model_str_4": {
+        "name": "모델 강도 4"
+      },
+      "clip_str_4": {
+        "name": "CLIP 강도 4"
+      },
+      "lora_name_5": {
+        "name": "LoRA 5"
+      },
+      "model_str_5": {
+        "name": "모델 강도 5"
+      },
+      "clip_str_5": {
+        "name": "CLIP 강도 5"
+      },
+      "lora_name_6": {
+        "name": "LoRA 6"
+      },
+      "model_str_6": {
+        "name": "모델 강도 6"
+      },
+      "clip_str_6": {
+        "name": "CLIP 강도 6"
+      },
+      "lora_name_7": {
+        "name": "LoRA 7"
+      },
+      "model_str_7": {
+        "name": "모델 강도 7"
+      },
+      "clip_str_7": {
+        "name": "CLIP 강도 7"
+      },
+      "lora_name_8": {
+        "name": "LoRA 8"
+      },
+      "model_str_8": {
+        "name": "모델 강도 8"
+      },
+      "clip_str_8": {
+        "name": "CLIP 강도 8"
+      },
+      "lora_name_9": {
+        "name": "LoRA 9"
+      },
+      "model_str_9": {
+        "name": "모델 강도 9"
+      },
+      "clip_str_9": {
+        "name": "CLIP 강도 9"
+      },
+      "lora_name_10": {
+        "name": "LoRA 10"
+      },
+      "model_str_10": {
+        "name": "모델 강도 10"
+      },
+      "clip_str_10": {
+        "name": "CLIP 강도 10"
+      },
+      "lora_name_11": {
+        "name": "LoRA 11"
+      },
+      "model_str_11": {
+        "name": "모델 강도 11"
+      },
+      "clip_str_11": {
+        "name": "CLIP 강도 11"
+      },
+      "lora_name_12": {
+        "name": "LoRA 12"
+      },
+      "model_str_12": {
+        "name": "모델 강도 12"
+      },
+      "clip_str_12": {
+        "name": "CLIP 강도 12"
+      },
+      "lora_name_13": {
+        "name": "LoRA 13"
+      },
+      "model_str_13": {
+        "name": "모델 강도 13"
+      },
+      "clip_str_13": {
+        "name": "CLIP 강도 13"
+      },
+      "lora_name_14": {
+        "name": "LoRA 14"
+      },
+      "model_str_14": {
+        "name": "모델 강도 14"
+      },
+      "clip_str_14": {
+        "name": "CLIP 강도 14"
+      },
+      "lora_name_15": {
+        "name": "LoRA 15"
+      },
+      "model_str_15": {
+        "name": "모델 강도 15"
+      },
+      "clip_str_15": {
+        "name": "CLIP 강도 15"
+      },
+      "lora_name_16": {
+        "name": "LoRA 16"
+      },
+      "model_str_16": {
+        "name": "모델 강도 16"
+      },
+      "clip_str_16": {
+        "name": "CLIP 강도 16"
+      },
+      "lora_name_17": {
+        "name": "LoRA 17"
+      },
+      "model_str_17": {
+        "name": "모델 강도 17"
+      },
+      "clip_str_17": {
+        "name": "CLIP 강도 17"
+      },
+      "lora_name_18": {
+        "name": "LoRA 18"
+      },
+      "model_str_18": {
+        "name": "모델 강도 18"
+      },
+      "clip_str_18": {
+        "name": "CLIP 강도 18"
+      },
+      "lora_name_19": {
+        "name": "LoRA 19"
+      },
+      "model_str_19": {
+        "name": "모델 강도 19"
+      },
+      "clip_str_19": {
+        "name": "CLIP 강도 19"
+      },
+      "lora_name_20": {
+        "name": "LoRA 20"
+      },
+      "model_str_20": {
+        "name": "모델 강도 20"
+      },
+      "clip_str_20": {
+        "name": "CLIP 강도 20"
+      },
+      "lora_name_21": {
+        "name": "LoRA 21"
+      },
+      "model_str_21": {
+        "name": "모델 강도 21"
+      },
+      "clip_str_21": {
+        "name": "CLIP 강도 21"
+      },
+      "lora_name_22": {
+        "name": "LoRA 22"
+      },
+      "model_str_22": {
+        "name": "모델 강도 22"
+      },
+      "clip_str_22": {
+        "name": "CLIP 강도 22"
+      },
+      "lora_name_23": {
+        "name": "LoRA 23"
+      },
+      "model_str_23": {
+        "name": "모델 강도 23"
+      },
+      "clip_str_23": {
+        "name": "CLIP 강도 23"
+      },
+      "lora_name_24": {
+        "name": "LoRA 24"
+      },
+      "model_str_24": {
+        "name": "모델 강도 24"
+      },
+      "clip_str_24": {
+        "name": "CLIP 강도 24"
+      },
+      "lora_name_25": {
+        "name": "LoRA 25"
+      },
+      "model_str_25": {
+        "name": "모델 강도 25"
+      },
+      "clip_str_25": {
+        "name": "CLIP 강도 25"
+      },
+      "lora_name_26": {
+        "name": "LoRA 26"
+      },
+      "model_str_26": {
+        "name": "모델 강도 26"
+      },
+      "clip_str_26": {
+        "name": "CLIP 강도 26"
+      },
+      "lora_name_27": {
+        "name": "LoRA 27"
+      },
+      "model_str_27": {
+        "name": "모델 강도 27"
+      },
+      "clip_str_27": {
+        "name": "CLIP 강도 27"
+      },
+      "lora_name_28": {
+        "name": "LoRA 28"
+      },
+      "model_str_28": {
+        "name": "모델 강도 28"
+      },
+      "clip_str_28": {
+        "name": "CLIP 강도 28"
+      },
+      "lora_name_29": {
+        "name": "LoRA 29"
+      },
+      "model_str_29": {
+        "name": "모델 강도 29"
+      },
+      "clip_str_29": {
+        "name": "CLIP 강도 29"
+      },
+      "lora_name_30": {
+        "name": "LoRA 30"
+      },
+      "model_str_30": {
+        "name": "모델 강도 30"
+      },
+      "clip_str_30": {
+        "name": "CLIP 강도 30"
+      },
+      "lora_name_31": {
+        "name": "LoRA 31"
+      },
+      "model_str_31": {
+        "name": "모델 강도 31"
+      },
+      "clip_str_31": {
+        "name": "CLIP 강도 31"
+      },
+      "lora_name_32": {
+        "name": "LoRA 32"
+      },
+      "model_str_32": {
+        "name": "모델 강도 32"
+      },
+      "clip_str_32": {
+        "name": "CLIP 강도 32"
+      },
+      "lora_name_33": {
+        "name": "LoRA 33"
+      },
+      "model_str_33": {
+        "name": "모델 강도 33"
+      },
+      "clip_str_33": {
+        "name": "CLIP 강도 33"
+      },
+      "lora_name_34": {
+        "name": "LoRA 34"
+      },
+      "model_str_34": {
+        "name": "모델 강도 34"
+      },
+      "clip_str_34": {
+        "name": "CLIP 강도 34"
+      },
+      "lora_name_35": {
+        "name": "LoRA 35"
+      },
+      "model_str_35": {
+        "name": "모델 강도 35"
+      },
+      "clip_str_35": {
+        "name": "CLIP 강도 35"
+      },
+      "lora_name_36": {
+        "name": "LoRA 36"
+      },
+      "model_str_36": {
+        "name": "모델 강도 36"
+      },
+      "clip_str_36": {
+        "name": "CLIP 강도 36"
+      },
+      "lora_name_37": {
+        "name": "LoRA 37"
+      },
+      "model_str_37": {
+        "name": "모델 강도 37"
+      },
+      "clip_str_37": {
+        "name": "CLIP 강도 37"
+      },
+      "lora_name_38": {
+        "name": "LoRA 38"
+      },
+      "model_str_38": {
+        "name": "모델 강도 38"
+      },
+      "clip_str_38": {
+        "name": "CLIP 강도 38"
+      },
+      "lora_name_39": {
+        "name": "LoRA 39"
+      },
+      "model_str_39": {
+        "name": "모델 강도 39"
+      },
+      "clip_str_39": {
+        "name": "CLIP 강도 39"
+      },
+      "lora_name_40": {
+        "name": "LoRA 40"
+      },
+      "model_str_40": {
+        "name": "모델 강도 40"
+      },
+      "clip_str_40": {
+        "name": "CLIP 강도 40"
+      },
+      "lora_name_41": {
+        "name": "LoRA 41"
+      },
+      "model_str_41": {
+        "name": "모델 강도 41"
+      },
+      "clip_str_41": {
+        "name": "CLIP 강도 41"
+      },
+      "lora_name_42": {
+        "name": "LoRA 42"
+      },
+      "model_str_42": {
+        "name": "모델 강도 42"
+      },
+      "clip_str_42": {
+        "name": "CLIP 강도 42"
+      },
+      "lora_name_43": {
+        "name": "LoRA 43"
+      },
+      "model_str_43": {
+        "name": "모델 강도 43"
+      },
+      "clip_str_43": {
+        "name": "CLIP 강도 43"
+      },
+      "lora_name_44": {
+        "name": "LoRA 44"
+      },
+      "model_str_44": {
+        "name": "모델 강도 44"
+      },
+      "clip_str_44": {
+        "name": "CLIP 강도 44"
+      },
+      "lora_name_45": {
+        "name": "LoRA 45"
+      },
+      "model_str_45": {
+        "name": "모델 강도 45"
+      },
+      "clip_str_45": {
+        "name": "CLIP 강도 45"
+      },
+      "lora_name_46": {
+        "name": "LoRA 46"
+      },
+      "model_str_46": {
+        "name": "모델 강도 46"
+      },
+      "clip_str_46": {
+        "name": "CLIP 강도 46"
+      },
+      "lora_name_47": {
+        "name": "LoRA 47"
+      },
+      "model_str_47": {
+        "name": "모델 강도 47"
+      },
+      "clip_str_47": {
+        "name": "CLIP 강도 47"
+      },
+      "lora_name_48": {
+        "name": "LoRA 48"
+      },
+      "model_str_48": {
+        "name": "모델 강도 48"
+      },
+      "clip_str_48": {
+        "name": "CLIP 강도 48"
+      },
+      "lora_name_49": {
+        "name": "LoRA 49"
+      },
+      "model_str_49": {
+        "name": "모델 강도 49"
+      },
+      "clip_str_49": {
+        "name": "CLIP 강도 49"
+      },
+      "lora_name_50": {
+        "name": "LoRA 50"
+      },
+      "model_str_50": {
+        "name": "모델 강도 50"
+      },
+      "clip_str_50": {
+        "name": "CLIP 강도 50"
+      },
+      "lora_stack": {
+        "name": "LoRA 스택"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA Plot": {
+    "display_name": "KKR efficiency XY Input: LoRA Plot",
+    "inputs": {
+      "input_mode": {
+        "name": "입력 모드"
+      },
+      "lora_name": {
+        "name": "LoRA 이름"
+      },
+      "model_strength": {
+        "name": "모델 강도"
+      },
+      "clip_strength": {
+        "name": "CLIP 강도"
+      },
+      "X_batch_count": {
+        "name": "X 배치 수"
+      },
+      "X_batch_path": {
+        "name": "X 배치 경로"
+      },
+      "X_subdirectories": {
+        "name": "X 하위 폴더"
+      },
+      "X_batch_sort": {
+        "name": "X 배치 정렬"
+      },
+      "X_first_value": {
+        "name": "X 시작 값"
+      },
+      "X_last_value": {
+        "name": "X 종료 값"
+      },
+      "Y_batch_count": {
+        "name": "Y 배치 수"
+      },
+      "Y_first_value": {
+        "name": "Y 시작 값"
+      },
+      "Y_last_value": {
+        "name": "Y 종료 값"
+      },
+      "lora_stack": {
+        "name": "LoRA 스택"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X"
+      },
+      "1": {
+        "name": "Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA Stacks": {
+    "display_name": "KKR efficiency XY Input: LoRA Stacks",
+    "inputs": {
+      "node_state": {
+        "name": "노드 상태"
+      },
+      "lora_stack_1": {
+        "name": "LoRA 스택 1"
+      },
+      "lora_stack_2": {
+        "name": "LoRA 스택 2"
+      },
+      "lora_stack_3": {
+        "name": "LoRA 스택 3"
+      },
+      "lora_stack_4": {
+        "name": "LoRA 스택 4"
+      },
+      "lora_stack_5": {
+        "name": "LoRA 스택 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Manual XY Entry": {
+    "display_name": "KKR efficiency XY Input: Manual XY Entry",
+    "inputs": {
+      "plot_type": {
+        "name": "플롯 유형"
+      },
+      "plot_value": {
+        "name": "플롯 값"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Prompt S/R": {
+    "display_name": "KKR efficiency XY Input: Prompt S/R",
+    "inputs": {
+      "target_prompt": {
+        "name": "대상 프롬프트"
+      },
+      "search_txt": {
+        "name": "검색 텍스트"
+      },
+      "replace_count": {
+        "name": "교체 수"
+      },
+      "replace_1": {
+        "name": "교체 1"
+      },
+      "replace_2": {
+        "name": "교체 2"
+      },
+      "replace_3": {
+        "name": "교체 3"
+      },
+      "replace_4": {
+        "name": "교체 4"
+      },
+      "replace_5": {
+        "name": "교체 5"
+      },
+      "replace_6": {
+        "name": "교체 6"
+      },
+      "replace_7": {
+        "name": "교체 7"
+      },
+      "replace_8": {
+        "name": "교체 8"
+      },
+      "replace_9": {
+        "name": "교체 9"
+      },
+      "replace_10": {
+        "name": "교체 10"
+      },
+      "replace_11": {
+        "name": "교체 11"
+      },
+      "replace_12": {
+        "name": "교체 12"
+      },
+      "replace_13": {
+        "name": "교체 13"
+      },
+      "replace_14": {
+        "name": "교체 14"
+      },
+      "replace_15": {
+        "name": "교체 15"
+      },
+      "replace_16": {
+        "name": "교체 16"
+      },
+      "replace_17": {
+        "name": "교체 17"
+      },
+      "replace_18": {
+        "name": "교체 18"
+      },
+      "replace_19": {
+        "name": "교체 19"
+      },
+      "replace_20": {
+        "name": "교체 20"
+      },
+      "replace_21": {
+        "name": "교체 21"
+      },
+      "replace_22": {
+        "name": "교체 22"
+      },
+      "replace_23": {
+        "name": "교체 23"
+      },
+      "replace_24": {
+        "name": "교체 24"
+      },
+      "replace_25": {
+        "name": "교체 25"
+      },
+      "replace_26": {
+        "name": "교체 26"
+      },
+      "replace_27": {
+        "name": "교체 27"
+      },
+      "replace_28": {
+        "name": "교체 28"
+      },
+      "replace_29": {
+        "name": "교체 29"
+      },
+      "replace_30": {
+        "name": "교체 30"
+      },
+      "replace_31": {
+        "name": "교체 31"
+      },
+      "replace_32": {
+        "name": "교체 32"
+      },
+      "replace_33": {
+        "name": "교체 33"
+      },
+      "replace_34": {
+        "name": "교체 34"
+      },
+      "replace_35": {
+        "name": "교체 35"
+      },
+      "replace_36": {
+        "name": "교체 36"
+      },
+      "replace_37": {
+        "name": "교체 37"
+      },
+      "replace_38": {
+        "name": "교체 38"
+      },
+      "replace_39": {
+        "name": "교체 39"
+      },
+      "replace_40": {
+        "name": "교체 40"
+      },
+      "replace_41": {
+        "name": "교체 41"
+      },
+      "replace_42": {
+        "name": "교체 42"
+      },
+      "replace_43": {
+        "name": "교체 43"
+      },
+      "replace_44": {
+        "name": "교체 44"
+      },
+      "replace_45": {
+        "name": "교체 45"
+      },
+      "replace_46": {
+        "name": "교체 46"
+      },
+      "replace_47": {
+        "name": "교체 47"
+      },
+      "replace_48": {
+        "name": "교체 48"
+      },
+      "replace_49": {
+        "name": "교체 49"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Refiner On/Off": {
+    "display_name": "KKR efficiency XY Input: Refiner On/Off",
+    "inputs": {
+      "refine_at_percent": {
+        "name": "리파인 %"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Sampler/Scheduler": {
+    "display_name": "KKR efficiency XY Input: Sampler/Scheduler",
+    "inputs": {
+      "target_parameter": {
+        "name": "대상 매개변수"
+      },
+      "input_count": {
+        "name": "입력 수"
+      },
+      "sampler_1": {
+        "name": "샘플러 1"
+      },
+      "scheduler_1": {
+        "name": "스케줄러 1"
+      },
+      "sampler_2": {
+        "name": "샘플러 2"
+      },
+      "scheduler_2": {
+        "name": "스케줄러 2"
+      },
+      "sampler_3": {
+        "name": "샘플러 3"
+      },
+      "scheduler_3": {
+        "name": "스케줄러 3"
+      },
+      "sampler_4": {
+        "name": "샘플러 4"
+      },
+      "scheduler_4": {
+        "name": "스케줄러 4"
+      },
+      "sampler_5": {
+        "name": "샘플러 5"
+      },
+      "scheduler_5": {
+        "name": "스케줄러 5"
+      },
+      "sampler_6": {
+        "name": "샘플러 6"
+      },
+      "scheduler_6": {
+        "name": "스케줄러 6"
+      },
+      "sampler_7": {
+        "name": "샘플러 7"
+      },
+      "scheduler_7": {
+        "name": "스케줄러 7"
+      },
+      "sampler_8": {
+        "name": "샘플러 8"
+      },
+      "scheduler_8": {
+        "name": "스케줄러 8"
+      },
+      "sampler_9": {
+        "name": "샘플러 9"
+      },
+      "scheduler_9": {
+        "name": "스케줄러 9"
+      },
+      "sampler_10": {
+        "name": "샘플러 10"
+      },
+      "scheduler_10": {
+        "name": "스케줄러 10"
+      },
+      "sampler_11": {
+        "name": "샘플러 11"
+      },
+      "scheduler_11": {
+        "name": "스케줄러 11"
+      },
+      "sampler_12": {
+        "name": "샘플러 12"
+      },
+      "scheduler_12": {
+        "name": "스케줄러 12"
+      },
+      "sampler_13": {
+        "name": "샘플러 13"
+      },
+      "scheduler_13": {
+        "name": "스케줄러 13"
+      },
+      "sampler_14": {
+        "name": "샘플러 14"
+      },
+      "scheduler_14": {
+        "name": "스케줄러 14"
+      },
+      "sampler_15": {
+        "name": "샘플러 15"
+      },
+      "scheduler_15": {
+        "name": "스케줄러 15"
+      },
+      "sampler_16": {
+        "name": "샘플러 16"
+      },
+      "scheduler_16": {
+        "name": "스케줄러 16"
+      },
+      "sampler_17": {
+        "name": "샘플러 17"
+      },
+      "scheduler_17": {
+        "name": "스케줄러 17"
+      },
+      "sampler_18": {
+        "name": "샘플러 18"
+      },
+      "scheduler_18": {
+        "name": "스케줄러 18"
+      },
+      "sampler_19": {
+        "name": "샘플러 19"
+      },
+      "scheduler_19": {
+        "name": "스케줄러 19"
+      },
+      "sampler_20": {
+        "name": "샘플러 20"
+      },
+      "scheduler_20": {
+        "name": "스케줄러 20"
+      },
+      "sampler_21": {
+        "name": "샘플러 21"
+      },
+      "scheduler_21": {
+        "name": "스케줄러 21"
+      },
+      "sampler_22": {
+        "name": "샘플러 22"
+      },
+      "scheduler_22": {
+        "name": "스케줄러 22"
+      },
+      "sampler_23": {
+        "name": "샘플러 23"
+      },
+      "scheduler_23": {
+        "name": "스케줄러 23"
+      },
+      "sampler_24": {
+        "name": "샘플러 24"
+      },
+      "scheduler_24": {
+        "name": "스케줄러 24"
+      },
+      "sampler_25": {
+        "name": "샘플러 25"
+      },
+      "scheduler_25": {
+        "name": "스케줄러 25"
+      },
+      "sampler_26": {
+        "name": "샘플러 26"
+      },
+      "scheduler_26": {
+        "name": "스케줄러 26"
+      },
+      "sampler_27": {
+        "name": "샘플러 27"
+      },
+      "scheduler_27": {
+        "name": "스케줄러 27"
+      },
+      "sampler_28": {
+        "name": "샘플러 28"
+      },
+      "scheduler_28": {
+        "name": "스케줄러 28"
+      },
+      "sampler_29": {
+        "name": "샘플러 29"
+      },
+      "scheduler_29": {
+        "name": "스케줄러 29"
+      },
+      "sampler_30": {
+        "name": "샘플러 30"
+      },
+      "scheduler_30": {
+        "name": "스케줄러 30"
+      },
+      "sampler_31": {
+        "name": "샘플러 31"
+      },
+      "scheduler_31": {
+        "name": "스케줄러 31"
+      },
+      "sampler_32": {
+        "name": "샘플러 32"
+      },
+      "scheduler_32": {
+        "name": "스케줄러 32"
+      },
+      "sampler_33": {
+        "name": "샘플러 33"
+      },
+      "scheduler_33": {
+        "name": "스케줄러 33"
+      },
+      "sampler_34": {
+        "name": "샘플러 34"
+      },
+      "scheduler_34": {
+        "name": "스케줄러 34"
+      },
+      "sampler_35": {
+        "name": "샘플러 35"
+      },
+      "scheduler_35": {
+        "name": "스케줄러 35"
+      },
+      "sampler_36": {
+        "name": "샘플러 36"
+      },
+      "scheduler_36": {
+        "name": "스케줄러 36"
+      },
+      "sampler_37": {
+        "name": "샘플러 37"
+      },
+      "scheduler_37": {
+        "name": "스케줄러 37"
+      },
+      "sampler_38": {
+        "name": "샘플러 38"
+      },
+      "scheduler_38": {
+        "name": "스케줄러 38"
+      },
+      "sampler_39": {
+        "name": "샘플러 39"
+      },
+      "scheduler_39": {
+        "name": "스케줄러 39"
+      },
+      "sampler_40": {
+        "name": "샘플러 40"
+      },
+      "scheduler_40": {
+        "name": "스케줄러 40"
+      },
+      "sampler_41": {
+        "name": "샘플러 41"
+      },
+      "scheduler_41": {
+        "name": "스케줄러 41"
+      },
+      "sampler_42": {
+        "name": "샘플러 42"
+      },
+      "scheduler_42": {
+        "name": "스케줄러 42"
+      },
+      "sampler_43": {
+        "name": "샘플러 43"
+      },
+      "scheduler_43": {
+        "name": "스케줄러 43"
+      },
+      "sampler_44": {
+        "name": "샘플러 44"
+      },
+      "scheduler_44": {
+        "name": "스케줄러 44"
+      },
+      "sampler_45": {
+        "name": "샘플러 45"
+      },
+      "scheduler_45": {
+        "name": "스케줄러 45"
+      },
+      "sampler_46": {
+        "name": "샘플러 46"
+      },
+      "scheduler_46": {
+        "name": "스케줄러 46"
+      },
+      "sampler_47": {
+        "name": "샘플러 47"
+      },
+      "scheduler_47": {
+        "name": "스케줄러 47"
+      },
+      "sampler_48": {
+        "name": "샘플러 48"
+      },
+      "scheduler_48": {
+        "name": "스케줄러 48"
+      },
+      "sampler_49": {
+        "name": "샘플러 49"
+      },
+      "scheduler_49": {
+        "name": "스케줄러 49"
+      },
+      "sampler_50": {
+        "name": "샘플러 50"
+      },
+      "scheduler_50": {
+        "name": "스케줄러 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Seeds++ Batch": {
+    "display_name": "KKR efficiency XY Input: Seeds++ Batch",
+    "inputs": {
+      "batch_count": {
+        "name": "배치 수"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Steps": {
+    "display_name": "KKR efficiency XY Input: Steps",
+    "inputs": {
+      "target_parameter": {
+        "name": "대상 매개변수"
+      },
+      "batch_count": {
+        "name": "배치 수"
+      },
+      "first_step": {
+        "name": "시작 스텝"
+      },
+      "last_step": {
+        "name": "종료 스텝"
+      },
+      "first_start_step": {
+        "name": "시작 시작 스텝"
+      },
+      "last_start_step": {
+        "name": "종료 시작 스텝"
+      },
+      "first_end_step": {
+        "name": "시작 종료 스텝"
+      },
+      "last_end_step": {
+        "name": "종료 종료 스텝"
+      },
+      "first_refine_step": {
+        "name": "시작 리파인 스텝"
+      },
+      "last_refine_step": {
+        "name": "종료 리파인 스텝"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: VAE": {
+    "display_name": "KKR efficiency XY Input: VAE",
+    "inputs": {
+      "input_mode": {
+        "name": "입력 모드"
+      },
+      "batch_path": {
+        "name": "배치 경로"
+      },
+      "subdirectories": {
+        "name": "하위 폴더"
+      },
+      "batch_sort": {
+        "name": "배치 정렬"
+      },
+      "batch_max": {
+        "name": "배치 최대"
+      },
+      "vae_count": {
+        "name": "VAE 수"
+      },
+      "vae_name_1": {
+        "name": "VAE 1"
+      },
+      "vae_name_2": {
+        "name": "VAE 2"
+      },
+      "vae_name_3": {
+        "name": "VAE 3"
+      },
+      "vae_name_4": {
+        "name": "VAE 4"
+      },
+      "vae_name_5": {
+        "name": "VAE 5"
+      },
+      "vae_name_6": {
+        "name": "VAE 6"
+      },
+      "vae_name_7": {
+        "name": "VAE 7"
+      },
+      "vae_name_8": {
+        "name": "VAE 8"
+      },
+      "vae_name_9": {
+        "name": "VAE 9"
+      },
+      "vae_name_10": {
+        "name": "VAE 10"
+      },
+      "vae_name_11": {
+        "name": "VAE 11"
+      },
+      "vae_name_12": {
+        "name": "VAE 12"
+      },
+      "vae_name_13": {
+        "name": "VAE 13"
+      },
+      "vae_name_14": {
+        "name": "VAE 14"
+      },
+      "vae_name_15": {
+        "name": "VAE 15"
+      },
+      "vae_name_16": {
+        "name": "VAE 16"
+      },
+      "vae_name_17": {
+        "name": "VAE 17"
+      },
+      "vae_name_18": {
+        "name": "VAE 18"
+      },
+      "vae_name_19": {
+        "name": "VAE 19"
+      },
+      "vae_name_20": {
+        "name": "VAE 20"
+      },
+      "vae_name_21": {
+        "name": "VAE 21"
+      },
+      "vae_name_22": {
+        "name": "VAE 22"
+      },
+      "vae_name_23": {
+        "name": "VAE 23"
+      },
+      "vae_name_24": {
+        "name": "VAE 24"
+      },
+      "vae_name_25": {
+        "name": "VAE 25"
+      },
+      "vae_name_26": {
+        "name": "VAE 26"
+      },
+      "vae_name_27": {
+        "name": "VAE 27"
+      },
+      "vae_name_28": {
+        "name": "VAE 28"
+      },
+      "vae_name_29": {
+        "name": "VAE 29"
+      },
+      "vae_name_30": {
+        "name": "VAE 30"
+      },
+      "vae_name_31": {
+        "name": "VAE 31"
+      },
+      "vae_name_32": {
+        "name": "VAE 32"
+      },
+      "vae_name_33": {
+        "name": "VAE 33"
+      },
+      "vae_name_34": {
+        "name": "VAE 34"
+      },
+      "vae_name_35": {
+        "name": "VAE 35"
+      },
+      "vae_name_36": {
+        "name": "VAE 36"
+      },
+      "vae_name_37": {
+        "name": "VAE 37"
+      },
+      "vae_name_38": {
+        "name": "VAE 38"
+      },
+      "vae_name_39": {
+        "name": "VAE 39"
+      },
+      "vae_name_40": {
+        "name": "VAE 40"
+      },
+      "vae_name_41": {
+        "name": "VAE 41"
+      },
+      "vae_name_42": {
+        "name": "VAE 42"
+      },
+      "vae_name_43": {
+        "name": "VAE 43"
+      },
+      "vae_name_44": {
+        "name": "VAE 44"
+      },
+      "vae_name_45": {
+        "name": "VAE 45"
+      },
+      "vae_name_46": {
+        "name": "VAE 46"
+      },
+      "vae_name_47": {
+        "name": "VAE 47"
+      },
+      "vae_name_48": {
+        "name": "VAE 48"
+      },
+      "vae_name_49": {
+        "name": "VAE 49"
+      },
+      "vae_name_50": {
+        "name": "VAE 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 또는 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Plot": {
+    "display_name": "KKR efficiency XY Plot",
+    "inputs": {
+      "grid_spacing": {
+        "name": "그리드 간격"
+      },
+      "XY_flip": {
+        "name": "X/Y 뒤집기"
+      },
+      "Y_label_orientation": {
+        "name": "Y 라벨 방향"
+      },
+      "cache_models": {
+        "name": "모델 캐시"
+      },
+      "ksampler_output_image": {
+        "name": "KSampler 출력 이미지"
+      },
+      "dependencies": {
+        "name": "의존성"
+      },
+      "X": {
+        "name": "X"
+      },
+      "Y": {
+        "name": "Y"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "스크립트"
+      }
+    }
+  },
+  "KKRGetNode": {
+    "display_name": "KKR Get (Get)",
+    "inputs": {
+      "key": {
+        "name": "키"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "값"
+      }
+    }
+  },
+  "KKRSaveImagePlus": {
+    "display_name": "KKR Image Output",
+    "description": "Save images and preview them in the node; toggle preview-only mode, privacy, filename, timestamp, output folder, and PNG metadata.",
+    "inputs": {
+      "images": {
+        "name": "이미지"
+      },
+      "filename": {
+        "name": "파일명"
+      },
+      "timestamp_mode": {
+        "name": "타임스탬프 모드"
+      },
+      "output_folder": {
+        "name": "출력 폴더"
+      },
+      "preview_only": {
+        "name": "미리보기만"
+      },
+      "save_metadata": {
+        "name": "메타데이터 저장"
+      },
+      "privacy": {
+        "name": "개인정보"
+      },
+      "auto_open_folder": {
+        "name": "폴더 자동 열기"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "이미지"
+      }
+    }
+  },
+  "KKRSetNode": {
+    "display_name": "KKR Set (Set)",
+    "inputs": {
+      "value": {
+        "name": "값"
+      },
+      "key": {
+        "name": "키"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "값"
+      }
+    }
+  },
+  "KKRWildcard": {
+    "display_name": "KKR Wildcard Resolver",
+    "description": "Expands __wildcards__ and {dynamic options} into a string, and shows the currently selected lines inside the node while you edit, without waiting for a queue run.",
+    "inputs": {
+      "text": {
+        "name": "텍스트"
+      },
+      "mode": {
+        "name": "모드"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "index": {
+        "name": "인덱스"
+      },
+      "break_mode": {
+        "name": "줄바꿈 모드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트"
+      },
+      "1": {
+        "name": "선택 항목"
+      }
+    }
+  },
+  "KKRWildcardPicker": {
+    "display_name": "KKR Wildcard Picker",
+    "description": "Pick a wildcard file from a dropdown and output one line as a string. The panel has a filter, live preview, and font-size follows canvas zoom.",
+    "inputs": {
+      "wildcard_file": {
+        "name": "와일드카드 파일"
+      },
+      "mode": {
+        "name": "모드"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "index": {
+        "name": "인덱스"
+      },
+      "break_mode": {
+        "name": "줄바꿈 모드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트"
+      },
+      "1": {
+        "name": "선택 항목"
+      }
+    }
+  },
+  "KSamplerAdvABCEfficiency": {
+    "display_name": "KKR KSampler Adv. ABC Efficiency",
+    "description": "KSampler Adv. (Efficient) with three segments (subject / enhancement / detail) switching at step splits, and per-stage CFG applied internally.",
+    "inputs": {
+      "model": {
+        "name": "모델"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "text_a": {
+        "name": "텍스트 A"
+      },
+      "text_b": {
+        "name": "텍스트 B"
+      },
+      "text_c": {
+        "name": "텍스트 C"
+      },
+      "mode": {
+        "name": "모드"
+      },
+      "negative": {
+        "name": "부정"
+      },
+      "latent_image": {
+        "name": "잠재 이미지"
+      },
+      "sampler_name": {
+        "name": "샘플러"
+      },
+      "scheduler": {
+        "name": "스케줄러"
+      },
+      "preview_method": {
+        "name": "미리보기 방식"
+      },
+      "vae_decode": {
+        "name": "VAE 디코드"
+      },
+      "optional_vae": {
+        "name": "선택 VAE"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "clip_b": {
+        "name": "CLIP B"
+      },
+      "clip_c": {
+        "name": "CLIP C"
+      },
+      "conditioning_a": {
+        "name": "컨디셔닝 A"
+      },
+      "conditioning_b": {
+        "name": "컨디셔닝 B"
+      },
+      "conditioning_c": {
+        "name": "컨디셔닝 C"
+      },
+      "steps": {
+        "name": "스텝 수"
+      },
+      "split1": {
+        "name": "분할 1"
+      },
+      "split2": {
+        "name": "분할 2"
+      },
+      "split3": {
+        "name": "분할 3"
+      },
+      "cfg_a": {
+        "name": "CFG A"
+      },
+      "cfg_b": {
+        "name": "CFG B"
+      },
+      "cfg_c": {
+        "name": "CFG C"
+      },
+      "stage_merge": {
+        "name": "단계 병합"
+      },
+      "add_noise": {
+        "name": "노이즈 추가"
+      },
+      "renoise_stages": {
+        "name": "단계별 재노이즈"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "모델"
+      },
+      "1": {
+        "name": "CONDITIONING+"
+      },
+      "2": {
+        "name": "CONDITIONING-"
+      },
+      "3": {
+        "name": "잠재"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "이미지"
+      }
+    }
+  },
+  "LoliCharacterSelectCN": {
+    "display_name": "KKR Loli Character Select",
+    "inputs": {
+      "character": {
+        "name": "캐릭터"
+      },
+      "random_action_seed": {
+        "name": "랜덤 동작 시드"
+      },
+      "character_weight": {
+        "name": "캐릭터 가중치"
+      },
+      "insert_before_character": {
+        "name": "캐릭터 앞에 삽입"
+      },
+      "custom_prompt": {
+        "name": "사용자 지정 프롬프트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "프롬프트"
+      },
+      "1": {
+        "name": "정보"
+      }
+    }
+  },
+  "MaleCharacterSelectCN": {
+    "display_name": "KKR Male Character Select",
+    "inputs": {
+      "character": {
+        "name": "캐릭터"
+      },
+      "random_action_seed": {
+        "name": "랜덤 동작 시드"
+      },
+      "character_weight": {
+        "name": "캐릭터 가중치"
+      },
+      "insert_before_character": {
+        "name": "캐릭터 앞에 삽입"
+      },
+      "custom_prompt": {
+        "name": "사용자 지정 프롬프트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "프롬프트"
+      },
+      "1": {
+        "name": "정보"
+      }
+    }
+  },
+  "MatureFemaleCharacterSelectCN": {
+    "display_name": "KKR Mature Female Character Select",
+    "inputs": {
+      "character": {
+        "name": "캐릭터"
+      },
+      "random_action_seed": {
+        "name": "랜덤 동작 시드"
+      },
+      "character_weight": {
+        "name": "캐릭터 가중치"
+      },
+      "insert_before_character": {
+        "name": "캐릭터 앞에 삽입"
+      },
+      "custom_prompt": {
+        "name": "사용자 지정 프롬프트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "프롬프트"
+      },
+      "1": {
+        "name": "정보"
+      }
+    }
+  },
+  "MyClothingAccessory": {
+    "display_name": "KKR Accessory Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyClothingColorReplace": {
+    "display_name": "KKR Clothing Dynamic Recolor",
+    "description": "Recolor clothing tags by part: top / skirt / gloves / socks / panties / shoes / accessory each get their own color; everything else uses the fallback color. All default to black.",
+    "inputs": {
+      "clothing": {
+        "name": "의상"
+      },
+      "top_color": {
+        "name": "상의 색상"
+      },
+      "skirt_color": {
+        "name": "치마 색상"
+      },
+      "gloves_color": {
+        "name": "장갑 색상"
+      },
+      "socks_color": {
+        "name": "양말 색상"
+      },
+      "panties_color": {
+        "name": "팬티 색상"
+      },
+      "shoes_color": {
+        "name": "신발 색상"
+      },
+      "accessory_color": {
+        "name": "액세서리 색상"
+      },
+      "other_color": {
+        "name": "기타 색상"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "의상"
+      }
+    }
+  },
+  "MyClothingDress": {
+    "display_name": "KKR Dress Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyClothingGloves": {
+    "display_name": "KKR Gloves Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyClothingHat": {
+    "display_name": "KKR Hat Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyClothingShoes": {
+    "display_name": "KKR Shoes Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyClothingSkirt": {
+    "display_name": "KKR Skirt Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyClothingSocks": {
+    "display_name": "KKR Socks Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyClothingTop": {
+    "display_name": "KKR Top Picker",
+    "inputs": {
+      "tag": {
+        "name": "태그"
+      },
+      "random": {
+        "name": "랜덤"
+      },
+      "seed": {
+        "name": "시드"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "태그"
+      }
+    }
+  },
+  "MyStringJoin": {
+    "display_name": "KKR String Join",
+    "inputs": {
+      "separator": {
+        "name": "구분자"
+      },
+      "separator_custom": {
+        "name": "사용자 지정 구분자"
+      },
+      "a": {
+        "name": "입력 A"
+      },
+      "b": {
+        "name": "입력 B"
+      },
+      "c": {
+        "name": "입력 C"
+      },
+      "d": {
+        "name": "입력 D"
+      },
+      "e": {
+        "name": "입력 E"
+      },
+      "f": {
+        "name": "입력 F"
+      },
+      "g": {
+        "name": "입력 G"
+      },
+      "h": {
+        "name": "입력 H"
+      },
+      "i": {
+        "name": "입력 I"
+      },
+      "j": {
+        "name": "입력 J"
+      },
+      "k": {
+        "name": "입력 K"
+      },
+      "l": {
+        "name": "입력 L"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트"
+      }
+    }
+  },
+  "MyStringReplace": {
+    "display_name": "KKR String Replace",
+    "inputs": {
+      "text": {
+        "name": "텍스트"
+      },
+      "find1": {
+        "name": "찾기 1"
+      },
+      "replace1": {
+        "name": "교체 1"
+      },
+      "find2": {
+        "name": "찾기 2"
+      },
+      "replace2": {
+        "name": "교체 2"
+      },
+      "find3": {
+        "name": "찾기 3"
+      },
+      "replace3": {
+        "name": "교체 3"
+      },
+      "find4": {
+        "name": "찾기 4"
+      },
+      "replace4": {
+        "name": "교체 4"
+      },
+      "find5": {
+        "name": "찾기 5"
+      },
+      "replace5": {
+        "name": "교체 5"
+      },
+      "find6": {
+        "name": "찾기 6"
+      },
+      "replace6": {
+        "name": "교체 6"
+      },
+      "find7": {
+        "name": "찾기 7"
+      },
+      "replace7": {
+        "name": "교체 7"
+      },
+      "find8": {
+        "name": "찾기 8"
+      },
+      "replace8": {
+        "name": "교체 8"
+      },
+      "find9": {
+        "name": "찾기 9"
+      },
+      "replace9": {
+        "name": "교체 9"
+      },
+      "find10": {
+        "name": "찾기 10"
+      },
+      "replace10": {
+        "name": "교체 10"
+      },
+      "find11": {
+        "name": "찾기 11"
+      },
+      "replace11": {
+        "name": "교체 11"
+      },
+      "find12": {
+        "name": "찾기 12"
+      },
+      "replace12": {
+        "name": "교체 12"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트"
+      }
+    }
+  },
+  "POSPromptComposer": {
+    "display_name": "KKR Structured Prompt",
+    "inputs": {
+      "view_mode": {
+        "name": "뷰 모드"
+      },
+      "view_preset": {
+        "name": "뷰 프리셋"
+      },
+      "view_strength": {
+        "name": "뷰 강도"
+      },
+      "separator": {
+        "name": "구분자"
+      },
+      "separator_custom": {
+        "name": "사용자 지정 구분자"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "fix_punctuation": {
+        "name": "문장부호 수정"
+      },
+      "slot_states": {
+        "name": "슬롯 상태"
+      },
+      "wildcard_config": {
+        "name": "와일드카드 설정"
+      },
+      "slot_order": {
+        "name": "슬롯 순서"
+      },
+      "quality": {
+        "name": "품질"
+      },
+      "style": {
+        "name": "스타일"
+      },
+      "material": {
+        "name": "재질"
+      },
+      "char_name": {
+        "name": "캐릭터 이름"
+      },
+      "body": {
+        "name": "신체"
+      },
+      "clothing": {
+        "name": "의상"
+      },
+      "clothing2": {
+        "name": "의상 2"
+      },
+      "pose": {
+        "name": "포즈"
+      },
+      "camera": {
+        "name": "카메라"
+      },
+      "camera2": {
+        "name": "카메라 2"
+      },
+      "scene": {
+        "name": "장면"
+      },
+      "man": {
+        "name": "남성"
+      },
+      "nsfw": {
+        "name": "NSFW"
+      },
+      "cum": {
+        "name": "사정"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트"
+      },
+      "1": {
+        "name": "품질"
+      },
+      "2": {
+        "name": "스타일"
+      },
+      "3": {
+        "name": "재질"
+      },
+      "4": {
+        "name": "캐릭터 이름"
+      },
+      "5": {
+        "name": "신체"
+      },
+      "6": {
+        "name": "의상"
+      },
+      "7": {
+        "name": "의상 2"
+      },
+      "8": {
+        "name": "포즈"
+      },
+      "9": {
+        "name": "카메라"
+      },
+      "10": {
+        "name": "카메라 2"
+      },
+      "11": {
+        "name": "장면"
+      },
+      "12": {
+        "name": "남성"
+      },
+      "13": {
+        "name": "NSFW"
+      },
+      "14": {
+        "name": "사정"
+      }
+    }
+  },
+  "POSPromptComposerV2": {
+    "display_name": "KKR Structured Prompt V2",
+    "inputs": {
+      "camera_mode": {
+        "name": "카메라 모드"
+      },
+      "camera_preset": {
+        "name": "카메라 프리셋"
+      },
+      "camera_strength": {
+        "name": "카메라 강도"
+      },
+      "camera2_mode": {
+        "name": "카메라 2 모드"
+      },
+      "camera2_preset": {
+        "name": "카메라 2 프리셋"
+      },
+      "camera2_strength": {
+        "name": "카메라 2 강도"
+      },
+      "separator": {
+        "name": "구분자"
+      },
+      "separator_custom": {
+        "name": "사용자 지정 구분자"
+      },
+      "seed": {
+        "name": "시드"
+      },
+      "fix_punctuation": {
+        "name": "문장부호 수정"
+      },
+      "slot_states": {
+        "name": "슬롯 상태"
+      },
+      "wildcard_config": {
+        "name": "와일드카드 설정"
+      },
+      "slot_order": {
+        "name": "슬롯 순서"
+      },
+      "quality": {
+        "name": "품질"
+      },
+      "style": {
+        "name": "스타일"
+      },
+      "material": {
+        "name": "재질"
+      },
+      "char_name": {
+        "name": "캐릭터 이름"
+      },
+      "body": {
+        "name": "신체"
+      },
+      "clothing": {
+        "name": "의상"
+      },
+      "clothing2": {
+        "name": "의상 2"
+      },
+      "pose": {
+        "name": "포즈"
+      },
+      "camera": {
+        "name": "카메라"
+      },
+      "camera2": {
+        "name": "카메라 2"
+      },
+      "scene": {
+        "name": "장면"
+      },
+      "man": {
+        "name": "남성"
+      },
+      "nsfw": {
+        "name": "NSFW"
+      },
+      "cum": {
+        "name": "사정"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트"
+      },
+      "1": {
+        "name": "품질"
+      },
+      "2": {
+        "name": "스타일"
+      },
+      "3": {
+        "name": "재질"
+      },
+      "4": {
+        "name": "캐릭터 이름"
+      },
+      "5": {
+        "name": "신체"
+      },
+      "6": {
+        "name": "의상"
+      },
+      "7": {
+        "name": "의상 2"
+      },
+      "8": {
+        "name": "포즈"
+      },
+      "9": {
+        "name": "카메라"
+      },
+      "10": {
+        "name": "카메라 2"
+      },
+      "11": {
+        "name": "장면"
+      },
+      "12": {
+        "name": "남성"
+      },
+      "13": {
+        "name": "NSFW"
+      },
+      "14": {
+        "name": "사정"
+      }
+    }
+  },
+  "SuperResolutionSelector": {
+    "display_name": "KKR Super Resolution Selector",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "종횡비"
+      },
+      "flip": {
+        "name": "뒤집기"
+      },
+      "megapixels": {
+        "name": "메가픽셀"
+      },
+      "batch_size": {
+        "name": "배치 크기"
+      },
+      "multiple": {
+        "name": "배수"
+      },
+      "custom_enabled": {
+        "name": "사용자 지정 크기 사용"
+      },
+      "custom_width": {
+        "name": "사용자 지정 너비"
+      },
+      "custom_height": {
+        "name": "사용자 지정 높이"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "너비"
+      },
+      "1": {
+        "name": "높이"
+      },
+      "2": {
+        "name": "해상도"
+      },
+      "3": {
+        "name": "잠재"
+      }
+    }
+  },
+  "YoungFemaleCharacterSelectCN": {
+    "display_name": "KKR Young Female Character Select",
+    "inputs": {
+      "character": {
+        "name": "캐릭터"
+      },
+      "random_action_seed": {
+        "name": "랜덤 동작 시드"
+      },
+      "character_weight": {
+        "name": "캐릭터 가중치"
+      },
+      "insert_before_character": {
+        "name": "캐릭터 앞에 삽입"
+      },
+      "custom_prompt": {
+        "name": "사용자 지정 프롬프트"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "프롬프트"
+      },
+      "1": {
+        "name": "정보"
+      }
+    }
+  }
+}

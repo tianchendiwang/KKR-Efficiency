@@ -1,61 +1,90 @@
 {
-  "ConditioningRebalanceV1": {
-    "display_name": "KKR 条件重平衡 v1",
-    "description": "主体 + 增强两段条件合并：文本在内置 CLIP 编码，文本非空时自动屏蔽对应的条件输入；合并时一并拼接 t5xxl 元数据，避免 Anima 只保留第一段 token。",
+  "ColorMigrationScheduler": {
+    "display_name": "KKR 色彩迁移调度器",
     "inputs": {
-      "text_a": {
-        "name": "主体",
-        "tooltip": "主体文本。非空时用 CLIP 编码，并屏蔽主体条件输入；留空则使用主体条件。"
+      "image": {
+        "name": "图像"
       },
-      "text_b": {
-        "name": "增强",
-        "tooltip": "增强文本（材质/提亮）。非空时用增强 CLIP 编码（未接则共用主体 CLIP），并屏蔽增强条件输入。"
+      "method": {
+        "name": "方法"
       },
-      "order": {
-        "name": "拼接顺序",
-        "tooltip": "两段 token 的先后。默认主体在前。"
+      "strength": {
+        "name": "强度"
       },
-      "priority_a": {
-        "name": "主体优先级",
-        "tooltip": "主体段的 token 数量倍率：大于 1 复制 token 提高注意力占比，小于 1 抽样减少。结构性调整，能真正改变结果。"
+      "color": {
+        "name": "颜色"
       },
-      "priority_b": {
-        "name": "增强优先级",
-        "tooltip": "增强段的 token 数量倍率：大于 1 复制 token，小于 1 抽样减少。提亮不够时先加这个。"
+      "source_color": {
+        "name": "源颜色"
       },
-      "renormalize_priority": {
-        "name": "保持总长度",
-        "tooltip": "开启后压缩另一段以维持总 token 数；关闭则只增减当前段，另一段不变。默认关闭。"
-      },
-      "clip": {
-        "name": "CLIP（主体）",
-        "tooltip": "主体文本使用的 CLIP；两段共用时只接这一个。"
-      },
-      "clip_b": {
-        "name": "CLIP（增强）",
-        "tooltip": "增强文本可选的独立 CLIP；不接则共用主体 CLIP。"
-      },
-      "conditioning_a": {
-        "name": "主体条件",
-        "tooltip": "可选。主体文本为空时使用；文本非空时忽略。"
-      },
-      "conditioning_b": {
-        "name": "增强条件",
-        "tooltip": "可选。增强文本为空时使用；文本非空时忽略。"
-      },
-      "pooled_from": {
-        "name": "pooled 来源",
-        "tooltip": "由哪一段提供 pooled_output。Anima 不使用；SDXL 系才需要注意。"
-      },
-      "merge_attention_mask": {
-        "name": "合并注意力遮罩",
-        "tooltip": "把两段的 attention_mask 一起拼接，避免合并后被遮住的 token 重新生效。"
+      "mask": {
+        "name": "蒙版"
       }
     },
     "outputs": {
       "0": {
-        "name": "条件",
-        "tooltip": "合并并重平衡后的 CONDITIONING。"
+        "name": "图像"
+      },
+      "1": {
+        "name": "源颜色"
+      },
+      "2": {
+        "name": "目标颜色"
+      },
+      "3": {
+        "name": "色相变化"
+      },
+      "4": {
+        "name": "饱和度变化"
+      },
+      "5": {
+        "name": "亮度变化"
+      },
+      "6": {
+        "name": "变化量"
+      }
+    }
+  },
+  "ColorSuperCaller": {
+    "display_name": "KKR 色彩超级调用器",
+    "inputs": {
+      "color": {
+        "name": "颜色"
+      },
+      "size": {
+        "name": "尺寸"
+      },
+      "custom_width": {
+        "name": "自定义宽度"
+      },
+      "custom_height": {
+        "name": "自定义高度"
+      },
+      "pastel": {
+        "name": "粉彩"
+      },
+      "size_as": {
+        "name": "参考尺寸"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "颜色"
+      },
+      "1": {
+        "name": "HEX"
+      },
+      "2": {
+        "name": "RGB"
+      },
+      "3": {
+        "name": "颜色名"
+      },
+      "4": {
+        "name": "图像"
+      },
+      "5": {
+        "name": "ANIMA 颜色名字"
       }
     }
   },
@@ -132,6 +161,2677 @@
       "1": {
         "name": "总步数",
         "tooltip": "总采样步数，接到采样器的 steps。"
+      }
+    }
+  },
+  "ConditioningRebalanceV1": {
+    "display_name": "KKR 条件重平衡 v1",
+    "description": "主体 + 增强两段条件合并：文本在内置 CLIP 编码，文本非空时自动屏蔽对应的条件输入；合并时一并拼接 t5xxl 元数据，避免 Anima 只保留第一段 token。",
+    "inputs": {
+      "text_a": {
+        "name": "主体",
+        "tooltip": "主体文本。非空时用 CLIP 编码，并屏蔽主体条件输入；留空则使用主体条件。"
+      },
+      "text_b": {
+        "name": "增强",
+        "tooltip": "增强文本（材质/提亮）。非空时用增强 CLIP 编码（未接则共用主体 CLIP），并屏蔽增强条件输入。"
+      },
+      "order": {
+        "name": "拼接顺序",
+        "tooltip": "两段 token 的先后。默认主体在前。"
+      },
+      "priority_a": {
+        "name": "主体优先级",
+        "tooltip": "主体段的 token 数量倍率：大于 1 复制 token 提高注意力占比，小于 1 抽样减少。结构性调整，能真正改变结果。"
+      },
+      "priority_b": {
+        "name": "增强优先级",
+        "tooltip": "增强段的 token 数量倍率：大于 1 复制 token，小于 1 抽样减少。提亮不够时先加这个。"
+      },
+      "renormalize_priority": {
+        "name": "保持总长度",
+        "tooltip": "开启后压缩另一段以维持总 token 数；关闭则只增减当前段，另一段不变。默认关闭。"
+      },
+      "clip": {
+        "name": "CLIP（主体）",
+        "tooltip": "主体文本使用的 CLIP；两段共用时只接这一个。"
+      },
+      "clip_b": {
+        "name": "CLIP（增强）",
+        "tooltip": "增强文本可选的独立 CLIP；不接则共用主体 CLIP。"
+      },
+      "conditioning_a": {
+        "name": "主体条件",
+        "tooltip": "可选。主体文本为空时使用；文本非空时忽略。"
+      },
+      "conditioning_b": {
+        "name": "增强条件",
+        "tooltip": "可选。增强文本为空时使用；文本非空时忽略。"
+      },
+      "pooled_from": {
+        "name": "pooled 来源",
+        "tooltip": "由哪一段提供 pooled_output。Anima 不使用；SDXL 系才需要注意。"
+      },
+      "merge_attention_mask": {
+        "name": "合并注意力遮罩",
+        "tooltip": "把两段的 attention_mask 一起拼接，避免合并后被遮住的 token 重新生效。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "条件",
+        "tooltip": "合并并重平衡后的 CONDITIONING。"
+      }
+    }
+  },
+  "InhumanCharacterSelectCN": {
+    "display_name": "KKR 非人类角色",
+    "inputs": {
+      "character": {
+        "name": "角色"
+      },
+      "random_action_seed": {
+        "name": "随机动作种子"
+      },
+      "character_weight": {
+        "name": "角色权重"
+      },
+      "insert_before_character": {
+        "name": "插入到角色前"
+      },
+      "custom_prompt": {
+        "name": "自定义提示词"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "信息"
+      }
+    }
+  },
+  "KKR efficiency ADV. Ksampler": {
+    "display_name": "KKR efficiency ADV. Ksampler",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "add_noise": {
+        "name": "加噪"
+      },
+      "noise_seed": {
+        "name": "噪声种子"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "positive": {
+        "name": "正向条件"
+      },
+      "negative": {
+        "name": "负向条件"
+      },
+      "latent_image": {
+        "name": "潜空间图像"
+      },
+      "start_at_step": {
+        "name": "起始步"
+      },
+      "end_at_step": {
+        "name": "结束步"
+      },
+      "return_with_leftover_noise": {
+        "name": "保留残留噪声返回"
+      },
+      "preview_method": {
+        "name": "预览方式"
+      },
+      "vae_decode": {
+        "name": "VAE 解码"
+      },
+      "optional_vae": {
+        "name": "可选 VAE"
+      },
+      "script": {
+        "name": "脚本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      },
+      "1": {
+        "name": "正向条件"
+      },
+      "2": {
+        "name": "负向条件"
+      },
+      "3": {
+        "name": "潜空间"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "图像"
+      }
+    }
+  },
+  "KKR efficiency HighRes-Fix Script": {
+    "display_name": "KKR efficiency HighRes-Fix Script",
+    "inputs": {
+      "upscale_type": {
+        "name": "放大类型"
+      },
+      "hires_ckpt_name": {
+        "name": "高清修复检查点"
+      },
+      "latent_upscaler": {
+        "name": "潜空间放大器"
+      },
+      "pixel_upscaler": {
+        "name": "像素放大器"
+      },
+      "upscale_by": {
+        "name": "放大倍数"
+      },
+      "use_same_seed": {
+        "name": "使用相同种子"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "hires_steps": {
+        "name": "高清修复步数"
+      },
+      "denoise": {
+        "name": "重绘幅度"
+      },
+      "iterations": {
+        "name": "迭代次数"
+      },
+      "use_controlnet": {
+        "name": "使用 ControlNet"
+      },
+      "control_net_name": {
+        "name": "ControlNet 名称"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "preprocessor": {
+        "name": "预处理器"
+      },
+      "preprocessor_imgs": {
+        "name": "预处理图像"
+      },
+      "script": {
+        "name": "脚本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "脚本"
+      }
+    }
+  },
+  "KKR efficiency Image Overlay": {
+    "display_name": "KKR efficiency Image Overlay",
+    "inputs": {
+      "base_image": {
+        "name": "基础图像"
+      },
+      "overlay_image": {
+        "name": "叠加图像"
+      },
+      "overlay_resize": {
+        "name": "叠加缩放"
+      },
+      "resize_method": {
+        "name": "缩放方式"
+      },
+      "rescale_factor": {
+        "name": "重缩放系数"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "x_offset": {
+        "name": "X 偏移"
+      },
+      "y_offset": {
+        "name": "Y 偏移"
+      },
+      "rotation": {
+        "name": "旋转"
+      },
+      "opacity": {
+        "name": "不透明度"
+      },
+      "optional_mask": {
+        "name": "可选蒙版"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "KKR efficiency Join XY Inputs of Same Type": {
+    "display_name": "KKR efficiency Join XY Inputs of Same Type",
+    "inputs": {
+      "XY_1": {
+        "name": "XY 1"
+      },
+      "XY_2": {
+        "name": "XY 2"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency Ksampler": {
+    "display_name": "KKR efficiency Ksampler",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "positive": {
+        "name": "正向条件"
+      },
+      "negative": {
+        "name": "负向条件"
+      },
+      "latent_image": {
+        "name": "潜空间图像"
+      },
+      "denoise": {
+        "name": "重绘幅度"
+      },
+      "preview_method": {
+        "name": "预览方式"
+      },
+      "vae_decode": {
+        "name": "VAE 解码"
+      },
+      "optional_vae": {
+        "name": "可选 VAE"
+      },
+      "script": {
+        "name": "脚本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      },
+      "1": {
+        "name": "正向条件"
+      },
+      "2": {
+        "name": "负向条件"
+      },
+      "3": {
+        "name": "潜空间"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "图像"
+      }
+    }
+  },
+  "KKR efficiency LoRA Stack to String": {
+    "display_name": "KKR efficiency LoRA Stack to String",
+    "inputs": {
+      "lora_stack": {
+        "name": "LoRA 堆栈"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "LoRA 字符串"
+      }
+    }
+  },
+  "KKR efficiency Manual XY Entry Info": {
+    "display_name": "KKR efficiency Manual XY Entry Info",
+    "inputs": {
+      "notes": {
+        "name": "备注"
+      }
+    }
+  },
+  "KKR efficiency Noise Control Script": {
+    "display_name": "KKR efficiency Noise Control Script",
+    "inputs": {
+      "rng_source": {
+        "name": "随机数源"
+      },
+      "cfg_denoiser": {
+        "name": "CFG 降噪器"
+      },
+      "add_seed_noise": {
+        "name": "添加种子噪声"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "weight": {
+        "name": "权重"
+      },
+      "script": {
+        "name": "脚本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "脚本"
+      }
+    }
+  },
+  "KKR efficiency SDXL Ksampler": {
+    "display_name": "KKR efficiency SDXL Ksampler",
+    "inputs": {
+      "sdxl_tuple": {
+        "name": "SDXL 元组"
+      },
+      "noise_seed": {
+        "name": "噪声种子"
+      },
+      "steps": {
+        "name": "步数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "采样器"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "latent_image": {
+        "name": "潜空间图像"
+      },
+      "start_at_step": {
+        "name": "起始步"
+      },
+      "refine_at_step": {
+        "name": "细化步数"
+      },
+      "preview_method": {
+        "name": "预览方式"
+      },
+      "vae_decode": {
+        "name": "VAE 解码"
+      },
+      "optional_vae": {
+        "name": "可选 VAE"
+      },
+      "script": {
+        "name": "脚本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "SDXL 元组"
+      },
+      "1": {
+        "name": "潜空间"
+      },
+      "2": {
+        "name": "VAE"
+      },
+      "3": {
+        "name": "图像"
+      }
+    }
+  },
+  "KKR efficiency Tiled Upscaler Script": {
+    "display_name": "KKR efficiency Tiled Upscaler Script",
+    "inputs": {
+      "upscale_by": {
+        "name": "放大倍数"
+      },
+      "tile_size": {
+        "name": "分块大小"
+      },
+      "tiling_strategy": {
+        "name": "分块策略"
+      },
+      "tiling_steps": {
+        "name": "分块步数"
+      },
+      "seed": {
+        "name": "种子"
+      },
+      "denoise": {
+        "name": "重绘幅度"
+      },
+      "use_controlnet": {
+        "name": "使用 ControlNet"
+      },
+      "tile_controlnet": {
+        "name": "分块 ControlNet"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "script": {
+        "name": "脚本"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "脚本"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Add/Return Noise": {
+    "display_name": "KKR efficiency XY Input: Add/Return Noise",
+    "inputs": {
+      "XY_type": {
+        "name": "XY 类型"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Aesthetic Score": {
+    "display_name": "KKR efficiency XY Input: Aesthetic Score",
+    "inputs": {
+      "target_ascore": {
+        "name": "目标美学分"
+      },
+      "batch_count": {
+        "name": "批量数量"
+      },
+      "first_ascore": {
+        "name": "起始美学分"
+      },
+      "last_ascore": {
+        "name": "结束美学分"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: CFG Scale": {
+    "display_name": "KKR efficiency XY Input: CFG Scale",
+    "inputs": {
+      "batch_count": {
+        "name": "批量数量"
+      },
+      "first_cfg": {
+        "name": "起始 CFG"
+      },
+      "last_cfg": {
+        "name": "结束 CFG"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Checkpoint": {
+    "display_name": "KKR efficiency XY Input: Checkpoint",
+    "inputs": {
+      "target_ckpt": {
+        "name": "目标检查点"
+      },
+      "input_mode": {
+        "name": "输入模式"
+      },
+      "batch_path": {
+        "name": "批量路径"
+      },
+      "subdirectories": {
+        "name": "包含子目录"
+      },
+      "batch_sort": {
+        "name": "批量排序"
+      },
+      "batch_max": {
+        "name": "批量上限"
+      },
+      "ckpt_count": {
+        "name": "检查点数量"
+      },
+      "ckpt_name_1": {
+        "name": "检查点 1"
+      },
+      "clip_skip_1": {
+        "name": "Clip Skip 1"
+      },
+      "vae_name_1": {
+        "name": "VAE 1"
+      },
+      "ckpt_name_2": {
+        "name": "检查点 2"
+      },
+      "clip_skip_2": {
+        "name": "Clip Skip 2"
+      },
+      "vae_name_2": {
+        "name": "VAE 2"
+      },
+      "ckpt_name_3": {
+        "name": "检查点 3"
+      },
+      "clip_skip_3": {
+        "name": "Clip Skip 3"
+      },
+      "vae_name_3": {
+        "name": "VAE 3"
+      },
+      "ckpt_name_4": {
+        "name": "检查点 4"
+      },
+      "clip_skip_4": {
+        "name": "Clip Skip 4"
+      },
+      "vae_name_4": {
+        "name": "VAE 4"
+      },
+      "ckpt_name_5": {
+        "name": "检查点 5"
+      },
+      "clip_skip_5": {
+        "name": "Clip Skip 5"
+      },
+      "vae_name_5": {
+        "name": "VAE 5"
+      },
+      "ckpt_name_6": {
+        "name": "检查点 6"
+      },
+      "clip_skip_6": {
+        "name": "Clip Skip 6"
+      },
+      "vae_name_6": {
+        "name": "VAE 6"
+      },
+      "ckpt_name_7": {
+        "name": "检查点 7"
+      },
+      "clip_skip_7": {
+        "name": "Clip Skip 7"
+      },
+      "vae_name_7": {
+        "name": "VAE 7"
+      },
+      "ckpt_name_8": {
+        "name": "检查点 8"
+      },
+      "clip_skip_8": {
+        "name": "Clip Skip 8"
+      },
+      "vae_name_8": {
+        "name": "VAE 8"
+      },
+      "ckpt_name_9": {
+        "name": "检查点 9"
+      },
+      "clip_skip_9": {
+        "name": "Clip Skip 9"
+      },
+      "vae_name_9": {
+        "name": "VAE 9"
+      },
+      "ckpt_name_10": {
+        "name": "检查点 10"
+      },
+      "clip_skip_10": {
+        "name": "Clip Skip 10"
+      },
+      "vae_name_10": {
+        "name": "VAE 10"
+      },
+      "ckpt_name_11": {
+        "name": "检查点 11"
+      },
+      "clip_skip_11": {
+        "name": "Clip Skip 11"
+      },
+      "vae_name_11": {
+        "name": "VAE 11"
+      },
+      "ckpt_name_12": {
+        "name": "检查点 12"
+      },
+      "clip_skip_12": {
+        "name": "Clip Skip 12"
+      },
+      "vae_name_12": {
+        "name": "VAE 12"
+      },
+      "ckpt_name_13": {
+        "name": "检查点 13"
+      },
+      "clip_skip_13": {
+        "name": "Clip Skip 13"
+      },
+      "vae_name_13": {
+        "name": "VAE 13"
+      },
+      "ckpt_name_14": {
+        "name": "检查点 14"
+      },
+      "clip_skip_14": {
+        "name": "Clip Skip 14"
+      },
+      "vae_name_14": {
+        "name": "VAE 14"
+      },
+      "ckpt_name_15": {
+        "name": "检查点 15"
+      },
+      "clip_skip_15": {
+        "name": "Clip Skip 15"
+      },
+      "vae_name_15": {
+        "name": "VAE 15"
+      },
+      "ckpt_name_16": {
+        "name": "检查点 16"
+      },
+      "clip_skip_16": {
+        "name": "Clip Skip 16"
+      },
+      "vae_name_16": {
+        "name": "VAE 16"
+      },
+      "ckpt_name_17": {
+        "name": "检查点 17"
+      },
+      "clip_skip_17": {
+        "name": "Clip Skip 17"
+      },
+      "vae_name_17": {
+        "name": "VAE 17"
+      },
+      "ckpt_name_18": {
+        "name": "检查点 18"
+      },
+      "clip_skip_18": {
+        "name": "Clip Skip 18"
+      },
+      "vae_name_18": {
+        "name": "VAE 18"
+      },
+      "ckpt_name_19": {
+        "name": "检查点 19"
+      },
+      "clip_skip_19": {
+        "name": "Clip Skip 19"
+      },
+      "vae_name_19": {
+        "name": "VAE 19"
+      },
+      "ckpt_name_20": {
+        "name": "检查点 20"
+      },
+      "clip_skip_20": {
+        "name": "Clip Skip 20"
+      },
+      "vae_name_20": {
+        "name": "VAE 20"
+      },
+      "ckpt_name_21": {
+        "name": "检查点 21"
+      },
+      "clip_skip_21": {
+        "name": "Clip Skip 21"
+      },
+      "vae_name_21": {
+        "name": "VAE 21"
+      },
+      "ckpt_name_22": {
+        "name": "检查点 22"
+      },
+      "clip_skip_22": {
+        "name": "Clip Skip 22"
+      },
+      "vae_name_22": {
+        "name": "VAE 22"
+      },
+      "ckpt_name_23": {
+        "name": "检查点 23"
+      },
+      "clip_skip_23": {
+        "name": "Clip Skip 23"
+      },
+      "vae_name_23": {
+        "name": "VAE 23"
+      },
+      "ckpt_name_24": {
+        "name": "检查点 24"
+      },
+      "clip_skip_24": {
+        "name": "Clip Skip 24"
+      },
+      "vae_name_24": {
+        "name": "VAE 24"
+      },
+      "ckpt_name_25": {
+        "name": "检查点 25"
+      },
+      "clip_skip_25": {
+        "name": "Clip Skip 25"
+      },
+      "vae_name_25": {
+        "name": "VAE 25"
+      },
+      "ckpt_name_26": {
+        "name": "检查点 26"
+      },
+      "clip_skip_26": {
+        "name": "Clip Skip 26"
+      },
+      "vae_name_26": {
+        "name": "VAE 26"
+      },
+      "ckpt_name_27": {
+        "name": "检查点 27"
+      },
+      "clip_skip_27": {
+        "name": "Clip Skip 27"
+      },
+      "vae_name_27": {
+        "name": "VAE 27"
+      },
+      "ckpt_name_28": {
+        "name": "检查点 28"
+      },
+      "clip_skip_28": {
+        "name": "Clip Skip 28"
+      },
+      "vae_name_28": {
+        "name": "VAE 28"
+      },
+      "ckpt_name_29": {
+        "name": "检查点 29"
+      },
+      "clip_skip_29": {
+        "name": "Clip Skip 29"
+      },
+      "vae_name_29": {
+        "name": "VAE 29"
+      },
+      "ckpt_name_30": {
+        "name": "检查点 30"
+      },
+      "clip_skip_30": {
+        "name": "Clip Skip 30"
+      },
+      "vae_name_30": {
+        "name": "VAE 30"
+      },
+      "ckpt_name_31": {
+        "name": "检查点 31"
+      },
+      "clip_skip_31": {
+        "name": "Clip Skip 31"
+      },
+      "vae_name_31": {
+        "name": "VAE 31"
+      },
+      "ckpt_name_32": {
+        "name": "检查点 32"
+      },
+      "clip_skip_32": {
+        "name": "Clip Skip 32"
+      },
+      "vae_name_32": {
+        "name": "VAE 32"
+      },
+      "ckpt_name_33": {
+        "name": "检查点 33"
+      },
+      "clip_skip_33": {
+        "name": "Clip Skip 33"
+      },
+      "vae_name_33": {
+        "name": "VAE 33"
+      },
+      "ckpt_name_34": {
+        "name": "检查点 34"
+      },
+      "clip_skip_34": {
+        "name": "Clip Skip 34"
+      },
+      "vae_name_34": {
+        "name": "VAE 34"
+      },
+      "ckpt_name_35": {
+        "name": "检查点 35"
+      },
+      "clip_skip_35": {
+        "name": "Clip Skip 35"
+      },
+      "vae_name_35": {
+        "name": "VAE 35"
+      },
+      "ckpt_name_36": {
+        "name": "检查点 36"
+      },
+      "clip_skip_36": {
+        "name": "Clip Skip 36"
+      },
+      "vae_name_36": {
+        "name": "VAE 36"
+      },
+      "ckpt_name_37": {
+        "name": "检查点 37"
+      },
+      "clip_skip_37": {
+        "name": "Clip Skip 37"
+      },
+      "vae_name_37": {
+        "name": "VAE 37"
+      },
+      "ckpt_name_38": {
+        "name": "检查点 38"
+      },
+      "clip_skip_38": {
+        "name": "Clip Skip 38"
+      },
+      "vae_name_38": {
+        "name": "VAE 38"
+      },
+      "ckpt_name_39": {
+        "name": "检查点 39"
+      },
+      "clip_skip_39": {
+        "name": "Clip Skip 39"
+      },
+      "vae_name_39": {
+        "name": "VAE 39"
+      },
+      "ckpt_name_40": {
+        "name": "检查点 40"
+      },
+      "clip_skip_40": {
+        "name": "Clip Skip 40"
+      },
+      "vae_name_40": {
+        "name": "VAE 40"
+      },
+      "ckpt_name_41": {
+        "name": "检查点 41"
+      },
+      "clip_skip_41": {
+        "name": "Clip Skip 41"
+      },
+      "vae_name_41": {
+        "name": "VAE 41"
+      },
+      "ckpt_name_42": {
+        "name": "检查点 42"
+      },
+      "clip_skip_42": {
+        "name": "Clip Skip 42"
+      },
+      "vae_name_42": {
+        "name": "VAE 42"
+      },
+      "ckpt_name_43": {
+        "name": "检查点 43"
+      },
+      "clip_skip_43": {
+        "name": "Clip Skip 43"
+      },
+      "vae_name_43": {
+        "name": "VAE 43"
+      },
+      "ckpt_name_44": {
+        "name": "检查点 44"
+      },
+      "clip_skip_44": {
+        "name": "Clip Skip 44"
+      },
+      "vae_name_44": {
+        "name": "VAE 44"
+      },
+      "ckpt_name_45": {
+        "name": "检查点 45"
+      },
+      "clip_skip_45": {
+        "name": "Clip Skip 45"
+      },
+      "vae_name_45": {
+        "name": "VAE 45"
+      },
+      "ckpt_name_46": {
+        "name": "检查点 46"
+      },
+      "clip_skip_46": {
+        "name": "Clip Skip 46"
+      },
+      "vae_name_46": {
+        "name": "VAE 46"
+      },
+      "ckpt_name_47": {
+        "name": "检查点 47"
+      },
+      "clip_skip_47": {
+        "name": "Clip Skip 47"
+      },
+      "vae_name_47": {
+        "name": "VAE 47"
+      },
+      "ckpt_name_48": {
+        "name": "检查点 48"
+      },
+      "clip_skip_48": {
+        "name": "Clip Skip 48"
+      },
+      "vae_name_48": {
+        "name": "VAE 48"
+      },
+      "ckpt_name_49": {
+        "name": "检查点 49"
+      },
+      "clip_skip_49": {
+        "name": "Clip Skip 49"
+      },
+      "vae_name_49": {
+        "name": "VAE 49"
+      },
+      "ckpt_name_50": {
+        "name": "检查点 50"
+      },
+      "clip_skip_50": {
+        "name": "Clip Skip 50"
+      },
+      "vae_name_50": {
+        "name": "VAE 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Clip Skip": {
+    "display_name": "KKR efficiency XY Input: Clip Skip",
+    "inputs": {
+      "target_ckpt": {
+        "name": "目标检查点"
+      },
+      "batch_count": {
+        "name": "批量数量"
+      },
+      "first_clip_skip": {
+        "name": "起始 Clip Skip"
+      },
+      "last_clip_skip": {
+        "name": "结束 Clip Skip"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Control Net": {
+    "display_name": "KKR efficiency XY Input: Control Net",
+    "inputs": {
+      "control_net": {
+        "name": "ControlNet"
+      },
+      "image": {
+        "name": "图像"
+      },
+      "target_parameter": {
+        "name": "目标参数"
+      },
+      "batch_count": {
+        "name": "批量数量"
+      },
+      "first_strength": {
+        "name": "起始强度"
+      },
+      "last_strength": {
+        "name": "结束强度"
+      },
+      "first_start_percent": {
+        "name": "起始开始百分比"
+      },
+      "last_start_percent": {
+        "name": "结束开始百分比"
+      },
+      "first_end_percent": {
+        "name": "起始结束百分比"
+      },
+      "last_end_percent": {
+        "name": "结束结束百分比"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "start_percent": {
+        "name": "起始百分比"
+      },
+      "end_percent": {
+        "name": "结束百分比"
+      },
+      "cnet_stack": {
+        "name": "ControlNet 堆栈"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Control Net Plot": {
+    "display_name": "KKR efficiency XY Input: Control Net Plot",
+    "inputs": {
+      "control_net": {
+        "name": "ControlNet"
+      },
+      "image": {
+        "name": "图像"
+      },
+      "plot_type": {
+        "name": "绘图类型"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "start_percent": {
+        "name": "起始百分比"
+      },
+      "end_percent": {
+        "name": "结束百分比"
+      },
+      "X_batch_count": {
+        "name": "X 批量数量"
+      },
+      "X_first_value": {
+        "name": "X 起始值"
+      },
+      "X_last_value": {
+        "name": "X 结束值"
+      },
+      "Y_batch_count": {
+        "name": "Y 批量数量"
+      },
+      "Y_first_value": {
+        "name": "Y 起始值"
+      },
+      "Y_last_value": {
+        "name": "Y 结束值"
+      },
+      "cnet_stack": {
+        "name": "ControlNet 堆栈"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X"
+      },
+      "1": {
+        "name": "Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Denoise": {
+    "display_name": "KKR efficiency XY Input: Denoise",
+    "inputs": {
+      "batch_count": {
+        "name": "批量数量"
+      },
+      "first_denoise": {
+        "name": "起始重绘幅度"
+      },
+      "last_denoise": {
+        "name": "结束重绘幅度"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA": {
+    "display_name": "KKR efficiency XY Input: LoRA",
+    "inputs": {
+      "input_mode": {
+        "name": "输入模式"
+      },
+      "batch_path": {
+        "name": "批量路径"
+      },
+      "subdirectories": {
+        "name": "包含子目录"
+      },
+      "batch_sort": {
+        "name": "批量排序"
+      },
+      "batch_max": {
+        "name": "批量上限"
+      },
+      "lora_count": {
+        "name": "LoRA 数量"
+      },
+      "model_strength": {
+        "name": "模型强度"
+      },
+      "clip_strength": {
+        "name": "CLIP 强度"
+      },
+      "lora_name_1": {
+        "name": "LoRA 1"
+      },
+      "model_str_1": {
+        "name": "模型强度 1"
+      },
+      "clip_str_1": {
+        "name": "CLIP 强度 1"
+      },
+      "lora_name_2": {
+        "name": "LoRA 2"
+      },
+      "model_str_2": {
+        "name": "模型强度 2"
+      },
+      "clip_str_2": {
+        "name": "CLIP 强度 2"
+      },
+      "lora_name_3": {
+        "name": "LoRA 3"
+      },
+      "model_str_3": {
+        "name": "模型强度 3"
+      },
+      "clip_str_3": {
+        "name": "CLIP 强度 3"
+      },
+      "lora_name_4": {
+        "name": "LoRA 4"
+      },
+      "model_str_4": {
+        "name": "模型强度 4"
+      },
+      "clip_str_4": {
+        "name": "CLIP 强度 4"
+      },
+      "lora_name_5": {
+        "name": "LoRA 5"
+      },
+      "model_str_5": {
+        "name": "模型强度 5"
+      },
+      "clip_str_5": {
+        "name": "CLIP 强度 5"
+      },
+      "lora_name_6": {
+        "name": "LoRA 6"
+      },
+      "model_str_6": {
+        "name": "模型强度 6"
+      },
+      "clip_str_6": {
+        "name": "CLIP 强度 6"
+      },
+      "lora_name_7": {
+        "name": "LoRA 7"
+      },
+      "model_str_7": {
+        "name": "模型强度 7"
+      },
+      "clip_str_7": {
+        "name": "CLIP 强度 7"
+      },
+      "lora_name_8": {
+        "name": "LoRA 8"
+      },
+      "model_str_8": {
+        "name": "模型强度 8"
+      },
+      "clip_str_8": {
+        "name": "CLIP 强度 8"
+      },
+      "lora_name_9": {
+        "name": "LoRA 9"
+      },
+      "model_str_9": {
+        "name": "模型强度 9"
+      },
+      "clip_str_9": {
+        "name": "CLIP 强度 9"
+      },
+      "lora_name_10": {
+        "name": "LoRA 10"
+      },
+      "model_str_10": {
+        "name": "模型强度 10"
+      },
+      "clip_str_10": {
+        "name": "CLIP 强度 10"
+      },
+      "lora_name_11": {
+        "name": "LoRA 11"
+      },
+      "model_str_11": {
+        "name": "模型强度 11"
+      },
+      "clip_str_11": {
+        "name": "CLIP 强度 11"
+      },
+      "lora_name_12": {
+        "name": "LoRA 12"
+      },
+      "model_str_12": {
+        "name": "模型强度 12"
+      },
+      "clip_str_12": {
+        "name": "CLIP 强度 12"
+      },
+      "lora_name_13": {
+        "name": "LoRA 13"
+      },
+      "model_str_13": {
+        "name": "模型强度 13"
+      },
+      "clip_str_13": {
+        "name": "CLIP 强度 13"
+      },
+      "lora_name_14": {
+        "name": "LoRA 14"
+      },
+      "model_str_14": {
+        "name": "模型强度 14"
+      },
+      "clip_str_14": {
+        "name": "CLIP 强度 14"
+      },
+      "lora_name_15": {
+        "name": "LoRA 15"
+      },
+      "model_str_15": {
+        "name": "模型强度 15"
+      },
+      "clip_str_15": {
+        "name": "CLIP 强度 15"
+      },
+      "lora_name_16": {
+        "name": "LoRA 16"
+      },
+      "model_str_16": {
+        "name": "模型强度 16"
+      },
+      "clip_str_16": {
+        "name": "CLIP 强度 16"
+      },
+      "lora_name_17": {
+        "name": "LoRA 17"
+      },
+      "model_str_17": {
+        "name": "模型强度 17"
+      },
+      "clip_str_17": {
+        "name": "CLIP 强度 17"
+      },
+      "lora_name_18": {
+        "name": "LoRA 18"
+      },
+      "model_str_18": {
+        "name": "模型强度 18"
+      },
+      "clip_str_18": {
+        "name": "CLIP 强度 18"
+      },
+      "lora_name_19": {
+        "name": "LoRA 19"
+      },
+      "model_str_19": {
+        "name": "模型强度 19"
+      },
+      "clip_str_19": {
+        "name": "CLIP 强度 19"
+      },
+      "lora_name_20": {
+        "name": "LoRA 20"
+      },
+      "model_str_20": {
+        "name": "模型强度 20"
+      },
+      "clip_str_20": {
+        "name": "CLIP 强度 20"
+      },
+      "lora_name_21": {
+        "name": "LoRA 21"
+      },
+      "model_str_21": {
+        "name": "模型强度 21"
+      },
+      "clip_str_21": {
+        "name": "CLIP 强度 21"
+      },
+      "lora_name_22": {
+        "name": "LoRA 22"
+      },
+      "model_str_22": {
+        "name": "模型强度 22"
+      },
+      "clip_str_22": {
+        "name": "CLIP 强度 22"
+      },
+      "lora_name_23": {
+        "name": "LoRA 23"
+      },
+      "model_str_23": {
+        "name": "模型强度 23"
+      },
+      "clip_str_23": {
+        "name": "CLIP 强度 23"
+      },
+      "lora_name_24": {
+        "name": "LoRA 24"
+      },
+      "model_str_24": {
+        "name": "模型强度 24"
+      },
+      "clip_str_24": {
+        "name": "CLIP 强度 24"
+      },
+      "lora_name_25": {
+        "name": "LoRA 25"
+      },
+      "model_str_25": {
+        "name": "模型强度 25"
+      },
+      "clip_str_25": {
+        "name": "CLIP 强度 25"
+      },
+      "lora_name_26": {
+        "name": "LoRA 26"
+      },
+      "model_str_26": {
+        "name": "模型强度 26"
+      },
+      "clip_str_26": {
+        "name": "CLIP 强度 26"
+      },
+      "lora_name_27": {
+        "name": "LoRA 27"
+      },
+      "model_str_27": {
+        "name": "模型强度 27"
+      },
+      "clip_str_27": {
+        "name": "CLIP 强度 27"
+      },
+      "lora_name_28": {
+        "name": "LoRA 28"
+      },
+      "model_str_28": {
+        "name": "模型强度 28"
+      },
+      "clip_str_28": {
+        "name": "CLIP 强度 28"
+      },
+      "lora_name_29": {
+        "name": "LoRA 29"
+      },
+      "model_str_29": {
+        "name": "模型强度 29"
+      },
+      "clip_str_29": {
+        "name": "CLIP 强度 29"
+      },
+      "lora_name_30": {
+        "name": "LoRA 30"
+      },
+      "model_str_30": {
+        "name": "模型强度 30"
+      },
+      "clip_str_30": {
+        "name": "CLIP 强度 30"
+      },
+      "lora_name_31": {
+        "name": "LoRA 31"
+      },
+      "model_str_31": {
+        "name": "模型强度 31"
+      },
+      "clip_str_31": {
+        "name": "CLIP 强度 31"
+      },
+      "lora_name_32": {
+        "name": "LoRA 32"
+      },
+      "model_str_32": {
+        "name": "模型强度 32"
+      },
+      "clip_str_32": {
+        "name": "CLIP 强度 32"
+      },
+      "lora_name_33": {
+        "name": "LoRA 33"
+      },
+      "model_str_33": {
+        "name": "模型强度 33"
+      },
+      "clip_str_33": {
+        "name": "CLIP 强度 33"
+      },
+      "lora_name_34": {
+        "name": "LoRA 34"
+      },
+      "model_str_34": {
+        "name": "模型强度 34"
+      },
+      "clip_str_34": {
+        "name": "CLIP 强度 34"
+      },
+      "lora_name_35": {
+        "name": "LoRA 35"
+      },
+      "model_str_35": {
+        "name": "模型强度 35"
+      },
+      "clip_str_35": {
+        "name": "CLIP 强度 35"
+      },
+      "lora_name_36": {
+        "name": "LoRA 36"
+      },
+      "model_str_36": {
+        "name": "模型强度 36"
+      },
+      "clip_str_36": {
+        "name": "CLIP 强度 36"
+      },
+      "lora_name_37": {
+        "name": "LoRA 37"
+      },
+      "model_str_37": {
+        "name": "模型强度 37"
+      },
+      "clip_str_37": {
+        "name": "CLIP 强度 37"
+      },
+      "lora_name_38": {
+        "name": "LoRA 38"
+      },
+      "model_str_38": {
+        "name": "模型强度 38"
+      },
+      "clip_str_38": {
+        "name": "CLIP 强度 38"
+      },
+      "lora_name_39": {
+        "name": "LoRA 39"
+      },
+      "model_str_39": {
+        "name": "模型强度 39"
+      },
+      "clip_str_39": {
+        "name": "CLIP 强度 39"
+      },
+      "lora_name_40": {
+        "name": "LoRA 40"
+      },
+      "model_str_40": {
+        "name": "模型强度 40"
+      },
+      "clip_str_40": {
+        "name": "CLIP 强度 40"
+      },
+      "lora_name_41": {
+        "name": "LoRA 41"
+      },
+      "model_str_41": {
+        "name": "模型强度 41"
+      },
+      "clip_str_41": {
+        "name": "CLIP 强度 41"
+      },
+      "lora_name_42": {
+        "name": "LoRA 42"
+      },
+      "model_str_42": {
+        "name": "模型强度 42"
+      },
+      "clip_str_42": {
+        "name": "CLIP 强度 42"
+      },
+      "lora_name_43": {
+        "name": "LoRA 43"
+      },
+      "model_str_43": {
+        "name": "模型强度 43"
+      },
+      "clip_str_43": {
+        "name": "CLIP 强度 43"
+      },
+      "lora_name_44": {
+        "name": "LoRA 44"
+      },
+      "model_str_44": {
+        "name": "模型强度 44"
+      },
+      "clip_str_44": {
+        "name": "CLIP 强度 44"
+      },
+      "lora_name_45": {
+        "name": "LoRA 45"
+      },
+      "model_str_45": {
+        "name": "模型强度 45"
+      },
+      "clip_str_45": {
+        "name": "CLIP 强度 45"
+      },
+      "lora_name_46": {
+        "name": "LoRA 46"
+      },
+      "model_str_46": {
+        "name": "模型强度 46"
+      },
+      "clip_str_46": {
+        "name": "CLIP 强度 46"
+      },
+      "lora_name_47": {
+        "name": "LoRA 47"
+      },
+      "model_str_47": {
+        "name": "模型强度 47"
+      },
+      "clip_str_47": {
+        "name": "CLIP 强度 47"
+      },
+      "lora_name_48": {
+        "name": "LoRA 48"
+      },
+      "model_str_48": {
+        "name": "模型强度 48"
+      },
+      "clip_str_48": {
+        "name": "CLIP 强度 48"
+      },
+      "lora_name_49": {
+        "name": "LoRA 49"
+      },
+      "model_str_49": {
+        "name": "模型强度 49"
+      },
+      "clip_str_49": {
+        "name": "CLIP 强度 49"
+      },
+      "lora_name_50": {
+        "name": "LoRA 50"
+      },
+      "model_str_50": {
+        "name": "模型强度 50"
+      },
+      "clip_str_50": {
+        "name": "CLIP 强度 50"
+      },
+      "lora_stack": {
+        "name": "LoRA 堆栈"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA Plot": {
+    "display_name": "KKR efficiency XY Input: LoRA Plot",
+    "inputs": {
+      "input_mode": {
+        "name": "输入模式"
+      },
+      "lora_name": {
+        "name": "LoRA 名称"
+      },
+      "model_strength": {
+        "name": "模型强度"
+      },
+      "clip_strength": {
+        "name": "CLIP 强度"
+      },
+      "X_batch_count": {
+        "name": "X 批量数量"
+      },
+      "X_batch_path": {
+        "name": "X 批量路径"
+      },
+      "X_subdirectories": {
+        "name": "X 包含子目录"
+      },
+      "X_batch_sort": {
+        "name": "X 批量排序"
+      },
+      "X_first_value": {
+        "name": "X 起始值"
+      },
+      "X_last_value": {
+        "name": "X 结束值"
+      },
+      "Y_batch_count": {
+        "name": "Y 批量数量"
+      },
+      "Y_first_value": {
+        "name": "Y 起始值"
+      },
+      "Y_last_value": {
+        "name": "Y 结束值"
+      },
+      "lora_stack": {
+        "name": "LoRA 堆栈"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X"
+      },
+      "1": {
+        "name": "Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA Stacks": {
+    "display_name": "KKR efficiency XY Input: LoRA Stacks",
+    "inputs": {
+      "node_state": {
+        "name": "节点状态"
+      },
+      "lora_stack_1": {
+        "name": "LoRA 堆栈 1"
+      },
+      "lora_stack_2": {
+        "name": "LoRA 堆栈 2"
+      },
+      "lora_stack_3": {
+        "name": "LoRA 堆栈 3"
+      },
+      "lora_stack_4": {
+        "name": "LoRA 堆栈 4"
+      },
+      "lora_stack_5": {
+        "name": "LoRA 堆栈 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Manual XY Entry": {
+    "display_name": "KKR efficiency XY Input: Manual XY Entry",
+    "inputs": {
+      "plot_type": {
+        "name": "绘图类型"
+      },
+      "plot_value": {
+        "name": "绘图值"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Prompt S/R": {
+    "display_name": "KKR efficiency XY Input: Prompt S/R",
+    "inputs": {
+      "target_prompt": {
+        "name": "目标提示词"
+      },
+      "search_txt": {
+        "name": "搜索文本"
+      },
+      "replace_count": {
+        "name": "替换数量"
+      },
+      "replace_1": {
+        "name": "替换 1"
+      },
+      "replace_2": {
+        "name": "替换 2"
+      },
+      "replace_3": {
+        "name": "替换 3"
+      },
+      "replace_4": {
+        "name": "替换 4"
+      },
+      "replace_5": {
+        "name": "替换 5"
+      },
+      "replace_6": {
+        "name": "替换 6"
+      },
+      "replace_7": {
+        "name": "替换 7"
+      },
+      "replace_8": {
+        "name": "替换 8"
+      },
+      "replace_9": {
+        "name": "替换 9"
+      },
+      "replace_10": {
+        "name": "替换 10"
+      },
+      "replace_11": {
+        "name": "替换 11"
+      },
+      "replace_12": {
+        "name": "替换 12"
+      },
+      "replace_13": {
+        "name": "替换 13"
+      },
+      "replace_14": {
+        "name": "替换 14"
+      },
+      "replace_15": {
+        "name": "替换 15"
+      },
+      "replace_16": {
+        "name": "替换 16"
+      },
+      "replace_17": {
+        "name": "替换 17"
+      },
+      "replace_18": {
+        "name": "替换 18"
+      },
+      "replace_19": {
+        "name": "替换 19"
+      },
+      "replace_20": {
+        "name": "替换 20"
+      },
+      "replace_21": {
+        "name": "替换 21"
+      },
+      "replace_22": {
+        "name": "替换 22"
+      },
+      "replace_23": {
+        "name": "替换 23"
+      },
+      "replace_24": {
+        "name": "替换 24"
+      },
+      "replace_25": {
+        "name": "替换 25"
+      },
+      "replace_26": {
+        "name": "替换 26"
+      },
+      "replace_27": {
+        "name": "替换 27"
+      },
+      "replace_28": {
+        "name": "替换 28"
+      },
+      "replace_29": {
+        "name": "替换 29"
+      },
+      "replace_30": {
+        "name": "替换 30"
+      },
+      "replace_31": {
+        "name": "替换 31"
+      },
+      "replace_32": {
+        "name": "替换 32"
+      },
+      "replace_33": {
+        "name": "替换 33"
+      },
+      "replace_34": {
+        "name": "替换 34"
+      },
+      "replace_35": {
+        "name": "替换 35"
+      },
+      "replace_36": {
+        "name": "替换 36"
+      },
+      "replace_37": {
+        "name": "替换 37"
+      },
+      "replace_38": {
+        "name": "替换 38"
+      },
+      "replace_39": {
+        "name": "替换 39"
+      },
+      "replace_40": {
+        "name": "替换 40"
+      },
+      "replace_41": {
+        "name": "替换 41"
+      },
+      "replace_42": {
+        "name": "替换 42"
+      },
+      "replace_43": {
+        "name": "替换 43"
+      },
+      "replace_44": {
+        "name": "替换 44"
+      },
+      "replace_45": {
+        "name": "替换 45"
+      },
+      "replace_46": {
+        "name": "替换 46"
+      },
+      "replace_47": {
+        "name": "替换 47"
+      },
+      "replace_48": {
+        "name": "替换 48"
+      },
+      "replace_49": {
+        "name": "替换 49"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Refiner On/Off": {
+    "display_name": "KKR efficiency XY Input: Refiner On/Off",
+    "inputs": {
+      "refine_at_percent": {
+        "name": "细化百分比"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Sampler/Scheduler": {
+    "display_name": "KKR efficiency XY Input: Sampler/Scheduler",
+    "inputs": {
+      "target_parameter": {
+        "name": "目标参数"
+      },
+      "input_count": {
+        "name": "输入数量"
+      },
+      "sampler_1": {
+        "name": "采样器 1"
+      },
+      "scheduler_1": {
+        "name": "调度器 1"
+      },
+      "sampler_2": {
+        "name": "采样器 2"
+      },
+      "scheduler_2": {
+        "name": "调度器 2"
+      },
+      "sampler_3": {
+        "name": "采样器 3"
+      },
+      "scheduler_3": {
+        "name": "调度器 3"
+      },
+      "sampler_4": {
+        "name": "采样器 4"
+      },
+      "scheduler_4": {
+        "name": "调度器 4"
+      },
+      "sampler_5": {
+        "name": "采样器 5"
+      },
+      "scheduler_5": {
+        "name": "调度器 5"
+      },
+      "sampler_6": {
+        "name": "采样器 6"
+      },
+      "scheduler_6": {
+        "name": "调度器 6"
+      },
+      "sampler_7": {
+        "name": "采样器 7"
+      },
+      "scheduler_7": {
+        "name": "调度器 7"
+      },
+      "sampler_8": {
+        "name": "采样器 8"
+      },
+      "scheduler_8": {
+        "name": "调度器 8"
+      },
+      "sampler_9": {
+        "name": "采样器 9"
+      },
+      "scheduler_9": {
+        "name": "调度器 9"
+      },
+      "sampler_10": {
+        "name": "采样器 10"
+      },
+      "scheduler_10": {
+        "name": "调度器 10"
+      },
+      "sampler_11": {
+        "name": "采样器 11"
+      },
+      "scheduler_11": {
+        "name": "调度器 11"
+      },
+      "sampler_12": {
+        "name": "采样器 12"
+      },
+      "scheduler_12": {
+        "name": "调度器 12"
+      },
+      "sampler_13": {
+        "name": "采样器 13"
+      },
+      "scheduler_13": {
+        "name": "调度器 13"
+      },
+      "sampler_14": {
+        "name": "采样器 14"
+      },
+      "scheduler_14": {
+        "name": "调度器 14"
+      },
+      "sampler_15": {
+        "name": "采样器 15"
+      },
+      "scheduler_15": {
+        "name": "调度器 15"
+      },
+      "sampler_16": {
+        "name": "采样器 16"
+      },
+      "scheduler_16": {
+        "name": "调度器 16"
+      },
+      "sampler_17": {
+        "name": "采样器 17"
+      },
+      "scheduler_17": {
+        "name": "调度器 17"
+      },
+      "sampler_18": {
+        "name": "采样器 18"
+      },
+      "scheduler_18": {
+        "name": "调度器 18"
+      },
+      "sampler_19": {
+        "name": "采样器 19"
+      },
+      "scheduler_19": {
+        "name": "调度器 19"
+      },
+      "sampler_20": {
+        "name": "采样器 20"
+      },
+      "scheduler_20": {
+        "name": "调度器 20"
+      },
+      "sampler_21": {
+        "name": "采样器 21"
+      },
+      "scheduler_21": {
+        "name": "调度器 21"
+      },
+      "sampler_22": {
+        "name": "采样器 22"
+      },
+      "scheduler_22": {
+        "name": "调度器 22"
+      },
+      "sampler_23": {
+        "name": "采样器 23"
+      },
+      "scheduler_23": {
+        "name": "调度器 23"
+      },
+      "sampler_24": {
+        "name": "采样器 24"
+      },
+      "scheduler_24": {
+        "name": "调度器 24"
+      },
+      "sampler_25": {
+        "name": "采样器 25"
+      },
+      "scheduler_25": {
+        "name": "调度器 25"
+      },
+      "sampler_26": {
+        "name": "采样器 26"
+      },
+      "scheduler_26": {
+        "name": "调度器 26"
+      },
+      "sampler_27": {
+        "name": "采样器 27"
+      },
+      "scheduler_27": {
+        "name": "调度器 27"
+      },
+      "sampler_28": {
+        "name": "采样器 28"
+      },
+      "scheduler_28": {
+        "name": "调度器 28"
+      },
+      "sampler_29": {
+        "name": "采样器 29"
+      },
+      "scheduler_29": {
+        "name": "调度器 29"
+      },
+      "sampler_30": {
+        "name": "采样器 30"
+      },
+      "scheduler_30": {
+        "name": "调度器 30"
+      },
+      "sampler_31": {
+        "name": "采样器 31"
+      },
+      "scheduler_31": {
+        "name": "调度器 31"
+      },
+      "sampler_32": {
+        "name": "采样器 32"
+      },
+      "scheduler_32": {
+        "name": "调度器 32"
+      },
+      "sampler_33": {
+        "name": "采样器 33"
+      },
+      "scheduler_33": {
+        "name": "调度器 33"
+      },
+      "sampler_34": {
+        "name": "采样器 34"
+      },
+      "scheduler_34": {
+        "name": "调度器 34"
+      },
+      "sampler_35": {
+        "name": "采样器 35"
+      },
+      "scheduler_35": {
+        "name": "调度器 35"
+      },
+      "sampler_36": {
+        "name": "采样器 36"
+      },
+      "scheduler_36": {
+        "name": "调度器 36"
+      },
+      "sampler_37": {
+        "name": "采样器 37"
+      },
+      "scheduler_37": {
+        "name": "调度器 37"
+      },
+      "sampler_38": {
+        "name": "采样器 38"
+      },
+      "scheduler_38": {
+        "name": "调度器 38"
+      },
+      "sampler_39": {
+        "name": "采样器 39"
+      },
+      "scheduler_39": {
+        "name": "调度器 39"
+      },
+      "sampler_40": {
+        "name": "采样器 40"
+      },
+      "scheduler_40": {
+        "name": "调度器 40"
+      },
+      "sampler_41": {
+        "name": "采样器 41"
+      },
+      "scheduler_41": {
+        "name": "调度器 41"
+      },
+      "sampler_42": {
+        "name": "采样器 42"
+      },
+      "scheduler_42": {
+        "name": "调度器 42"
+      },
+      "sampler_43": {
+        "name": "采样器 43"
+      },
+      "scheduler_43": {
+        "name": "调度器 43"
+      },
+      "sampler_44": {
+        "name": "采样器 44"
+      },
+      "scheduler_44": {
+        "name": "调度器 44"
+      },
+      "sampler_45": {
+        "name": "采样器 45"
+      },
+      "scheduler_45": {
+        "name": "调度器 45"
+      },
+      "sampler_46": {
+        "name": "采样器 46"
+      },
+      "scheduler_46": {
+        "name": "调度器 46"
+      },
+      "sampler_47": {
+        "name": "采样器 47"
+      },
+      "scheduler_47": {
+        "name": "调度器 47"
+      },
+      "sampler_48": {
+        "name": "采样器 48"
+      },
+      "scheduler_48": {
+        "name": "调度器 48"
+      },
+      "sampler_49": {
+        "name": "采样器 49"
+      },
+      "scheduler_49": {
+        "name": "调度器 49"
+      },
+      "sampler_50": {
+        "name": "采样器 50"
+      },
+      "scheduler_50": {
+        "name": "调度器 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Seeds++ Batch": {
+    "display_name": "KKR efficiency XY Input: Seeds++ Batch",
+    "inputs": {
+      "batch_count": {
+        "name": "批量数量"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Steps": {
+    "display_name": "KKR efficiency XY Input: Steps",
+    "inputs": {
+      "target_parameter": {
+        "name": "目标参数"
+      },
+      "batch_count": {
+        "name": "批量数量"
+      },
+      "first_step": {
+        "name": "起始步"
+      },
+      "last_step": {
+        "name": "结束步"
+      },
+      "first_start_step": {
+        "name": "起始开始步"
+      },
+      "last_start_step": {
+        "name": "结束开始步"
+      },
+      "first_end_step": {
+        "name": "起始结束步"
+      },
+      "last_end_step": {
+        "name": "结束结束步"
+      },
+      "first_refine_step": {
+        "name": "起始细化步"
+      },
+      "last_refine_step": {
+        "name": "结束细化步"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: VAE": {
+    "display_name": "KKR efficiency XY Input: VAE",
+    "inputs": {
+      "input_mode": {
+        "name": "输入模式"
+      },
+      "batch_path": {
+        "name": "批量路径"
+      },
+      "subdirectories": {
+        "name": "包含子目录"
+      },
+      "batch_sort": {
+        "name": "批量排序"
+      },
+      "batch_max": {
+        "name": "批量上限"
+      },
+      "vae_count": {
+        "name": "VAE 数量"
+      },
+      "vae_name_1": {
+        "name": "VAE 1"
+      },
+      "vae_name_2": {
+        "name": "VAE 2"
+      },
+      "vae_name_3": {
+        "name": "VAE 3"
+      },
+      "vae_name_4": {
+        "name": "VAE 4"
+      },
+      "vae_name_5": {
+        "name": "VAE 5"
+      },
+      "vae_name_6": {
+        "name": "VAE 6"
+      },
+      "vae_name_7": {
+        "name": "VAE 7"
+      },
+      "vae_name_8": {
+        "name": "VAE 8"
+      },
+      "vae_name_9": {
+        "name": "VAE 9"
+      },
+      "vae_name_10": {
+        "name": "VAE 10"
+      },
+      "vae_name_11": {
+        "name": "VAE 11"
+      },
+      "vae_name_12": {
+        "name": "VAE 12"
+      },
+      "vae_name_13": {
+        "name": "VAE 13"
+      },
+      "vae_name_14": {
+        "name": "VAE 14"
+      },
+      "vae_name_15": {
+        "name": "VAE 15"
+      },
+      "vae_name_16": {
+        "name": "VAE 16"
+      },
+      "vae_name_17": {
+        "name": "VAE 17"
+      },
+      "vae_name_18": {
+        "name": "VAE 18"
+      },
+      "vae_name_19": {
+        "name": "VAE 19"
+      },
+      "vae_name_20": {
+        "name": "VAE 20"
+      },
+      "vae_name_21": {
+        "name": "VAE 21"
+      },
+      "vae_name_22": {
+        "name": "VAE 22"
+      },
+      "vae_name_23": {
+        "name": "VAE 23"
+      },
+      "vae_name_24": {
+        "name": "VAE 24"
+      },
+      "vae_name_25": {
+        "name": "VAE 25"
+      },
+      "vae_name_26": {
+        "name": "VAE 26"
+      },
+      "vae_name_27": {
+        "name": "VAE 27"
+      },
+      "vae_name_28": {
+        "name": "VAE 28"
+      },
+      "vae_name_29": {
+        "name": "VAE 29"
+      },
+      "vae_name_30": {
+        "name": "VAE 30"
+      },
+      "vae_name_31": {
+        "name": "VAE 31"
+      },
+      "vae_name_32": {
+        "name": "VAE 32"
+      },
+      "vae_name_33": {
+        "name": "VAE 33"
+      },
+      "vae_name_34": {
+        "name": "VAE 34"
+      },
+      "vae_name_35": {
+        "name": "VAE 35"
+      },
+      "vae_name_36": {
+        "name": "VAE 36"
+      },
+      "vae_name_37": {
+        "name": "VAE 37"
+      },
+      "vae_name_38": {
+        "name": "VAE 38"
+      },
+      "vae_name_39": {
+        "name": "VAE 39"
+      },
+      "vae_name_40": {
+        "name": "VAE 40"
+      },
+      "vae_name_41": {
+        "name": "VAE 41"
+      },
+      "vae_name_42": {
+        "name": "VAE 42"
+      },
+      "vae_name_43": {
+        "name": "VAE 43"
+      },
+      "vae_name_44": {
+        "name": "VAE 44"
+      },
+      "vae_name_45": {
+        "name": "VAE 45"
+      },
+      "vae_name_46": {
+        "name": "VAE 46"
+      },
+      "vae_name_47": {
+        "name": "VAE 47"
+      },
+      "vae_name_48": {
+        "name": "VAE 48"
+      },
+      "vae_name_49": {
+        "name": "VAE 49"
+      },
+      "vae_name_50": {
+        "name": "VAE 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X 或 Y"
+      }
+    }
+  },
+  "KKR efficiency XY Plot": {
+    "display_name": "KKR efficiency XY Plot",
+    "inputs": {
+      "grid_spacing": {
+        "name": "网格间距"
+      },
+      "XY_flip": {
+        "name": "翻转 X/Y"
+      },
+      "Y_label_orientation": {
+        "name": "Y 标签方向"
+      },
+      "cache_models": {
+        "name": "缓存模型"
+      },
+      "ksampler_output_image": {
+        "name": "KSampler 输出图像"
+      },
+      "dependencies": {
+        "name": "依赖项"
+      },
+      "X": {
+        "name": "X"
+      },
+      "Y": {
+        "name": "Y"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "脚本"
+      }
+    }
+  },
+  "KKRGetNode": {
+    "display_name": "KKR 获取 (Get)",
+    "description": "按 key 取出之前 Set 存的值。",
+    "inputs": {
+      "key": {
+        "name": "键"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "值"
+      }
+    }
+  },
+  "KKRSaveImagePlus": {
+    "display_name": "KKR 图片输出",
+    "description": "保存图像并在节点内预览；可切换仅预览、隐私模式、文件名、时间戳、输出目录与 PNG 元数据。",
+    "inputs": {
+      "images": {
+        "name": "图像",
+        "tooltip": "要保存或预览的图像批次。"
+      },
+      "filename": {
+        "name": "图片名字",
+        "tooltip": "留空时使用随机代号；填写后随机代号替换为该内容。保存模式不带 temp_，仅预览模式带 temp_。"
+      },
+      "timestamp_mode": {
+        "name": "时间戳",
+        "tooltip": "放在名字与编号之间：不添加 / 年月日（YYYYMMDD）/ 日时分（DDHHMM）。"
+      },
+      "output_folder": {
+        "name": "输出文件夹",
+        "tooltip": "留空为 ComfyUI/output；相对路径基于 ComfyUI/output；支持绝对路径、环境变量与 ~。"
+      },
+      "preview_only": {
+        "name": "仅预览",
+        "tooltip": "打开后只写入 ComfyUI/temp 并在节点上预览，绝不会写入输出文件夹。"
+      },
+      "save_metadata": {
+        "name": "写入元数据",
+        "tooltip": "控制 PNG 中是否写入 prompt 与 workflow 元数据。"
+      },
+      "privacy": {
+        "name": "隐私开关",
+        "tooltip": "打开 / 关闭"
+      },
+      "auto_open_folder": {
+        "name": "自动打开文件夹",
+        "tooltip": "打开 / 关闭"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像",
+        "tooltip": "原样透传的图像批次。"
+      }
+    }
+  },
+  "KKRSetNode": {
+    "display_name": "KKR 设置 (Set)",
+    "description": "按 key 存一个任意类型的值并透传输出，供 Get 节点取用。",
+    "inputs": {
+      "value": {
+        "name": "值"
+      },
+      "key": {
+        "name": "键"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "值"
+      }
+    }
+  },
+  "KKRWildcard": {
+    "display_name": "KKR 通配符解析",
+    "description": "解析 __通配符__ / {动态选项} 并输出字符串；编辑文本、seed 或模式时，节点内直接显示当前选中的行，不必等执行完再看输出。",
+    "inputs": {
+      "text": {
+        "name": "通配符文本",
+        "tooltip": "支持 __名称__、{a|b|c}、{2$$a|b|c}、2#__名称__、权重 3::选项；# 开头的行是注释。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "随机：由 seed 决定，预览与执行一致。固定：使用下面的行号。递增 / 递减：每执行一次换下一行，预览显示下一次的值。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机与递增/递减模式使用；固定模式不使用。"
+      },
+      "index": {
+        "name": "行号",
+        "tooltip": "固定模式的行号，从 0 开始；改动会自动切到固定模式。选择节点面板的 ◀ / ▶ 可逐行浏览。"
+      },
+      "break_mode": {
+        "name": "BREAK",
+        "tooltip": "关闭：删掉文本里的 BREAK。保留：按通配符卡原样输出 BREAK，用来分隔姿势段与角色段。末尾追加：先删掉原有 BREAK，再在结果末尾加一个。注意：ComfyUI 原生 CLIPTextEncode 不解析 BREAK，只有支持 A1111 语法的节点才需要打开。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文本",
+        "tooltip": "通配符展开后的文本。"
+      },
+      "1": {
+        "name": "选中明细",
+        "tooltip": "本次选中的行与来源文件，便于核对和随工作流保存。"
+      }
+    }
+  },
+  "KKRWildcardPicker": {
+    "display_name": "KKR 通配符选择",
+    "description": "从下拉框选择通配符文件，抽一行输出字符串。面板带筛选、实时预览，字号跟随画布缩放。",
+    "inputs": {
+      "wildcard_file": {
+        "name": "通配符文件",
+        "tooltip": "由下拉框维护，通常不需要手动填写。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "随机：由 seed 决定；固定：用行号；递增/递减：每次执行换一行。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机与递增/递减模式的种子。"
+      },
+      "index": {
+        "name": "行号",
+        "tooltip": "固定模式的行号，从 0 开始；改动会自动切到固定模式。选择节点面板的 ◀ / ▶ 可逐行浏览。"
+      },
+      "break_mode": {
+        "name": "BREAK",
+        "tooltip": "关闭：删掉 BREAK；保留：原样输出；末尾追加：在末尾补一个。ComfyUI 原生 CLIPTextEncode 不解析 BREAK。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文本",
+        "tooltip": "选中的那一行。"
+      },
+      "1": {
+        "name": "选中明细",
+        "tooltip": "文件、行号和总行数。"
       }
     }
   },
@@ -277,6 +2977,330 @@
       }
     }
   },
+  "LoliCharacterSelectCN": {
+    "display_name": "KKR 女性角色（萝莉）",
+    "inputs": {
+      "character": {
+        "name": "角色"
+      },
+      "random_action_seed": {
+        "name": "随机动作种子"
+      },
+      "character_weight": {
+        "name": "角色权重"
+      },
+      "insert_before_character": {
+        "name": "插入到角色前"
+      },
+      "custom_prompt": {
+        "name": "自定义提示词"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "信息"
+      }
+    }
+  },
+  "MaleCharacterSelectCN": {
+    "display_name": "KKR 男性角色",
+    "inputs": {
+      "character": {
+        "name": "角色"
+      },
+      "random_action_seed": {
+        "name": "随机动作种子"
+      },
+      "character_weight": {
+        "name": "角色权重"
+      },
+      "insert_before_character": {
+        "name": "插入到角色前"
+      },
+      "custom_prompt": {
+        "name": "自定义提示词"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "信息"
+      }
+    }
+  },
+  "MatureFemaleCharacterSelectCN": {
+    "display_name": "KKR 女性角色（成熟）",
+    "inputs": {
+      "character": {
+        "name": "角色"
+      },
+      "random_action_seed": {
+        "name": "随机动作种子"
+      },
+      "character_weight": {
+        "name": "角色权重"
+      },
+      "insert_before_character": {
+        "name": "插入到角色前"
+      },
+      "custom_prompt": {
+        "name": "自定义提示词"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "提示词"
+      },
+      "1": {
+        "name": "信息"
+      }
+    }
+  },
+  "MyClothingAccessory": {
+    "display_name": "KKR 配饰选择",
+    "description": "配饰标签选择：从小装饰 / 首饰 / 耳饰列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingColorReplace": {
+    "display_name": "KKR 服装动态替换",
+    "description": "把服装标签文本按部件重新上色：上衣 / 裙子 / 手套 / 袜子 / 内裤 / 鞋子 / 配饰各自一个颜色，其余部件走「无具体指定」颜色，默认全部黑色。",
+    "inputs": {
+      "clothing": {
+        "name": "服装标签",
+        "tooltip": "服装标签文本（逗号分隔），通常接「字符串连接」的输出。"
+      },
+      "top_color": {
+        "name": "上衣颜色",
+        "tooltip": "上衣颜色。"
+      },
+      "skirt_color": {
+        "name": "裙子颜色",
+        "tooltip": "裙子 / 连衣裙颜色。"
+      },
+      "gloves_color": {
+        "name": "手套颜色",
+        "tooltip": "手套颜色。"
+      },
+      "socks_color": {
+        "name": "袜子颜色",
+        "tooltip": "袜子颜色。"
+      },
+      "panties_color": {
+        "name": "内裤颜色",
+        "tooltip": "内裤颜色。"
+      },
+      "shoes_color": {
+        "name": "鞋子颜色",
+        "tooltip": "鞋子颜色。"
+      },
+      "accessory_color": {
+        "name": "配饰颜色",
+        "tooltip": "配饰颜色。"
+      },
+      "other_color": {
+        "name": "无具体指定",
+        "tooltip": "无具体指定部件的颜色（帽子 / 斗篷等）。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "服装标签",
+        "tooltip": "按部件上色后的服装标签文本。"
+      }
+    }
+  },
+  "MyClothingDress": {
+    "display_name": "KKR 连衣裙选择",
+    "description": "连衣裙标签选择：从连衣裙列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingGloves": {
+    "display_name": "KKR 手套选择",
+    "description": "手套标签选择：从手套列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingHat": {
+    "display_name": "KKR 帽子选择",
+    "description": "帽子标签选择：从帽子列表里选一个，或用种子随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingShoes": {
+    "display_name": "KKR 鞋子选择",
+    "description": "鞋子标签选择：从鞋子 / 靴子列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingSkirt": {
+    "display_name": "KKR 裙子选择",
+    "description": "裙子标签选择：从裙子列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingSocks": {
+    "display_name": "KKR 袜子选择",
+    "description": "袜子标签选择：从袜子列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingTop": {
+    "display_name": "KKR 上衣选择",
+    "description": "上衣标签选择：从上衣列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
   "MyStringJoin": {
     "display_name": "KKR 字符串连接",
     "description": "把多段字符串按选定的分隔符合并输出。输入数量随连接自动增加（2～12 个），空白段会被跳过。",
@@ -288,6 +3312,42 @@
       "separator_custom": {
         "name": "自定义分隔符",
         "tooltip": "仅当分隔符选「自定义」时生效；留空表示直接相连、不加任何分隔。"
+      },
+      "a": {
+        "name": "输入 A"
+      },
+      "b": {
+        "name": "输入 B"
+      },
+      "c": {
+        "name": "输入 C"
+      },
+      "d": {
+        "name": "输入 D"
+      },
+      "e": {
+        "name": "输入 E"
+      },
+      "f": {
+        "name": "输入 F"
+      },
+      "g": {
+        "name": "输入 G"
+      },
+      "h": {
+        "name": "输入 H"
+      },
+      "i": {
+        "name": "输入 I"
+      },
+      "j": {
+        "name": "输入 J"
+      },
+      "k": {
+        "name": "输入 K"
+      },
+      "l": {
+        "name": "输入 L"
       }
     },
     "outputs": {
@@ -409,195 +3469,260 @@
       }
     }
   },
-  "MyClothingHat": {
-    "display_name": "KKR 帽子选择",
-    "description": "帽子标签选择：从帽子列表里选一个，或用种子随机抽一个。",
+  "POSPromptComposer": {
+    "display_name": "KKR 结构化提示词",
     "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      "view_mode": {
+        "name": "视角模式"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "view_preset": {
+        "name": "视角预设"
+      },
+      "view_strength": {
+        "name": "视角强度"
+      },
+      "separator": {
+        "name": "分隔符"
+      },
+      "separator_custom": {
+        "name": "自定义分隔符"
       },
       "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+        "name": "种子"
+      },
+      "fix_punctuation": {
+        "name": "修正标点"
+      },
+      "slot_states": {
+        "name": "槽位状态"
+      },
+      "wildcard_config": {
+        "name": "通配符配置"
+      },
+      "slot_order": {
+        "name": "槽位顺序"
+      },
+      "quality": {
+        "name": "质量"
+      },
+      "style": {
+        "name": "风格"
+      },
+      "material": {
+        "name": "材质"
+      },
+      "char_name": {
+        "name": "角色名"
+      },
+      "body": {
+        "name": "身体"
+      },
+      "clothing": {
+        "name": "服装"
+      },
+      "clothing2": {
+        "name": "服装 2"
+      },
+      "pose": {
+        "name": "姿势"
+      },
+      "camera": {
+        "name": "镜头"
+      },
+      "camera2": {
+        "name": "镜头 2"
+      },
+      "scene": {
+        "name": "场景"
+      },
+      "man": {
+        "name": "男性"
+      },
+      "nsfw": {
+        "name": "NSFW"
+      },
+      "cum": {
+        "name": "射精"
       }
     },
     "outputs": {
       "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+        "name": "文本"
+      },
+      "1": {
+        "name": "质量"
+      },
+      "2": {
+        "name": "风格"
+      },
+      "3": {
+        "name": "材质"
+      },
+      "4": {
+        "name": "角色名"
+      },
+      "5": {
+        "name": "身体"
+      },
+      "6": {
+        "name": "服装"
+      },
+      "7": {
+        "name": "服装 2"
+      },
+      "8": {
+        "name": "姿势"
+      },
+      "9": {
+        "name": "镜头"
+      },
+      "10": {
+        "name": "镜头 2"
+      },
+      "11": {
+        "name": "场景"
+      },
+      "12": {
+        "name": "男性"
+      },
+      "13": {
+        "name": "NSFW"
+      },
+      "14": {
+        "name": "射精"
       }
     }
   },
-  "MyClothingAccessory": {
-    "display_name": "KKR 配饰选择",
-    "description": "配饰标签选择：从小装饰 / 首饰 / 耳饰列表里选一个，或随机抽一个。",
+  "POSPromptComposerV2": {
+    "display_name": "KKR 结构化提示词 V2",
     "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      "camera_mode": {
+        "name": "镜头模式"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "camera_preset": {
+        "name": "镜头预设"
+      },
+      "camera_strength": {
+        "name": "镜头强度"
+      },
+      "camera2_mode": {
+        "name": "镜头 2 模式"
+      },
+      "camera2_preset": {
+        "name": "镜头 2 预设"
+      },
+      "camera2_strength": {
+        "name": "镜头 2 强度"
+      },
+      "separator": {
+        "name": "分隔符"
+      },
+      "separator_custom": {
+        "name": "自定义分隔符"
       },
       "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+        "name": "种子"
+      },
+      "fix_punctuation": {
+        "name": "修正标点"
+      },
+      "slot_states": {
+        "name": "槽位状态"
+      },
+      "wildcard_config": {
+        "name": "通配符配置"
+      },
+      "slot_order": {
+        "name": "槽位顺序"
+      },
+      "quality": {
+        "name": "质量"
+      },
+      "style": {
+        "name": "风格"
+      },
+      "material": {
+        "name": "材质"
+      },
+      "char_name": {
+        "name": "角色名"
+      },
+      "body": {
+        "name": "身体"
+      },
+      "clothing": {
+        "name": "服装"
+      },
+      "clothing2": {
+        "name": "服装 2"
+      },
+      "pose": {
+        "name": "姿势"
+      },
+      "camera": {
+        "name": "镜头"
+      },
+      "camera2": {
+        "name": "镜头 2"
+      },
+      "scene": {
+        "name": "场景"
+      },
+      "man": {
+        "name": "男性"
+      },
+      "nsfw": {
+        "name": "NSFW"
+      },
+      "cum": {
+        "name": "射精"
       }
     },
     "outputs": {
       "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
-      }
-    }
-  },
-  "MyClothingSocks": {
-    "display_name": "KKR 袜子选择",
-    "description": "袜子标签选择：从袜子列表里选一个，或随机抽一个。",
-    "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+        "name": "文本"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "1": {
+        "name": "质量"
       },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
-      }
-    }
-  },
-  "MyClothingShoes": {
-    "display_name": "KKR 鞋子选择",
-    "description": "鞋子标签选择：从鞋子 / 靴子列表里选一个，或随机抽一个。",
-    "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      "2": {
+        "name": "风格"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "3": {
+        "name": "材质"
       },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
-      }
-    }
-  },
-  "MyClothingSkirt": {
-    "display_name": "KKR 裙子选择",
-    "description": "裙子标签选择：从裙子列表里选一个，或随机抽一个。",
-    "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      "4": {
+        "name": "角色名"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "5": {
+        "name": "身体"
       },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
-      }
-    }
-  },
-  "MyClothingDress": {
-    "display_name": "KKR 连衣裙选择",
-    "description": "连衣裙标签选择：从连衣裙列表里选一个，或随机抽一个。",
-    "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      "6": {
+        "name": "服装"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "7": {
+        "name": "服装 2"
       },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
-      }
-    }
-  },
-  "MyClothingGloves": {
-    "display_name": "KKR 手套选择",
-    "description": "手套标签选择：从手套列表里选一个，或随机抽一个。",
-    "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      "8": {
+        "name": "姿势"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "9": {
+        "name": "镜头"
       },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
-      }
-    }
-  },
-  "MyClothingTop": {
-    "display_name": "KKR 上衣选择",
-    "description": "上衣标签选择：从上衣列表里选一个，或随机抽一个。",
-    "inputs": {
-      "tag": {
-        "name": "标签",
-        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      "10": {
+        "name": "镜头 2"
       },
-      "random": {
-        "name": "随机",
-        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      "11": {
+        "name": "场景"
       },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "标签",
-        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      "12": {
+        "name": "男性"
+      },
+      "13": {
+        "name": "NSFW"
+      },
+      "14": {
+        "name": "射精"
       }
     }
   },
@@ -621,10 +3746,6 @@
         "name": "批量大小",
         "tooltip": "一次生成几张（空 latent 的批量大小）。"
       },
-      "preview": {
-        "name": "预览",
-        "tooltip": "实时预览最终输出尺寸（会跟随翻转与自定义宽高变化）。"
-      },
       "multiple": {
         "name": "倍数",
         "tooltip": "把算出的宽高对齐到该值的最近倍数（仅影响百万像素模式）。"
@@ -640,18 +3761,6 @@
       "custom_height": {
         "name": "自定义高度",
         "tooltip": "自定义高度（像素）。按原样输出，不会自动对齐倍数。"
-      },
-      "preview_ratio": {
-        "name": "预览比例",
-        "tooltip": "内部镜像控件，由前端自动同步，无需手动修改。"
-      },
-      "preview_megapixels": {
-        "name": "预览百万像素",
-        "tooltip": "内部镜像控件，由前端自动同步，无需手动修改。"
-      },
-      "preview_multiple": {
-        "name": "预览倍数",
-        "tooltip": "内部镜像控件，由前端自动同步，无需手动修改。"
       }
     },
     "outputs": {
@@ -673,167 +3782,31 @@
       }
     }
   },
-  "MyClothingColorReplace": {
-    "display_name": "KKR 服装动态替换",
-    "description": "把服装标签文本按部件重新上色：上衣 / 裙子 / 手套 / 袜子 / 内裤 / 鞋子 / 配饰各自一个颜色，其余部件走「无具体指定」颜色，默认全部黑色。",
+  "YoungFemaleCharacterSelectCN": {
+    "display_name": "KKR 女性角色（少女）",
     "inputs": {
-      "clothing": {
-        "name": "服装标签",
-        "tooltip": "服装标签文本（逗号分隔），通常接「字符串连接」的输出。"
+      "character": {
+        "name": "角色"
       },
-      "top_color": {
-        "name": "上衣颜色",
-        "tooltip": "上衣颜色。"
+      "random_action_seed": {
+        "name": "随机动作种子"
       },
-      "skirt_color": {
-        "name": "裙子颜色",
-        "tooltip": "裙子 / 连衣裙颜色。"
+      "character_weight": {
+        "name": "角色权重"
       },
-      "gloves_color": {
-        "name": "手套颜色",
-        "tooltip": "手套颜色。"
+      "insert_before_character": {
+        "name": "插入到角色前"
       },
-      "socks_color": {
-        "name": "袜子颜色",
-        "tooltip": "袜子颜色。"
-      },
-      "panties_color": {
-        "name": "内裤颜色",
-        "tooltip": "内裤颜色。"
-      },
-      "shoes_color": {
-        "name": "鞋子颜色",
-        "tooltip": "鞋子颜色。"
-      },
-      "accessory_color": {
-        "name": "配饰颜色",
-        "tooltip": "配饰颜色。"
-      },
-      "other_color": {
-        "name": "无具体指定",
-        "tooltip": "无具体指定部件的颜色（帽子 / 斗篷等）。"
+      "custom_prompt": {
+        "name": "自定义提示词"
       }
     },
     "outputs": {
       "0": {
-        "name": "服装标签",
-        "tooltip": "按部件上色后的服装标签文本。"
-      }
-    }
-  },
-  "KKRWildcard": {
-    "display_name": "KKR 通配符解析",
-    "description": "解析 __通配符__ / {动态选项} 并输出字符串；编辑文本、seed 或模式时，节点内直接显示当前选中的行，不必等执行完再看输出。",
-    "inputs": {
-      "text": {
-        "name": "通配符文本",
-        "tooltip": "支持 __名称__、{a|b|c}、{2$$a|b|c}、2#__名称__、权重 3::选项；# 开头的行是注释。"
-      },
-      "mode": {
-        "name": "模式",
-        "tooltip": "随机：由 seed 决定，预览与执行一致。固定：使用下面的行号。递增 / 递减：每执行一次换下一行，预览显示下一次的值。"
-      },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机与递增/递减模式使用；固定模式不使用。"
-      },
-      "index": {
-        "name": "行号",
-        "tooltip": "固定模式的行号，从 0 开始；改动会自动切到固定模式。选择节点面板的 ◀ / ▶ 可逐行浏览。"
-      },
-      "break_mode": {
-        "name": "BREAK",
-        "tooltip": "关闭：删掉文本里的 BREAK。保留：按通配符卡原样输出 BREAK，用来分隔姿势段与角色段。末尾追加：先删掉原有 BREAK，再在结果末尾加一个。注意：ComfyUI 原生 CLIPTextEncode 不解析 BREAK，只有支持 A1111 语法的节点才需要打开。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "文本",
-        "tooltip": "通配符展开后的文本。"
+        "name": "提示词"
       },
       "1": {
-        "name": "选中明细",
-        "tooltip": "本次选中的行与来源文件，便于核对和随工作流保存。"
-      }
-    }
-  },
-  "KKRWildcardPicker": {
-    "display_name": "KKR 通配符选择",
-    "description": "从下拉框选择通配符文件，抽一行输出字符串。面板带筛选、实时预览，字号跟随画布缩放。",
-    "inputs": {
-      "wildcard_file": {
-        "name": "通配符文件",
-        "tooltip": "由下拉框维护，通常不需要手动填写。"
-      },
-      "mode": {
-        "name": "模式",
-        "tooltip": "随机：由 seed 决定；固定：用行号；递增/递减：每次执行换一行。"
-      },
-      "seed": {
-        "name": "种子",
-        "tooltip": "随机与递增/递减模式的种子。"
-      },
-      "index": {
-        "name": "行号",
-        "tooltip": "固定模式的行号，从 0 开始；改动会自动切到固定模式。选择节点面板的 ◀ / ▶ 可逐行浏览。"
-      },
-      "break_mode": {
-        "name": "BREAK",
-        "tooltip": "关闭：删掉 BREAK；保留：原样输出；末尾追加：在末尾补一个。ComfyUI 原生 CLIPTextEncode 不解析 BREAK。"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "文本",
-        "tooltip": "选中的那一行。"
-      },
-      "1": {
-        "name": "选中明细",
-        "tooltip": "文件、行号和总行数。"
-      }
-    }
-  },
-  "KKRSaveImagePlus": {
-    "display_name": "KKR 图片输出",
-      "description": "保存图像并在节点内预览；可切换仅预览、隐私模式、文件名、时间戳、输出目录与 PNG 元数据。",
-    "inputs": {
-      "images": {
-        "name": "图像",
-        "tooltip": "要保存或预览的图像批次。"
-      },
-      "filename": {
-        "name": "图片名字",
-        "tooltip": "留空时使用随机代号；填写后随机代号替换为该内容。保存模式不带 temp_，仅预览模式带 temp_。"
-      },
-        "timestamp_mode": {
-          "name": "时间戳",
-          "tooltip": "放在名字与编号之间：不添加 / 年月日（YYYYMMDD）/ 日时分（DDHHMM）。"
-        },
-      "output_folder": {
-        "name": "输出文件夹",
-        "tooltip": "留空为 ComfyUI/output；相对路径基于 ComfyUI/output；支持绝对路径、环境变量与 ~。"
-      },
-      "preview_only": {
-        "name": "仅预览",
-        "tooltip": "打开后只写入 ComfyUI/temp 并在节点上预览，绝不会写入输出文件夹。"
-      },
-      "save_metadata": {
-        "name": "写入元数据",
-        "tooltip": "控制 PNG 中是否写入 prompt 与 workflow 元数据。"
-      },
-      "privacy": {
-          "name": "隐私开关",
-          "tooltip": "打开 / 关闭"
-      },
-      "auto_open_folder": {
-          "name": "自动打开文件夹",
-          "tooltip": "打开 / 关闭"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "图像",
-        "tooltip": "原样透传的图像批次。"
+        "name": "信息"
       }
     }
   }

@@ -1,0 +1,3635 @@
+{
+  "ColorMigrationScheduler": {
+    "display_name": "KKR Color Migration Scheduler",
+    "inputs": {
+      "image": {
+        "name": "画像"
+      },
+      "method": {
+        "name": "方式"
+      },
+      "strength": {
+        "name": "強度"
+      },
+      "color": {
+        "name": "色"
+      },
+      "source_color": {
+        "name": "元の色"
+      },
+      "mask": {
+        "name": "マスク"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "画像"
+      },
+      "1": {
+        "name": "元の色"
+      },
+      "2": {
+        "name": "目標の色"
+      },
+      "3": {
+        "name": "色相差"
+      },
+      "4": {
+        "name": "彩度差"
+      },
+      "5": {
+        "name": "明度差"
+      },
+      "6": {
+        "name": "差分"
+      }
+    }
+  },
+  "ColorSuperCaller": {
+    "display_name": "KKR Color Super Caller",
+    "inputs": {
+      "color": {
+        "name": "色"
+      },
+      "size": {
+        "name": "サイズ"
+      },
+      "custom_width": {
+        "name": "カスタム幅"
+      },
+      "custom_height": {
+        "name": "カスタム高さ"
+      },
+      "pastel": {
+        "name": "パステル"
+      },
+      "size_as": {
+        "name": "サイズ参照"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "色"
+      },
+      "1": {
+        "name": "HEX"
+      },
+      "2": {
+        "name": "RGB"
+      },
+      "3": {
+        "name": "色名"
+      },
+      "4": {
+        "name": "画像"
+      },
+      "5": {
+        "name": "ANIMA 色名"
+      }
+    }
+  },
+  "ConditioningRebalanceABC": {
+    "display_name": "KKR 条件重平衡 ABC",
+    "description": "Schedules subject / enhancement / detail conditioning over step ranges (aba, abc, abac, abca) and outputs the ranged conditioning plus total steps.",
+    "inputs": {
+      "text_a": {
+        "name": "テキスト A"
+      },
+      "text_b": {
+        "name": "テキスト B"
+      },
+      "text_c": {
+        "name": "テキスト C"
+      },
+      "mode": {
+        "name": "モード"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "clip_b": {
+        "name": "CLIP B"
+      },
+      "clip_c": {
+        "name": "CLIP C"
+      },
+      "conditioning_a": {
+        "name": "コンディショニング A"
+      },
+      "conditioning_b": {
+        "name": "コンディショニング B"
+      },
+      "conditioning_c": {
+        "name": "コンディショニング C"
+      },
+      "steps": {
+        "name": "ステップ数"
+      },
+      "split1": {
+        "name": "分割 1"
+      },
+      "split2": {
+        "name": "分割 2"
+      },
+      "split3": {
+        "name": "分割 3"
+      },
+      "stage_merge": {
+        "name": "ステージ結合"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "コンディショニング"
+      },
+      "1": {
+        "name": "ステップ数"
+      }
+    }
+  },
+  "ConditioningRebalanceV1": {
+    "display_name": "KKR 条件重平衡 v1",
+    "description": "Merge subject + enhancement conditioning. Text is encoded in-node with CLIP; non-empty text masks that side's conditioning input. t5xxl metadata is stitched so Anima keeps both prompts' tokens.",
+    "inputs": {
+      "text_a": {
+        "name": "テキスト A"
+      },
+      "text_b": {
+        "name": "テキスト B"
+      },
+      "order": {
+        "name": "順序"
+      },
+      "priority_a": {
+        "name": "優先度 A"
+      },
+      "priority_b": {
+        "name": "優先度 B"
+      },
+      "renormalize_priority": {
+        "name": "優先度を正規化"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "clip_b": {
+        "name": "CLIP B"
+      },
+      "conditioning_a": {
+        "name": "コンディショニング A"
+      },
+      "conditioning_b": {
+        "name": "コンディショニング B"
+      },
+      "pooled_from": {
+        "name": "pooled 取得元"
+      },
+      "merge_attention_mask": {
+        "name": "アテンションマスクを結合"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "コンディショニング"
+      }
+    }
+  },
+  "InhumanCharacterSelectCN": {
+    "display_name": "KKR Inhuman Character Select",
+    "inputs": {
+      "character": {
+        "name": "キャラクター"
+      },
+      "random_action_seed": {
+        "name": "ランダム動作シード"
+      },
+      "character_weight": {
+        "name": "キャラクター重み"
+      },
+      "insert_before_character": {
+        "name": "キャラクターの前に挿入"
+      },
+      "custom_prompt": {
+        "name": "カスタムプロンプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "プロンプト"
+      },
+      "1": {
+        "name": "情報"
+      }
+    }
+  },
+  "KKR efficiency ADV. Ksampler": {
+    "display_name": "KKR efficiency ADV. Ksampler",
+    "inputs": {
+      "model": {
+        "name": "モデル"
+      },
+      "add_noise": {
+        "name": "ノイズを追加"
+      },
+      "noise_seed": {
+        "name": "ノイズシード"
+      },
+      "steps": {
+        "name": "ステップ数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "サンプラー"
+      },
+      "scheduler": {
+        "name": "スケジューラ"
+      },
+      "positive": {
+        "name": "ポジティブ"
+      },
+      "negative": {
+        "name": "ネガティブ"
+      },
+      "latent_image": {
+        "name": "潜在画像"
+      },
+      "start_at_step": {
+        "name": "開始ステップ"
+      },
+      "end_at_step": {
+        "name": "終了ステップ"
+      },
+      "return_with_leftover_noise": {
+        "name": "残りノイズを返す"
+      },
+      "preview_method": {
+        "name": "プレビュー方式"
+      },
+      "vae_decode": {
+        "name": "VAE デコード"
+      },
+      "optional_vae": {
+        "name": "オプション VAE"
+      },
+      "script": {
+        "name": "スクリプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "モデル"
+      },
+      "1": {
+        "name": "CONDITIONING+"
+      },
+      "2": {
+        "name": "CONDITIONING-"
+      },
+      "3": {
+        "name": "潜在"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "画像"
+      }
+    }
+  },
+  "KKR efficiency HighRes-Fix Script": {
+    "display_name": "KKR efficiency HighRes-Fix Script",
+    "inputs": {
+      "upscale_type": {
+        "name": "拡大タイプ"
+      },
+      "hires_ckpt_name": {
+        "name": "高解像度チェックポイント"
+      },
+      "latent_upscaler": {
+        "name": "潜在アップスケーラー"
+      },
+      "pixel_upscaler": {
+        "name": "ピクセルアップスケーラー"
+      },
+      "upscale_by": {
+        "name": "拡大倍率"
+      },
+      "use_same_seed": {
+        "name": "同じシードを使用"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "hires_steps": {
+        "name": "高解像度ステップ"
+      },
+      "denoise": {
+        "name": "デノイズ"
+      },
+      "iterations": {
+        "name": "反復回数"
+      },
+      "use_controlnet": {
+        "name": "ControlNet を使用"
+      },
+      "control_net_name": {
+        "name": "ControlNet 名"
+      },
+      "strength": {
+        "name": "強度"
+      },
+      "preprocessor": {
+        "name": "プリプロセッサ"
+      },
+      "preprocessor_imgs": {
+        "name": "前処理画像"
+      },
+      "script": {
+        "name": "スクリプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "スクリプト"
+      }
+    }
+  },
+  "KKR efficiency Image Overlay": {
+    "display_name": "KKR efficiency Image Overlay",
+    "inputs": {
+      "base_image": {
+        "name": "ベース画像"
+      },
+      "overlay_image": {
+        "name": "オーバーレイ画像"
+      },
+      "overlay_resize": {
+        "name": "オーバーレイサイズ変更"
+      },
+      "resize_method": {
+        "name": "リサイズ方式"
+      },
+      "rescale_factor": {
+        "name": "再スケール係数"
+      },
+      "width": {
+        "name": "幅"
+      },
+      "height": {
+        "name": "高さ"
+      },
+      "x_offset": {
+        "name": "X オフセット"
+      },
+      "y_offset": {
+        "name": "Y オフセット"
+      },
+      "rotation": {
+        "name": "回転"
+      },
+      "opacity": {
+        "name": "不透明度"
+      },
+      "optional_mask": {
+        "name": "オプション マスク"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "画像"
+      }
+    }
+  },
+  "KKR efficiency Join XY Inputs of Same Type": {
+    "display_name": "KKR efficiency Join XY Inputs of Same Type",
+    "inputs": {
+      "XY_1": {
+        "name": "XY 1"
+      },
+      "XY_2": {
+        "name": "XY 2"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency Ksampler": {
+    "display_name": "KKR efficiency Ksampler",
+    "inputs": {
+      "model": {
+        "name": "モデル"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "steps": {
+        "name": "ステップ数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "サンプラー"
+      },
+      "scheduler": {
+        "name": "スケジューラ"
+      },
+      "positive": {
+        "name": "ポジティブ"
+      },
+      "negative": {
+        "name": "ネガティブ"
+      },
+      "latent_image": {
+        "name": "潜在画像"
+      },
+      "denoise": {
+        "name": "デノイズ"
+      },
+      "preview_method": {
+        "name": "プレビュー方式"
+      },
+      "vae_decode": {
+        "name": "VAE デコード"
+      },
+      "optional_vae": {
+        "name": "オプション VAE"
+      },
+      "script": {
+        "name": "スクリプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "モデル"
+      },
+      "1": {
+        "name": "CONDITIONING+"
+      },
+      "2": {
+        "name": "CONDITIONING-"
+      },
+      "3": {
+        "name": "潜在"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "画像"
+      }
+    }
+  },
+  "KKR efficiency LoRA Stack to String": {
+    "display_name": "KKR efficiency LoRA Stack to String",
+    "inputs": {
+      "lora_stack": {
+        "name": "LoRA スタック"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "LoRA 文字列"
+      }
+    }
+  },
+  "KKR efficiency Manual XY Entry Info": {
+    "display_name": "KKR efficiency Manual XY Entry Info",
+    "inputs": {
+      "notes": {
+        "name": "メモ"
+      }
+    }
+  },
+  "KKR efficiency Noise Control Script": {
+    "display_name": "KKR efficiency Noise Control Script",
+    "inputs": {
+      "rng_source": {
+        "name": "乱数ソース"
+      },
+      "cfg_denoiser": {
+        "name": "CFG デノイザー"
+      },
+      "add_seed_noise": {
+        "name": "シードノイズを追加"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "weight": {
+        "name": "重み"
+      },
+      "script": {
+        "name": "スクリプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "スクリプト"
+      }
+    }
+  },
+  "KKR efficiency SDXL Ksampler": {
+    "display_name": "KKR efficiency SDXL Ksampler",
+    "inputs": {
+      "sdxl_tuple": {
+        "name": "SDXL タプル"
+      },
+      "noise_seed": {
+        "name": "ノイズシード"
+      },
+      "steps": {
+        "name": "ステップ数"
+      },
+      "cfg": {
+        "name": "CFG"
+      },
+      "sampler_name": {
+        "name": "サンプラー"
+      },
+      "scheduler": {
+        "name": "スケジューラ"
+      },
+      "latent_image": {
+        "name": "潜在画像"
+      },
+      "start_at_step": {
+        "name": "開始ステップ"
+      },
+      "refine_at_step": {
+        "name": "リファインステップ"
+      },
+      "preview_method": {
+        "name": "プレビュー方式"
+      },
+      "vae_decode": {
+        "name": "VAE デコード"
+      },
+      "optional_vae": {
+        "name": "オプション VAE"
+      },
+      "script": {
+        "name": "スクリプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "SDXL タプル"
+      },
+      "1": {
+        "name": "潜在"
+      },
+      "2": {
+        "name": "VAE"
+      },
+      "3": {
+        "name": "画像"
+      }
+    }
+  },
+  "KKR efficiency Tiled Upscaler Script": {
+    "display_name": "KKR efficiency Tiled Upscaler Script",
+    "inputs": {
+      "upscale_by": {
+        "name": "拡大倍率"
+      },
+      "tile_size": {
+        "name": "タイルサイズ"
+      },
+      "tiling_strategy": {
+        "name": "タイリング戦略"
+      },
+      "tiling_steps": {
+        "name": "タイリングステップ"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "denoise": {
+        "name": "デノイズ"
+      },
+      "use_controlnet": {
+        "name": "ControlNet を使用"
+      },
+      "tile_controlnet": {
+        "name": "タイル ControlNet"
+      },
+      "strength": {
+        "name": "強度"
+      },
+      "script": {
+        "name": "スクリプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "スクリプト"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Add/Return Noise": {
+    "display_name": "KKR efficiency XY Input: Add/Return Noise",
+    "inputs": {
+      "XY_type": {
+        "name": "XY タイプ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Aesthetic Score": {
+    "display_name": "KKR efficiency XY Input: Aesthetic Score",
+    "inputs": {
+      "target_ascore": {
+        "name": "目標美的スコア"
+      },
+      "batch_count": {
+        "name": "バッチ数"
+      },
+      "first_ascore": {
+        "name": "開始美的スコア"
+      },
+      "last_ascore": {
+        "name": "終了美的スコア"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: CFG Scale": {
+    "display_name": "KKR efficiency XY Input: CFG Scale",
+    "inputs": {
+      "batch_count": {
+        "name": "バッチ数"
+      },
+      "first_cfg": {
+        "name": "開始 CFG"
+      },
+      "last_cfg": {
+        "name": "終了 CFG"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Checkpoint": {
+    "display_name": "KKR efficiency XY Input: Checkpoint",
+    "inputs": {
+      "target_ckpt": {
+        "name": "目標チェックポイント"
+      },
+      "input_mode": {
+        "name": "入力モード"
+      },
+      "batch_path": {
+        "name": "バッチパス"
+      },
+      "subdirectories": {
+        "name": "サブディレクトリ"
+      },
+      "batch_sort": {
+        "name": "バッチ並び替え"
+      },
+      "batch_max": {
+        "name": "バッチ上限"
+      },
+      "ckpt_count": {
+        "name": "チェックポイント数"
+      },
+      "ckpt_name_1": {
+        "name": "チェックポイント 1"
+      },
+      "clip_skip_1": {
+        "name": "クリップスキップ 1"
+      },
+      "vae_name_1": {
+        "name": "VAE 1"
+      },
+      "ckpt_name_2": {
+        "name": "チェックポイント 2"
+      },
+      "clip_skip_2": {
+        "name": "クリップスキップ 2"
+      },
+      "vae_name_2": {
+        "name": "VAE 2"
+      },
+      "ckpt_name_3": {
+        "name": "チェックポイント 3"
+      },
+      "clip_skip_3": {
+        "name": "クリップスキップ 3"
+      },
+      "vae_name_3": {
+        "name": "VAE 3"
+      },
+      "ckpt_name_4": {
+        "name": "チェックポイント 4"
+      },
+      "clip_skip_4": {
+        "name": "クリップスキップ 4"
+      },
+      "vae_name_4": {
+        "name": "VAE 4"
+      },
+      "ckpt_name_5": {
+        "name": "チェックポイント 5"
+      },
+      "clip_skip_5": {
+        "name": "クリップスキップ 5"
+      },
+      "vae_name_5": {
+        "name": "VAE 5"
+      },
+      "ckpt_name_6": {
+        "name": "チェックポイント 6"
+      },
+      "clip_skip_6": {
+        "name": "クリップスキップ 6"
+      },
+      "vae_name_6": {
+        "name": "VAE 6"
+      },
+      "ckpt_name_7": {
+        "name": "チェックポイント 7"
+      },
+      "clip_skip_7": {
+        "name": "クリップスキップ 7"
+      },
+      "vae_name_7": {
+        "name": "VAE 7"
+      },
+      "ckpt_name_8": {
+        "name": "チェックポイント 8"
+      },
+      "clip_skip_8": {
+        "name": "クリップスキップ 8"
+      },
+      "vae_name_8": {
+        "name": "VAE 8"
+      },
+      "ckpt_name_9": {
+        "name": "チェックポイント 9"
+      },
+      "clip_skip_9": {
+        "name": "クリップスキップ 9"
+      },
+      "vae_name_9": {
+        "name": "VAE 9"
+      },
+      "ckpt_name_10": {
+        "name": "チェックポイント 10"
+      },
+      "clip_skip_10": {
+        "name": "クリップスキップ 10"
+      },
+      "vae_name_10": {
+        "name": "VAE 10"
+      },
+      "ckpt_name_11": {
+        "name": "チェックポイント 11"
+      },
+      "clip_skip_11": {
+        "name": "クリップスキップ 11"
+      },
+      "vae_name_11": {
+        "name": "VAE 11"
+      },
+      "ckpt_name_12": {
+        "name": "チェックポイント 12"
+      },
+      "clip_skip_12": {
+        "name": "クリップスキップ 12"
+      },
+      "vae_name_12": {
+        "name": "VAE 12"
+      },
+      "ckpt_name_13": {
+        "name": "チェックポイント 13"
+      },
+      "clip_skip_13": {
+        "name": "クリップスキップ 13"
+      },
+      "vae_name_13": {
+        "name": "VAE 13"
+      },
+      "ckpt_name_14": {
+        "name": "チェックポイント 14"
+      },
+      "clip_skip_14": {
+        "name": "クリップスキップ 14"
+      },
+      "vae_name_14": {
+        "name": "VAE 14"
+      },
+      "ckpt_name_15": {
+        "name": "チェックポイント 15"
+      },
+      "clip_skip_15": {
+        "name": "クリップスキップ 15"
+      },
+      "vae_name_15": {
+        "name": "VAE 15"
+      },
+      "ckpt_name_16": {
+        "name": "チェックポイント 16"
+      },
+      "clip_skip_16": {
+        "name": "クリップスキップ 16"
+      },
+      "vae_name_16": {
+        "name": "VAE 16"
+      },
+      "ckpt_name_17": {
+        "name": "チェックポイント 17"
+      },
+      "clip_skip_17": {
+        "name": "クリップスキップ 17"
+      },
+      "vae_name_17": {
+        "name": "VAE 17"
+      },
+      "ckpt_name_18": {
+        "name": "チェックポイント 18"
+      },
+      "clip_skip_18": {
+        "name": "クリップスキップ 18"
+      },
+      "vae_name_18": {
+        "name": "VAE 18"
+      },
+      "ckpt_name_19": {
+        "name": "チェックポイント 19"
+      },
+      "clip_skip_19": {
+        "name": "クリップスキップ 19"
+      },
+      "vae_name_19": {
+        "name": "VAE 19"
+      },
+      "ckpt_name_20": {
+        "name": "チェックポイント 20"
+      },
+      "clip_skip_20": {
+        "name": "クリップスキップ 20"
+      },
+      "vae_name_20": {
+        "name": "VAE 20"
+      },
+      "ckpt_name_21": {
+        "name": "チェックポイント 21"
+      },
+      "clip_skip_21": {
+        "name": "クリップスキップ 21"
+      },
+      "vae_name_21": {
+        "name": "VAE 21"
+      },
+      "ckpt_name_22": {
+        "name": "チェックポイント 22"
+      },
+      "clip_skip_22": {
+        "name": "クリップスキップ 22"
+      },
+      "vae_name_22": {
+        "name": "VAE 22"
+      },
+      "ckpt_name_23": {
+        "name": "チェックポイント 23"
+      },
+      "clip_skip_23": {
+        "name": "クリップスキップ 23"
+      },
+      "vae_name_23": {
+        "name": "VAE 23"
+      },
+      "ckpt_name_24": {
+        "name": "チェックポイント 24"
+      },
+      "clip_skip_24": {
+        "name": "クリップスキップ 24"
+      },
+      "vae_name_24": {
+        "name": "VAE 24"
+      },
+      "ckpt_name_25": {
+        "name": "チェックポイント 25"
+      },
+      "clip_skip_25": {
+        "name": "クリップスキップ 25"
+      },
+      "vae_name_25": {
+        "name": "VAE 25"
+      },
+      "ckpt_name_26": {
+        "name": "チェックポイント 26"
+      },
+      "clip_skip_26": {
+        "name": "クリップスキップ 26"
+      },
+      "vae_name_26": {
+        "name": "VAE 26"
+      },
+      "ckpt_name_27": {
+        "name": "チェックポイント 27"
+      },
+      "clip_skip_27": {
+        "name": "クリップスキップ 27"
+      },
+      "vae_name_27": {
+        "name": "VAE 27"
+      },
+      "ckpt_name_28": {
+        "name": "チェックポイント 28"
+      },
+      "clip_skip_28": {
+        "name": "クリップスキップ 28"
+      },
+      "vae_name_28": {
+        "name": "VAE 28"
+      },
+      "ckpt_name_29": {
+        "name": "チェックポイント 29"
+      },
+      "clip_skip_29": {
+        "name": "クリップスキップ 29"
+      },
+      "vae_name_29": {
+        "name": "VAE 29"
+      },
+      "ckpt_name_30": {
+        "name": "チェックポイント 30"
+      },
+      "clip_skip_30": {
+        "name": "クリップスキップ 30"
+      },
+      "vae_name_30": {
+        "name": "VAE 30"
+      },
+      "ckpt_name_31": {
+        "name": "チェックポイント 31"
+      },
+      "clip_skip_31": {
+        "name": "クリップスキップ 31"
+      },
+      "vae_name_31": {
+        "name": "VAE 31"
+      },
+      "ckpt_name_32": {
+        "name": "チェックポイント 32"
+      },
+      "clip_skip_32": {
+        "name": "クリップスキップ 32"
+      },
+      "vae_name_32": {
+        "name": "VAE 32"
+      },
+      "ckpt_name_33": {
+        "name": "チェックポイント 33"
+      },
+      "clip_skip_33": {
+        "name": "クリップスキップ 33"
+      },
+      "vae_name_33": {
+        "name": "VAE 33"
+      },
+      "ckpt_name_34": {
+        "name": "チェックポイント 34"
+      },
+      "clip_skip_34": {
+        "name": "クリップスキップ 34"
+      },
+      "vae_name_34": {
+        "name": "VAE 34"
+      },
+      "ckpt_name_35": {
+        "name": "チェックポイント 35"
+      },
+      "clip_skip_35": {
+        "name": "クリップスキップ 35"
+      },
+      "vae_name_35": {
+        "name": "VAE 35"
+      },
+      "ckpt_name_36": {
+        "name": "チェックポイント 36"
+      },
+      "clip_skip_36": {
+        "name": "クリップスキップ 36"
+      },
+      "vae_name_36": {
+        "name": "VAE 36"
+      },
+      "ckpt_name_37": {
+        "name": "チェックポイント 37"
+      },
+      "clip_skip_37": {
+        "name": "クリップスキップ 37"
+      },
+      "vae_name_37": {
+        "name": "VAE 37"
+      },
+      "ckpt_name_38": {
+        "name": "チェックポイント 38"
+      },
+      "clip_skip_38": {
+        "name": "クリップスキップ 38"
+      },
+      "vae_name_38": {
+        "name": "VAE 38"
+      },
+      "ckpt_name_39": {
+        "name": "チェックポイント 39"
+      },
+      "clip_skip_39": {
+        "name": "クリップスキップ 39"
+      },
+      "vae_name_39": {
+        "name": "VAE 39"
+      },
+      "ckpt_name_40": {
+        "name": "チェックポイント 40"
+      },
+      "clip_skip_40": {
+        "name": "クリップスキップ 40"
+      },
+      "vae_name_40": {
+        "name": "VAE 40"
+      },
+      "ckpt_name_41": {
+        "name": "チェックポイント 41"
+      },
+      "clip_skip_41": {
+        "name": "クリップスキップ 41"
+      },
+      "vae_name_41": {
+        "name": "VAE 41"
+      },
+      "ckpt_name_42": {
+        "name": "チェックポイント 42"
+      },
+      "clip_skip_42": {
+        "name": "クリップスキップ 42"
+      },
+      "vae_name_42": {
+        "name": "VAE 42"
+      },
+      "ckpt_name_43": {
+        "name": "チェックポイント 43"
+      },
+      "clip_skip_43": {
+        "name": "クリップスキップ 43"
+      },
+      "vae_name_43": {
+        "name": "VAE 43"
+      },
+      "ckpt_name_44": {
+        "name": "チェックポイント 44"
+      },
+      "clip_skip_44": {
+        "name": "クリップスキップ 44"
+      },
+      "vae_name_44": {
+        "name": "VAE 44"
+      },
+      "ckpt_name_45": {
+        "name": "チェックポイント 45"
+      },
+      "clip_skip_45": {
+        "name": "クリップスキップ 45"
+      },
+      "vae_name_45": {
+        "name": "VAE 45"
+      },
+      "ckpt_name_46": {
+        "name": "チェックポイント 46"
+      },
+      "clip_skip_46": {
+        "name": "クリップスキップ 46"
+      },
+      "vae_name_46": {
+        "name": "VAE 46"
+      },
+      "ckpt_name_47": {
+        "name": "チェックポイント 47"
+      },
+      "clip_skip_47": {
+        "name": "クリップスキップ 47"
+      },
+      "vae_name_47": {
+        "name": "VAE 47"
+      },
+      "ckpt_name_48": {
+        "name": "チェックポイント 48"
+      },
+      "clip_skip_48": {
+        "name": "クリップスキップ 48"
+      },
+      "vae_name_48": {
+        "name": "VAE 48"
+      },
+      "ckpt_name_49": {
+        "name": "チェックポイント 49"
+      },
+      "clip_skip_49": {
+        "name": "クリップスキップ 49"
+      },
+      "vae_name_49": {
+        "name": "VAE 49"
+      },
+      "ckpt_name_50": {
+        "name": "チェックポイント 50"
+      },
+      "clip_skip_50": {
+        "name": "クリップスキップ 50"
+      },
+      "vae_name_50": {
+        "name": "VAE 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Clip Skip": {
+    "display_name": "KKR efficiency XY Input: Clip Skip",
+    "inputs": {
+      "target_ckpt": {
+        "name": "目標チェックポイント"
+      },
+      "batch_count": {
+        "name": "バッチ数"
+      },
+      "first_clip_skip": {
+        "name": "開始クリップスキップ"
+      },
+      "last_clip_skip": {
+        "name": "終了クリップスキップ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Control Net": {
+    "display_name": "KKR efficiency XY Input: Control Net",
+    "inputs": {
+      "control_net": {
+        "name": "ControlNet"
+      },
+      "image": {
+        "name": "画像"
+      },
+      "target_parameter": {
+        "name": "目標パラメーター"
+      },
+      "batch_count": {
+        "name": "バッチ数"
+      },
+      "first_strength": {
+        "name": "開始強度"
+      },
+      "last_strength": {
+        "name": "終了強度"
+      },
+      "first_start_percent": {
+        "name": "開始開始 %"
+      },
+      "last_start_percent": {
+        "name": "終了開始 %"
+      },
+      "first_end_percent": {
+        "name": "開始終了 %"
+      },
+      "last_end_percent": {
+        "name": "終了終了 %"
+      },
+      "strength": {
+        "name": "強度"
+      },
+      "start_percent": {
+        "name": "開始 %"
+      },
+      "end_percent": {
+        "name": "終了 %"
+      },
+      "cnet_stack": {
+        "name": "ControlNet スタック"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Control Net Plot": {
+    "display_name": "KKR efficiency XY Input: Control Net Plot",
+    "inputs": {
+      "control_net": {
+        "name": "ControlNet"
+      },
+      "image": {
+        "name": "画像"
+      },
+      "plot_type": {
+        "name": "プロットタイプ"
+      },
+      "strength": {
+        "name": "強度"
+      },
+      "start_percent": {
+        "name": "開始 %"
+      },
+      "end_percent": {
+        "name": "終了 %"
+      },
+      "X_batch_count": {
+        "name": "X バッチ数"
+      },
+      "X_first_value": {
+        "name": "X 開始値"
+      },
+      "X_last_value": {
+        "name": "X 終了値"
+      },
+      "Y_batch_count": {
+        "name": "Y バッチ数"
+      },
+      "Y_first_value": {
+        "name": "Y 開始値"
+      },
+      "Y_last_value": {
+        "name": "Y 終了値"
+      },
+      "cnet_stack": {
+        "name": "ControlNet スタック"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X"
+      },
+      "1": {
+        "name": "Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Denoise": {
+    "display_name": "KKR efficiency XY Input: Denoise",
+    "inputs": {
+      "batch_count": {
+        "name": "バッチ数"
+      },
+      "first_denoise": {
+        "name": "開始デノイズ"
+      },
+      "last_denoise": {
+        "name": "終了デノイズ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA": {
+    "display_name": "KKR efficiency XY Input: LoRA",
+    "inputs": {
+      "input_mode": {
+        "name": "入力モード"
+      },
+      "batch_path": {
+        "name": "バッチパス"
+      },
+      "subdirectories": {
+        "name": "サブディレクトリ"
+      },
+      "batch_sort": {
+        "name": "バッチ並び替え"
+      },
+      "batch_max": {
+        "name": "バッチ上限"
+      },
+      "lora_count": {
+        "name": "LoRA 数"
+      },
+      "model_strength": {
+        "name": "モデル強度"
+      },
+      "clip_strength": {
+        "name": "CLIP 強度"
+      },
+      "lora_name_1": {
+        "name": "LoRA 1"
+      },
+      "model_str_1": {
+        "name": "モデル強度 1"
+      },
+      "clip_str_1": {
+        "name": "CLIP 強度 1"
+      },
+      "lora_name_2": {
+        "name": "LoRA 2"
+      },
+      "model_str_2": {
+        "name": "モデル強度 2"
+      },
+      "clip_str_2": {
+        "name": "CLIP 強度 2"
+      },
+      "lora_name_3": {
+        "name": "LoRA 3"
+      },
+      "model_str_3": {
+        "name": "モデル強度 3"
+      },
+      "clip_str_3": {
+        "name": "CLIP 強度 3"
+      },
+      "lora_name_4": {
+        "name": "LoRA 4"
+      },
+      "model_str_4": {
+        "name": "モデル強度 4"
+      },
+      "clip_str_4": {
+        "name": "CLIP 強度 4"
+      },
+      "lora_name_5": {
+        "name": "LoRA 5"
+      },
+      "model_str_5": {
+        "name": "モデル強度 5"
+      },
+      "clip_str_5": {
+        "name": "CLIP 強度 5"
+      },
+      "lora_name_6": {
+        "name": "LoRA 6"
+      },
+      "model_str_6": {
+        "name": "モデル強度 6"
+      },
+      "clip_str_6": {
+        "name": "CLIP 強度 6"
+      },
+      "lora_name_7": {
+        "name": "LoRA 7"
+      },
+      "model_str_7": {
+        "name": "モデル強度 7"
+      },
+      "clip_str_7": {
+        "name": "CLIP 強度 7"
+      },
+      "lora_name_8": {
+        "name": "LoRA 8"
+      },
+      "model_str_8": {
+        "name": "モデル強度 8"
+      },
+      "clip_str_8": {
+        "name": "CLIP 強度 8"
+      },
+      "lora_name_9": {
+        "name": "LoRA 9"
+      },
+      "model_str_9": {
+        "name": "モデル強度 9"
+      },
+      "clip_str_9": {
+        "name": "CLIP 強度 9"
+      },
+      "lora_name_10": {
+        "name": "LoRA 10"
+      },
+      "model_str_10": {
+        "name": "モデル強度 10"
+      },
+      "clip_str_10": {
+        "name": "CLIP 強度 10"
+      },
+      "lora_name_11": {
+        "name": "LoRA 11"
+      },
+      "model_str_11": {
+        "name": "モデル強度 11"
+      },
+      "clip_str_11": {
+        "name": "CLIP 強度 11"
+      },
+      "lora_name_12": {
+        "name": "LoRA 12"
+      },
+      "model_str_12": {
+        "name": "モデル強度 12"
+      },
+      "clip_str_12": {
+        "name": "CLIP 強度 12"
+      },
+      "lora_name_13": {
+        "name": "LoRA 13"
+      },
+      "model_str_13": {
+        "name": "モデル強度 13"
+      },
+      "clip_str_13": {
+        "name": "CLIP 強度 13"
+      },
+      "lora_name_14": {
+        "name": "LoRA 14"
+      },
+      "model_str_14": {
+        "name": "モデル強度 14"
+      },
+      "clip_str_14": {
+        "name": "CLIP 強度 14"
+      },
+      "lora_name_15": {
+        "name": "LoRA 15"
+      },
+      "model_str_15": {
+        "name": "モデル強度 15"
+      },
+      "clip_str_15": {
+        "name": "CLIP 強度 15"
+      },
+      "lora_name_16": {
+        "name": "LoRA 16"
+      },
+      "model_str_16": {
+        "name": "モデル強度 16"
+      },
+      "clip_str_16": {
+        "name": "CLIP 強度 16"
+      },
+      "lora_name_17": {
+        "name": "LoRA 17"
+      },
+      "model_str_17": {
+        "name": "モデル強度 17"
+      },
+      "clip_str_17": {
+        "name": "CLIP 強度 17"
+      },
+      "lora_name_18": {
+        "name": "LoRA 18"
+      },
+      "model_str_18": {
+        "name": "モデル強度 18"
+      },
+      "clip_str_18": {
+        "name": "CLIP 強度 18"
+      },
+      "lora_name_19": {
+        "name": "LoRA 19"
+      },
+      "model_str_19": {
+        "name": "モデル強度 19"
+      },
+      "clip_str_19": {
+        "name": "CLIP 強度 19"
+      },
+      "lora_name_20": {
+        "name": "LoRA 20"
+      },
+      "model_str_20": {
+        "name": "モデル強度 20"
+      },
+      "clip_str_20": {
+        "name": "CLIP 強度 20"
+      },
+      "lora_name_21": {
+        "name": "LoRA 21"
+      },
+      "model_str_21": {
+        "name": "モデル強度 21"
+      },
+      "clip_str_21": {
+        "name": "CLIP 強度 21"
+      },
+      "lora_name_22": {
+        "name": "LoRA 22"
+      },
+      "model_str_22": {
+        "name": "モデル強度 22"
+      },
+      "clip_str_22": {
+        "name": "CLIP 強度 22"
+      },
+      "lora_name_23": {
+        "name": "LoRA 23"
+      },
+      "model_str_23": {
+        "name": "モデル強度 23"
+      },
+      "clip_str_23": {
+        "name": "CLIP 強度 23"
+      },
+      "lora_name_24": {
+        "name": "LoRA 24"
+      },
+      "model_str_24": {
+        "name": "モデル強度 24"
+      },
+      "clip_str_24": {
+        "name": "CLIP 強度 24"
+      },
+      "lora_name_25": {
+        "name": "LoRA 25"
+      },
+      "model_str_25": {
+        "name": "モデル強度 25"
+      },
+      "clip_str_25": {
+        "name": "CLIP 強度 25"
+      },
+      "lora_name_26": {
+        "name": "LoRA 26"
+      },
+      "model_str_26": {
+        "name": "モデル強度 26"
+      },
+      "clip_str_26": {
+        "name": "CLIP 強度 26"
+      },
+      "lora_name_27": {
+        "name": "LoRA 27"
+      },
+      "model_str_27": {
+        "name": "モデル強度 27"
+      },
+      "clip_str_27": {
+        "name": "CLIP 強度 27"
+      },
+      "lora_name_28": {
+        "name": "LoRA 28"
+      },
+      "model_str_28": {
+        "name": "モデル強度 28"
+      },
+      "clip_str_28": {
+        "name": "CLIP 強度 28"
+      },
+      "lora_name_29": {
+        "name": "LoRA 29"
+      },
+      "model_str_29": {
+        "name": "モデル強度 29"
+      },
+      "clip_str_29": {
+        "name": "CLIP 強度 29"
+      },
+      "lora_name_30": {
+        "name": "LoRA 30"
+      },
+      "model_str_30": {
+        "name": "モデル強度 30"
+      },
+      "clip_str_30": {
+        "name": "CLIP 強度 30"
+      },
+      "lora_name_31": {
+        "name": "LoRA 31"
+      },
+      "model_str_31": {
+        "name": "モデル強度 31"
+      },
+      "clip_str_31": {
+        "name": "CLIP 強度 31"
+      },
+      "lora_name_32": {
+        "name": "LoRA 32"
+      },
+      "model_str_32": {
+        "name": "モデル強度 32"
+      },
+      "clip_str_32": {
+        "name": "CLIP 強度 32"
+      },
+      "lora_name_33": {
+        "name": "LoRA 33"
+      },
+      "model_str_33": {
+        "name": "モデル強度 33"
+      },
+      "clip_str_33": {
+        "name": "CLIP 強度 33"
+      },
+      "lora_name_34": {
+        "name": "LoRA 34"
+      },
+      "model_str_34": {
+        "name": "モデル強度 34"
+      },
+      "clip_str_34": {
+        "name": "CLIP 強度 34"
+      },
+      "lora_name_35": {
+        "name": "LoRA 35"
+      },
+      "model_str_35": {
+        "name": "モデル強度 35"
+      },
+      "clip_str_35": {
+        "name": "CLIP 強度 35"
+      },
+      "lora_name_36": {
+        "name": "LoRA 36"
+      },
+      "model_str_36": {
+        "name": "モデル強度 36"
+      },
+      "clip_str_36": {
+        "name": "CLIP 強度 36"
+      },
+      "lora_name_37": {
+        "name": "LoRA 37"
+      },
+      "model_str_37": {
+        "name": "モデル強度 37"
+      },
+      "clip_str_37": {
+        "name": "CLIP 強度 37"
+      },
+      "lora_name_38": {
+        "name": "LoRA 38"
+      },
+      "model_str_38": {
+        "name": "モデル強度 38"
+      },
+      "clip_str_38": {
+        "name": "CLIP 強度 38"
+      },
+      "lora_name_39": {
+        "name": "LoRA 39"
+      },
+      "model_str_39": {
+        "name": "モデル強度 39"
+      },
+      "clip_str_39": {
+        "name": "CLIP 強度 39"
+      },
+      "lora_name_40": {
+        "name": "LoRA 40"
+      },
+      "model_str_40": {
+        "name": "モデル強度 40"
+      },
+      "clip_str_40": {
+        "name": "CLIP 強度 40"
+      },
+      "lora_name_41": {
+        "name": "LoRA 41"
+      },
+      "model_str_41": {
+        "name": "モデル強度 41"
+      },
+      "clip_str_41": {
+        "name": "CLIP 強度 41"
+      },
+      "lora_name_42": {
+        "name": "LoRA 42"
+      },
+      "model_str_42": {
+        "name": "モデル強度 42"
+      },
+      "clip_str_42": {
+        "name": "CLIP 強度 42"
+      },
+      "lora_name_43": {
+        "name": "LoRA 43"
+      },
+      "model_str_43": {
+        "name": "モデル強度 43"
+      },
+      "clip_str_43": {
+        "name": "CLIP 強度 43"
+      },
+      "lora_name_44": {
+        "name": "LoRA 44"
+      },
+      "model_str_44": {
+        "name": "モデル強度 44"
+      },
+      "clip_str_44": {
+        "name": "CLIP 強度 44"
+      },
+      "lora_name_45": {
+        "name": "LoRA 45"
+      },
+      "model_str_45": {
+        "name": "モデル強度 45"
+      },
+      "clip_str_45": {
+        "name": "CLIP 強度 45"
+      },
+      "lora_name_46": {
+        "name": "LoRA 46"
+      },
+      "model_str_46": {
+        "name": "モデル強度 46"
+      },
+      "clip_str_46": {
+        "name": "CLIP 強度 46"
+      },
+      "lora_name_47": {
+        "name": "LoRA 47"
+      },
+      "model_str_47": {
+        "name": "モデル強度 47"
+      },
+      "clip_str_47": {
+        "name": "CLIP 強度 47"
+      },
+      "lora_name_48": {
+        "name": "LoRA 48"
+      },
+      "model_str_48": {
+        "name": "モデル強度 48"
+      },
+      "clip_str_48": {
+        "name": "CLIP 強度 48"
+      },
+      "lora_name_49": {
+        "name": "LoRA 49"
+      },
+      "model_str_49": {
+        "name": "モデル強度 49"
+      },
+      "clip_str_49": {
+        "name": "CLIP 強度 49"
+      },
+      "lora_name_50": {
+        "name": "LoRA 50"
+      },
+      "model_str_50": {
+        "name": "モデル強度 50"
+      },
+      "clip_str_50": {
+        "name": "CLIP 強度 50"
+      },
+      "lora_stack": {
+        "name": "LoRA スタック"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA Plot": {
+    "display_name": "KKR efficiency XY Input: LoRA Plot",
+    "inputs": {
+      "input_mode": {
+        "name": "入力モード"
+      },
+      "lora_name": {
+        "name": "LoRA 名"
+      },
+      "model_strength": {
+        "name": "モデル強度"
+      },
+      "clip_strength": {
+        "name": "CLIP 強度"
+      },
+      "X_batch_count": {
+        "name": "X バッチ数"
+      },
+      "X_batch_path": {
+        "name": "X バッチパス"
+      },
+      "X_subdirectories": {
+        "name": "X サブディレクトリ"
+      },
+      "X_batch_sort": {
+        "name": "X バッチ並び替え"
+      },
+      "X_first_value": {
+        "name": "X 開始値"
+      },
+      "X_last_value": {
+        "name": "X 終了値"
+      },
+      "Y_batch_count": {
+        "name": "Y バッチ数"
+      },
+      "Y_first_value": {
+        "name": "Y 開始値"
+      },
+      "Y_last_value": {
+        "name": "Y 終了値"
+      },
+      "lora_stack": {
+        "name": "LoRA スタック"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X"
+      },
+      "1": {
+        "name": "Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: LoRA Stacks": {
+    "display_name": "KKR efficiency XY Input: LoRA Stacks",
+    "inputs": {
+      "node_state": {
+        "name": "ノード状態"
+      },
+      "lora_stack_1": {
+        "name": "LoRA スタック 1"
+      },
+      "lora_stack_2": {
+        "name": "LoRA スタック 2"
+      },
+      "lora_stack_3": {
+        "name": "LoRA スタック 3"
+      },
+      "lora_stack_4": {
+        "name": "LoRA スタック 4"
+      },
+      "lora_stack_5": {
+        "name": "LoRA スタック 5"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Manual XY Entry": {
+    "display_name": "KKR efficiency XY Input: Manual XY Entry",
+    "inputs": {
+      "plot_type": {
+        "name": "プロットタイプ"
+      },
+      "plot_value": {
+        "name": "プロット値"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Prompt S/R": {
+    "display_name": "KKR efficiency XY Input: Prompt S/R",
+    "inputs": {
+      "target_prompt": {
+        "name": "目標プロンプト"
+      },
+      "search_txt": {
+        "name": "検索テキスト"
+      },
+      "replace_count": {
+        "name": "置換数"
+      },
+      "replace_1": {
+        "name": "置換 1"
+      },
+      "replace_2": {
+        "name": "置換 2"
+      },
+      "replace_3": {
+        "name": "置換 3"
+      },
+      "replace_4": {
+        "name": "置換 4"
+      },
+      "replace_5": {
+        "name": "置換 5"
+      },
+      "replace_6": {
+        "name": "置換 6"
+      },
+      "replace_7": {
+        "name": "置換 7"
+      },
+      "replace_8": {
+        "name": "置換 8"
+      },
+      "replace_9": {
+        "name": "置換 9"
+      },
+      "replace_10": {
+        "name": "置換 10"
+      },
+      "replace_11": {
+        "name": "置換 11"
+      },
+      "replace_12": {
+        "name": "置換 12"
+      },
+      "replace_13": {
+        "name": "置換 13"
+      },
+      "replace_14": {
+        "name": "置換 14"
+      },
+      "replace_15": {
+        "name": "置換 15"
+      },
+      "replace_16": {
+        "name": "置換 16"
+      },
+      "replace_17": {
+        "name": "置換 17"
+      },
+      "replace_18": {
+        "name": "置換 18"
+      },
+      "replace_19": {
+        "name": "置換 19"
+      },
+      "replace_20": {
+        "name": "置換 20"
+      },
+      "replace_21": {
+        "name": "置換 21"
+      },
+      "replace_22": {
+        "name": "置換 22"
+      },
+      "replace_23": {
+        "name": "置換 23"
+      },
+      "replace_24": {
+        "name": "置換 24"
+      },
+      "replace_25": {
+        "name": "置換 25"
+      },
+      "replace_26": {
+        "name": "置換 26"
+      },
+      "replace_27": {
+        "name": "置換 27"
+      },
+      "replace_28": {
+        "name": "置換 28"
+      },
+      "replace_29": {
+        "name": "置換 29"
+      },
+      "replace_30": {
+        "name": "置換 30"
+      },
+      "replace_31": {
+        "name": "置換 31"
+      },
+      "replace_32": {
+        "name": "置換 32"
+      },
+      "replace_33": {
+        "name": "置換 33"
+      },
+      "replace_34": {
+        "name": "置換 34"
+      },
+      "replace_35": {
+        "name": "置換 35"
+      },
+      "replace_36": {
+        "name": "置換 36"
+      },
+      "replace_37": {
+        "name": "置換 37"
+      },
+      "replace_38": {
+        "name": "置換 38"
+      },
+      "replace_39": {
+        "name": "置換 39"
+      },
+      "replace_40": {
+        "name": "置換 40"
+      },
+      "replace_41": {
+        "name": "置換 41"
+      },
+      "replace_42": {
+        "name": "置換 42"
+      },
+      "replace_43": {
+        "name": "置換 43"
+      },
+      "replace_44": {
+        "name": "置換 44"
+      },
+      "replace_45": {
+        "name": "置換 45"
+      },
+      "replace_46": {
+        "name": "置換 46"
+      },
+      "replace_47": {
+        "name": "置換 47"
+      },
+      "replace_48": {
+        "name": "置換 48"
+      },
+      "replace_49": {
+        "name": "置換 49"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Refiner On/Off": {
+    "display_name": "KKR efficiency XY Input: Refiner On/Off",
+    "inputs": {
+      "refine_at_percent": {
+        "name": "リファイン %"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Sampler/Scheduler": {
+    "display_name": "KKR efficiency XY Input: Sampler/Scheduler",
+    "inputs": {
+      "target_parameter": {
+        "name": "目標パラメーター"
+      },
+      "input_count": {
+        "name": "入力数"
+      },
+      "sampler_1": {
+        "name": "サンプラー 1"
+      },
+      "scheduler_1": {
+        "name": "スケジューラ 1"
+      },
+      "sampler_2": {
+        "name": "サンプラー 2"
+      },
+      "scheduler_2": {
+        "name": "スケジューラ 2"
+      },
+      "sampler_3": {
+        "name": "サンプラー 3"
+      },
+      "scheduler_3": {
+        "name": "スケジューラ 3"
+      },
+      "sampler_4": {
+        "name": "サンプラー 4"
+      },
+      "scheduler_4": {
+        "name": "スケジューラ 4"
+      },
+      "sampler_5": {
+        "name": "サンプラー 5"
+      },
+      "scheduler_5": {
+        "name": "スケジューラ 5"
+      },
+      "sampler_6": {
+        "name": "サンプラー 6"
+      },
+      "scheduler_6": {
+        "name": "スケジューラ 6"
+      },
+      "sampler_7": {
+        "name": "サンプラー 7"
+      },
+      "scheduler_7": {
+        "name": "スケジューラ 7"
+      },
+      "sampler_8": {
+        "name": "サンプラー 8"
+      },
+      "scheduler_8": {
+        "name": "スケジューラ 8"
+      },
+      "sampler_9": {
+        "name": "サンプラー 9"
+      },
+      "scheduler_9": {
+        "name": "スケジューラ 9"
+      },
+      "sampler_10": {
+        "name": "サンプラー 10"
+      },
+      "scheduler_10": {
+        "name": "スケジューラ 10"
+      },
+      "sampler_11": {
+        "name": "サンプラー 11"
+      },
+      "scheduler_11": {
+        "name": "スケジューラ 11"
+      },
+      "sampler_12": {
+        "name": "サンプラー 12"
+      },
+      "scheduler_12": {
+        "name": "スケジューラ 12"
+      },
+      "sampler_13": {
+        "name": "サンプラー 13"
+      },
+      "scheduler_13": {
+        "name": "スケジューラ 13"
+      },
+      "sampler_14": {
+        "name": "サンプラー 14"
+      },
+      "scheduler_14": {
+        "name": "スケジューラ 14"
+      },
+      "sampler_15": {
+        "name": "サンプラー 15"
+      },
+      "scheduler_15": {
+        "name": "スケジューラ 15"
+      },
+      "sampler_16": {
+        "name": "サンプラー 16"
+      },
+      "scheduler_16": {
+        "name": "スケジューラ 16"
+      },
+      "sampler_17": {
+        "name": "サンプラー 17"
+      },
+      "scheduler_17": {
+        "name": "スケジューラ 17"
+      },
+      "sampler_18": {
+        "name": "サンプラー 18"
+      },
+      "scheduler_18": {
+        "name": "スケジューラ 18"
+      },
+      "sampler_19": {
+        "name": "サンプラー 19"
+      },
+      "scheduler_19": {
+        "name": "スケジューラ 19"
+      },
+      "sampler_20": {
+        "name": "サンプラー 20"
+      },
+      "scheduler_20": {
+        "name": "スケジューラ 20"
+      },
+      "sampler_21": {
+        "name": "サンプラー 21"
+      },
+      "scheduler_21": {
+        "name": "スケジューラ 21"
+      },
+      "sampler_22": {
+        "name": "サンプラー 22"
+      },
+      "scheduler_22": {
+        "name": "スケジューラ 22"
+      },
+      "sampler_23": {
+        "name": "サンプラー 23"
+      },
+      "scheduler_23": {
+        "name": "スケジューラ 23"
+      },
+      "sampler_24": {
+        "name": "サンプラー 24"
+      },
+      "scheduler_24": {
+        "name": "スケジューラ 24"
+      },
+      "sampler_25": {
+        "name": "サンプラー 25"
+      },
+      "scheduler_25": {
+        "name": "スケジューラ 25"
+      },
+      "sampler_26": {
+        "name": "サンプラー 26"
+      },
+      "scheduler_26": {
+        "name": "スケジューラ 26"
+      },
+      "sampler_27": {
+        "name": "サンプラー 27"
+      },
+      "scheduler_27": {
+        "name": "スケジューラ 27"
+      },
+      "sampler_28": {
+        "name": "サンプラー 28"
+      },
+      "scheduler_28": {
+        "name": "スケジューラ 28"
+      },
+      "sampler_29": {
+        "name": "サンプラー 29"
+      },
+      "scheduler_29": {
+        "name": "スケジューラ 29"
+      },
+      "sampler_30": {
+        "name": "サンプラー 30"
+      },
+      "scheduler_30": {
+        "name": "スケジューラ 30"
+      },
+      "sampler_31": {
+        "name": "サンプラー 31"
+      },
+      "scheduler_31": {
+        "name": "スケジューラ 31"
+      },
+      "sampler_32": {
+        "name": "サンプラー 32"
+      },
+      "scheduler_32": {
+        "name": "スケジューラ 32"
+      },
+      "sampler_33": {
+        "name": "サンプラー 33"
+      },
+      "scheduler_33": {
+        "name": "スケジューラ 33"
+      },
+      "sampler_34": {
+        "name": "サンプラー 34"
+      },
+      "scheduler_34": {
+        "name": "スケジューラ 34"
+      },
+      "sampler_35": {
+        "name": "サンプラー 35"
+      },
+      "scheduler_35": {
+        "name": "スケジューラ 35"
+      },
+      "sampler_36": {
+        "name": "サンプラー 36"
+      },
+      "scheduler_36": {
+        "name": "スケジューラ 36"
+      },
+      "sampler_37": {
+        "name": "サンプラー 37"
+      },
+      "scheduler_37": {
+        "name": "スケジューラ 37"
+      },
+      "sampler_38": {
+        "name": "サンプラー 38"
+      },
+      "scheduler_38": {
+        "name": "スケジューラ 38"
+      },
+      "sampler_39": {
+        "name": "サンプラー 39"
+      },
+      "scheduler_39": {
+        "name": "スケジューラ 39"
+      },
+      "sampler_40": {
+        "name": "サンプラー 40"
+      },
+      "scheduler_40": {
+        "name": "スケジューラ 40"
+      },
+      "sampler_41": {
+        "name": "サンプラー 41"
+      },
+      "scheduler_41": {
+        "name": "スケジューラ 41"
+      },
+      "sampler_42": {
+        "name": "サンプラー 42"
+      },
+      "scheduler_42": {
+        "name": "スケジューラ 42"
+      },
+      "sampler_43": {
+        "name": "サンプラー 43"
+      },
+      "scheduler_43": {
+        "name": "スケジューラ 43"
+      },
+      "sampler_44": {
+        "name": "サンプラー 44"
+      },
+      "scheduler_44": {
+        "name": "スケジューラ 44"
+      },
+      "sampler_45": {
+        "name": "サンプラー 45"
+      },
+      "scheduler_45": {
+        "name": "スケジューラ 45"
+      },
+      "sampler_46": {
+        "name": "サンプラー 46"
+      },
+      "scheduler_46": {
+        "name": "スケジューラ 46"
+      },
+      "sampler_47": {
+        "name": "サンプラー 47"
+      },
+      "scheduler_47": {
+        "name": "スケジューラ 47"
+      },
+      "sampler_48": {
+        "name": "サンプラー 48"
+      },
+      "scheduler_48": {
+        "name": "スケジューラ 48"
+      },
+      "sampler_49": {
+        "name": "サンプラー 49"
+      },
+      "scheduler_49": {
+        "name": "スケジューラ 49"
+      },
+      "sampler_50": {
+        "name": "サンプラー 50"
+      },
+      "scheduler_50": {
+        "name": "スケジューラ 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Seeds++ Batch": {
+    "display_name": "KKR efficiency XY Input: Seeds++ Batch",
+    "inputs": {
+      "batch_count": {
+        "name": "バッチ数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: Steps": {
+    "display_name": "KKR efficiency XY Input: Steps",
+    "inputs": {
+      "target_parameter": {
+        "name": "目標パラメーター"
+      },
+      "batch_count": {
+        "name": "バッチ数"
+      },
+      "first_step": {
+        "name": "開始ステップ"
+      },
+      "last_step": {
+        "name": "終了ステップ"
+      },
+      "first_start_step": {
+        "name": "開始開始ステップ"
+      },
+      "last_start_step": {
+        "name": "終了開始ステップ"
+      },
+      "first_end_step": {
+        "name": "開始終了ステップ"
+      },
+      "last_end_step": {
+        "name": "終了終了ステップ"
+      },
+      "first_refine_step": {
+        "name": "開始リファインステップ"
+      },
+      "last_refine_step": {
+        "name": "終了リファインステップ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Input: VAE": {
+    "display_name": "KKR efficiency XY Input: VAE",
+    "inputs": {
+      "input_mode": {
+        "name": "入力モード"
+      },
+      "batch_path": {
+        "name": "バッチパス"
+      },
+      "subdirectories": {
+        "name": "サブディレクトリ"
+      },
+      "batch_sort": {
+        "name": "バッチ並び替え"
+      },
+      "batch_max": {
+        "name": "バッチ上限"
+      },
+      "vae_count": {
+        "name": "VAE 数"
+      },
+      "vae_name_1": {
+        "name": "VAE 1"
+      },
+      "vae_name_2": {
+        "name": "VAE 2"
+      },
+      "vae_name_3": {
+        "name": "VAE 3"
+      },
+      "vae_name_4": {
+        "name": "VAE 4"
+      },
+      "vae_name_5": {
+        "name": "VAE 5"
+      },
+      "vae_name_6": {
+        "name": "VAE 6"
+      },
+      "vae_name_7": {
+        "name": "VAE 7"
+      },
+      "vae_name_8": {
+        "name": "VAE 8"
+      },
+      "vae_name_9": {
+        "name": "VAE 9"
+      },
+      "vae_name_10": {
+        "name": "VAE 10"
+      },
+      "vae_name_11": {
+        "name": "VAE 11"
+      },
+      "vae_name_12": {
+        "name": "VAE 12"
+      },
+      "vae_name_13": {
+        "name": "VAE 13"
+      },
+      "vae_name_14": {
+        "name": "VAE 14"
+      },
+      "vae_name_15": {
+        "name": "VAE 15"
+      },
+      "vae_name_16": {
+        "name": "VAE 16"
+      },
+      "vae_name_17": {
+        "name": "VAE 17"
+      },
+      "vae_name_18": {
+        "name": "VAE 18"
+      },
+      "vae_name_19": {
+        "name": "VAE 19"
+      },
+      "vae_name_20": {
+        "name": "VAE 20"
+      },
+      "vae_name_21": {
+        "name": "VAE 21"
+      },
+      "vae_name_22": {
+        "name": "VAE 22"
+      },
+      "vae_name_23": {
+        "name": "VAE 23"
+      },
+      "vae_name_24": {
+        "name": "VAE 24"
+      },
+      "vae_name_25": {
+        "name": "VAE 25"
+      },
+      "vae_name_26": {
+        "name": "VAE 26"
+      },
+      "vae_name_27": {
+        "name": "VAE 27"
+      },
+      "vae_name_28": {
+        "name": "VAE 28"
+      },
+      "vae_name_29": {
+        "name": "VAE 29"
+      },
+      "vae_name_30": {
+        "name": "VAE 30"
+      },
+      "vae_name_31": {
+        "name": "VAE 31"
+      },
+      "vae_name_32": {
+        "name": "VAE 32"
+      },
+      "vae_name_33": {
+        "name": "VAE 33"
+      },
+      "vae_name_34": {
+        "name": "VAE 34"
+      },
+      "vae_name_35": {
+        "name": "VAE 35"
+      },
+      "vae_name_36": {
+        "name": "VAE 36"
+      },
+      "vae_name_37": {
+        "name": "VAE 37"
+      },
+      "vae_name_38": {
+        "name": "VAE 38"
+      },
+      "vae_name_39": {
+        "name": "VAE 39"
+      },
+      "vae_name_40": {
+        "name": "VAE 40"
+      },
+      "vae_name_41": {
+        "name": "VAE 41"
+      },
+      "vae_name_42": {
+        "name": "VAE 42"
+      },
+      "vae_name_43": {
+        "name": "VAE 43"
+      },
+      "vae_name_44": {
+        "name": "VAE 44"
+      },
+      "vae_name_45": {
+        "name": "VAE 45"
+      },
+      "vae_name_46": {
+        "name": "VAE 46"
+      },
+      "vae_name_47": {
+        "name": "VAE 47"
+      },
+      "vae_name_48": {
+        "name": "VAE 48"
+      },
+      "vae_name_49": {
+        "name": "VAE 49"
+      },
+      "vae_name_50": {
+        "name": "VAE 50"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "X または Y"
+      }
+    }
+  },
+  "KKR efficiency XY Plot": {
+    "display_name": "KKR efficiency XY Plot",
+    "inputs": {
+      "grid_spacing": {
+        "name": "グリッド間隔"
+      },
+      "XY_flip": {
+        "name": "X/Y 反転"
+      },
+      "Y_label_orientation": {
+        "name": "Y ラベル方向"
+      },
+      "cache_models": {
+        "name": "モデルをキャッシュ"
+      },
+      "ksampler_output_image": {
+        "name": "KSampler 出力画像"
+      },
+      "dependencies": {
+        "name": "依存関係"
+      },
+      "X": {
+        "name": "X"
+      },
+      "Y": {
+        "name": "Y"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "スクリプト"
+      }
+    }
+  },
+  "KKRGetNode": {
+    "display_name": "KKR Get (Get)",
+    "inputs": {
+      "key": {
+        "name": "キー"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "値"
+      }
+    }
+  },
+  "KKRSaveImagePlus": {
+    "display_name": "KKR Image Output",
+    "description": "Save images and preview them in the node; toggle preview-only mode, privacy, filename, timestamp, output folder, and PNG metadata.",
+    "inputs": {
+      "images": {
+        "name": "画像"
+      },
+      "filename": {
+        "name": "ファイル名"
+      },
+      "timestamp_mode": {
+        "name": "タイムスタンプモード"
+      },
+      "output_folder": {
+        "name": "出力フォルダー"
+      },
+      "preview_only": {
+        "name": "プレビューのみ"
+      },
+      "save_metadata": {
+        "name": "メタデータを保存"
+      },
+      "privacy": {
+        "name": "プライバシー"
+      },
+      "auto_open_folder": {
+        "name": "フォルダーを自動で開く"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "画像"
+      }
+    }
+  },
+  "KKRSetNode": {
+    "display_name": "KKR Set (Set)",
+    "inputs": {
+      "value": {
+        "name": "値"
+      },
+      "key": {
+        "name": "キー"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "値"
+      }
+    }
+  },
+  "KKRWildcard": {
+    "display_name": "KKR Wildcard Resolver",
+    "description": "Expands __wildcards__ and {dynamic options} into a string, and shows the currently selected lines inside the node while you edit, without waiting for a queue run.",
+    "inputs": {
+      "text": {
+        "name": "テキスト"
+      },
+      "mode": {
+        "name": "モード"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "index": {
+        "name": "インデックス"
+      },
+      "break_mode": {
+        "name": "改行モード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト"
+      },
+      "1": {
+        "name": "選択項目"
+      }
+    }
+  },
+  "KKRWildcardPicker": {
+    "display_name": "KKR Wildcard Picker",
+    "description": "Pick a wildcard file from a dropdown and output one line as a string. The panel has a filter, live preview, and font-size follows canvas zoom.",
+    "inputs": {
+      "wildcard_file": {
+        "name": "ワイルドカードファイル"
+      },
+      "mode": {
+        "name": "モード"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "index": {
+        "name": "インデックス"
+      },
+      "break_mode": {
+        "name": "改行モード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト"
+      },
+      "1": {
+        "name": "選択項目"
+      }
+    }
+  },
+  "KSamplerAdvABCEfficiency": {
+    "display_name": "KKR KSampler Adv. ABC Efficiency",
+    "description": "KSampler Adv. (Efficient) with three segments (subject / enhancement / detail) switching at step splits, and per-stage CFG applied internally.",
+    "inputs": {
+      "model": {
+        "name": "モデル"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "text_a": {
+        "name": "テキスト A"
+      },
+      "text_b": {
+        "name": "テキスト B"
+      },
+      "text_c": {
+        "name": "テキスト C"
+      },
+      "mode": {
+        "name": "モード"
+      },
+      "negative": {
+        "name": "ネガティブ"
+      },
+      "latent_image": {
+        "name": "潜在画像"
+      },
+      "sampler_name": {
+        "name": "サンプラー"
+      },
+      "scheduler": {
+        "name": "スケジューラ"
+      },
+      "preview_method": {
+        "name": "プレビュー方式"
+      },
+      "vae_decode": {
+        "name": "VAE デコード"
+      },
+      "optional_vae": {
+        "name": "オプション VAE"
+      },
+      "clip": {
+        "name": "CLIP"
+      },
+      "clip_b": {
+        "name": "CLIP B"
+      },
+      "clip_c": {
+        "name": "CLIP C"
+      },
+      "conditioning_a": {
+        "name": "コンディショニング A"
+      },
+      "conditioning_b": {
+        "name": "コンディショニング B"
+      },
+      "conditioning_c": {
+        "name": "コンディショニング C"
+      },
+      "steps": {
+        "name": "ステップ数"
+      },
+      "split1": {
+        "name": "分割 1"
+      },
+      "split2": {
+        "name": "分割 2"
+      },
+      "split3": {
+        "name": "分割 3"
+      },
+      "cfg_a": {
+        "name": "CFG A"
+      },
+      "cfg_b": {
+        "name": "CFG B"
+      },
+      "cfg_c": {
+        "name": "CFG C"
+      },
+      "stage_merge": {
+        "name": "ステージ結合"
+      },
+      "add_noise": {
+        "name": "ノイズを追加"
+      },
+      "renoise_stages": {
+        "name": "ステージごとに再ノイズ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "モデル"
+      },
+      "1": {
+        "name": "CONDITIONING+"
+      },
+      "2": {
+        "name": "CONDITIONING-"
+      },
+      "3": {
+        "name": "潜在"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "画像"
+      }
+    }
+  },
+  "LoliCharacterSelectCN": {
+    "display_name": "KKR Loli Character Select",
+    "inputs": {
+      "character": {
+        "name": "キャラクター"
+      },
+      "random_action_seed": {
+        "name": "ランダム動作シード"
+      },
+      "character_weight": {
+        "name": "キャラクター重み"
+      },
+      "insert_before_character": {
+        "name": "キャラクターの前に挿入"
+      },
+      "custom_prompt": {
+        "name": "カスタムプロンプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "プロンプト"
+      },
+      "1": {
+        "name": "情報"
+      }
+    }
+  },
+  "MaleCharacterSelectCN": {
+    "display_name": "KKR Male Character Select",
+    "inputs": {
+      "character": {
+        "name": "キャラクター"
+      },
+      "random_action_seed": {
+        "name": "ランダム動作シード"
+      },
+      "character_weight": {
+        "name": "キャラクター重み"
+      },
+      "insert_before_character": {
+        "name": "キャラクターの前に挿入"
+      },
+      "custom_prompt": {
+        "name": "カスタムプロンプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "プロンプト"
+      },
+      "1": {
+        "name": "情報"
+      }
+    }
+  },
+  "MatureFemaleCharacterSelectCN": {
+    "display_name": "KKR Mature Female Character Select",
+    "inputs": {
+      "character": {
+        "name": "キャラクター"
+      },
+      "random_action_seed": {
+        "name": "ランダム動作シード"
+      },
+      "character_weight": {
+        "name": "キャラクター重み"
+      },
+      "insert_before_character": {
+        "name": "キャラクターの前に挿入"
+      },
+      "custom_prompt": {
+        "name": "カスタムプロンプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "プロンプト"
+      },
+      "1": {
+        "name": "情報"
+      }
+    }
+  },
+  "MyClothingAccessory": {
+    "display_name": "KKR Accessory Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyClothingColorReplace": {
+    "display_name": "KKR Clothing Dynamic Recolor",
+    "description": "Recolor clothing tags by part: top / skirt / gloves / socks / panties / shoes / accessory each get their own color; everything else uses the fallback color. All default to black.",
+    "inputs": {
+      "clothing": {
+        "name": "服装"
+      },
+      "top_color": {
+        "name": "トップスの色"
+      },
+      "skirt_color": {
+        "name": "スカートの色"
+      },
+      "gloves_color": {
+        "name": "手袋の色"
+      },
+      "socks_color": {
+        "name": "靴下の色"
+      },
+      "panties_color": {
+        "name": "下着の色"
+      },
+      "shoes_color": {
+        "name": "靴の色"
+      },
+      "accessory_color": {
+        "name": "アクセサリー色"
+      },
+      "other_color": {
+        "name": "その他の色"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "服装"
+      }
+    }
+  },
+  "MyClothingDress": {
+    "display_name": "KKR Dress Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyClothingGloves": {
+    "display_name": "KKR Gloves Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyClothingHat": {
+    "display_name": "KKR Hat Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyClothingShoes": {
+    "display_name": "KKR Shoes Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyClothingSkirt": {
+    "display_name": "KKR Skirt Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyClothingSocks": {
+    "display_name": "KKR Socks Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyClothingTop": {
+    "display_name": "KKR Top Picker",
+    "inputs": {
+      "tag": {
+        "name": "タグ"
+      },
+      "random": {
+        "name": "ランダム"
+      },
+      "seed": {
+        "name": "シード"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "タグ"
+      }
+    }
+  },
+  "MyStringJoin": {
+    "display_name": "KKR String Join",
+    "inputs": {
+      "separator": {
+        "name": "区切り文字"
+      },
+      "separator_custom": {
+        "name": "カスタム区切り文字"
+      },
+      "a": {
+        "name": "入力 A"
+      },
+      "b": {
+        "name": "入力 B"
+      },
+      "c": {
+        "name": "入力 C"
+      },
+      "d": {
+        "name": "入力 D"
+      },
+      "e": {
+        "name": "入力 E"
+      },
+      "f": {
+        "name": "入力 F"
+      },
+      "g": {
+        "name": "入力 G"
+      },
+      "h": {
+        "name": "入力 H"
+      },
+      "i": {
+        "name": "入力 I"
+      },
+      "j": {
+        "name": "入力 J"
+      },
+      "k": {
+        "name": "入力 K"
+      },
+      "l": {
+        "name": "入力 L"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト"
+      }
+    }
+  },
+  "MyStringReplace": {
+    "display_name": "KKR String Replace",
+    "inputs": {
+      "text": {
+        "name": "テキスト"
+      },
+      "find1": {
+        "name": "検索 1"
+      },
+      "replace1": {
+        "name": "置換 1"
+      },
+      "find2": {
+        "name": "検索 2"
+      },
+      "replace2": {
+        "name": "置換 2"
+      },
+      "find3": {
+        "name": "検索 3"
+      },
+      "replace3": {
+        "name": "置換 3"
+      },
+      "find4": {
+        "name": "検索 4"
+      },
+      "replace4": {
+        "name": "置換 4"
+      },
+      "find5": {
+        "name": "検索 5"
+      },
+      "replace5": {
+        "name": "置換 5"
+      },
+      "find6": {
+        "name": "検索 6"
+      },
+      "replace6": {
+        "name": "置換 6"
+      },
+      "find7": {
+        "name": "検索 7"
+      },
+      "replace7": {
+        "name": "置換 7"
+      },
+      "find8": {
+        "name": "検索 8"
+      },
+      "replace8": {
+        "name": "置換 8"
+      },
+      "find9": {
+        "name": "検索 9"
+      },
+      "replace9": {
+        "name": "置換 9"
+      },
+      "find10": {
+        "name": "検索 10"
+      },
+      "replace10": {
+        "name": "置換 10"
+      },
+      "find11": {
+        "name": "検索 11"
+      },
+      "replace11": {
+        "name": "置換 11"
+      },
+      "find12": {
+        "name": "検索 12"
+      },
+      "replace12": {
+        "name": "置換 12"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト"
+      }
+    }
+  },
+  "POSPromptComposer": {
+    "display_name": "KKR Structured Prompt",
+    "inputs": {
+      "view_mode": {
+        "name": "ビューモード"
+      },
+      "view_preset": {
+        "name": "ビュープリセット"
+      },
+      "view_strength": {
+        "name": "ビュー強度"
+      },
+      "separator": {
+        "name": "区切り文字"
+      },
+      "separator_custom": {
+        "name": "カスタム区切り文字"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "fix_punctuation": {
+        "name": "句読点を修正"
+      },
+      "slot_states": {
+        "name": "スロット状態"
+      },
+      "wildcard_config": {
+        "name": "ワイルドカード設定"
+      },
+      "slot_order": {
+        "name": "スロット順"
+      },
+      "quality": {
+        "name": "品質"
+      },
+      "style": {
+        "name": "スタイル"
+      },
+      "material": {
+        "name": "素材"
+      },
+      "char_name": {
+        "name": "キャラクター名"
+      },
+      "body": {
+        "name": "身体"
+      },
+      "clothing": {
+        "name": "服装"
+      },
+      "clothing2": {
+        "name": "服装 2"
+      },
+      "pose": {
+        "name": "ポーズ"
+      },
+      "camera": {
+        "name": "カメラ"
+      },
+      "camera2": {
+        "name": "カメラ 2"
+      },
+      "scene": {
+        "name": "シーン"
+      },
+      "man": {
+        "name": "男性"
+      },
+      "nsfw": {
+        "name": "NSFW"
+      },
+      "cum": {
+        "name": "射精"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト"
+      },
+      "1": {
+        "name": "品質"
+      },
+      "2": {
+        "name": "スタイル"
+      },
+      "3": {
+        "name": "素材"
+      },
+      "4": {
+        "name": "キャラクター名"
+      },
+      "5": {
+        "name": "身体"
+      },
+      "6": {
+        "name": "服装"
+      },
+      "7": {
+        "name": "服装 2"
+      },
+      "8": {
+        "name": "ポーズ"
+      },
+      "9": {
+        "name": "カメラ"
+      },
+      "10": {
+        "name": "カメラ 2"
+      },
+      "11": {
+        "name": "シーン"
+      },
+      "12": {
+        "name": "男性"
+      },
+      "13": {
+        "name": "NSFW"
+      },
+      "14": {
+        "name": "射精"
+      }
+    }
+  },
+  "POSPromptComposerV2": {
+    "display_name": "KKR Structured Prompt V2",
+    "inputs": {
+      "camera_mode": {
+        "name": "カメラモード"
+      },
+      "camera_preset": {
+        "name": "カメラプリセット"
+      },
+      "camera_strength": {
+        "name": "カメラ強度"
+      },
+      "camera2_mode": {
+        "name": "カメラ 2 モード"
+      },
+      "camera2_preset": {
+        "name": "カメラ 2 プリセット"
+      },
+      "camera2_strength": {
+        "name": "カメラ 2 強度"
+      },
+      "separator": {
+        "name": "区切り文字"
+      },
+      "separator_custom": {
+        "name": "カスタム区切り文字"
+      },
+      "seed": {
+        "name": "シード"
+      },
+      "fix_punctuation": {
+        "name": "句読点を修正"
+      },
+      "slot_states": {
+        "name": "スロット状態"
+      },
+      "wildcard_config": {
+        "name": "ワイルドカード設定"
+      },
+      "slot_order": {
+        "name": "スロット順"
+      },
+      "quality": {
+        "name": "品質"
+      },
+      "style": {
+        "name": "スタイル"
+      },
+      "material": {
+        "name": "素材"
+      },
+      "char_name": {
+        "name": "キャラクター名"
+      },
+      "body": {
+        "name": "身体"
+      },
+      "clothing": {
+        "name": "服装"
+      },
+      "clothing2": {
+        "name": "服装 2"
+      },
+      "pose": {
+        "name": "ポーズ"
+      },
+      "camera": {
+        "name": "カメラ"
+      },
+      "camera2": {
+        "name": "カメラ 2"
+      },
+      "scene": {
+        "name": "シーン"
+      },
+      "man": {
+        "name": "男性"
+      },
+      "nsfw": {
+        "name": "NSFW"
+      },
+      "cum": {
+        "name": "射精"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト"
+      },
+      "1": {
+        "name": "品質"
+      },
+      "2": {
+        "name": "スタイル"
+      },
+      "3": {
+        "name": "素材"
+      },
+      "4": {
+        "name": "キャラクター名"
+      },
+      "5": {
+        "name": "身体"
+      },
+      "6": {
+        "name": "服装"
+      },
+      "7": {
+        "name": "服装 2"
+      },
+      "8": {
+        "name": "ポーズ"
+      },
+      "9": {
+        "name": "カメラ"
+      },
+      "10": {
+        "name": "カメラ 2"
+      },
+      "11": {
+        "name": "シーン"
+      },
+      "12": {
+        "name": "男性"
+      },
+      "13": {
+        "name": "NSFW"
+      },
+      "14": {
+        "name": "射精"
+      }
+    }
+  },
+  "SuperResolutionSelector": {
+    "display_name": "KKR Super Resolution Selector",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "アスペクト比"
+      },
+      "flip": {
+        "name": "反転"
+      },
+      "megapixels": {
+        "name": "メガピクセル"
+      },
+      "batch_size": {
+        "name": "バッチサイズ"
+      },
+      "multiple": {
+        "name": "倍数"
+      },
+      "custom_enabled": {
+        "name": "カスタムサイズを使用"
+      },
+      "custom_width": {
+        "name": "カスタム幅"
+      },
+      "custom_height": {
+        "name": "カスタム高さ"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "幅"
+      },
+      "1": {
+        "name": "高さ"
+      },
+      "2": {
+        "name": "解像度"
+      },
+      "3": {
+        "name": "潜在"
+      }
+    }
+  },
+  "YoungFemaleCharacterSelectCN": {
+    "display_name": "KKR Young Female Character Select",
+    "inputs": {
+      "character": {
+        "name": "キャラクター"
+      },
+      "random_action_seed": {
+        "name": "ランダム動作シード"
+      },
+      "character_weight": {
+        "name": "キャラクター重み"
+      },
+      "insert_before_character": {
+        "name": "キャラクターの前に挿入"
+      },
+      "custom_prompt": {
+        "name": "カスタムプロンプト"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "プロンプト"
+      },
+      "1": {
+        "name": "情報"
+      }
+    }
+  }
+}
