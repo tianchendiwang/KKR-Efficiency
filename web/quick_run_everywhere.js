@@ -443,10 +443,10 @@ const DEFAULT_CONFIG = {
   usePreviewAny: true,
   highlight: true,
   showId: true,
-  color: "#ff7a18",
+  color: "#b8693a",
   shape: "square",
   highlightFollow: true,
-  highlightColor: "#ff7a18",
+  highlightColor: "#b8693a",
   labelOnNode: true,
   framePadding: 12,
   showPaddle: false,
@@ -496,6 +496,8 @@ function writeJSON(key, value) {
 }
 
 const config = Object.assign({}, DEFAULT_CONFIG, readJSON(LS.config, {}));
+config.color = matteColor(config.color);
+config.highlightColor = matteColor(config.highlightColor);
 // 悬浮球位置/尺寸
 const ballState = Object.assign({ x: null, y: null, hidden: false }, readJSON(LS.ball, {}));
 
@@ -611,6 +613,63 @@ function shade(hex, amount) {
     return Math.round(clamp(v, 0, 255));
   };
   return `rgb(${f(rgb.r)}, ${f(rgb.g)}, ${f(rgb.b)})`;
+}
+
+function rgbToHex(r, g, b) {
+  return `#${[r, g, b].map((v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, "0")).join("")}`;
+}
+
+function rgbToHsl(r, g, b) {
+  r /= 255;
+  g /= 255;
+  b /= 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r:
+        h = (g - b) / d + (g < b ? 6 : 0);
+        break;
+      case g:
+        h = (b - r) / d + 2;
+        break;
+      default:
+        h = (r - g) / d + 4;
+    }
+    h /= 6;
+  }
+  return { h, s, l };
+}
+
+function hslToRgb(h, s, l) {
+  const hue = ((h % 1) + 1) % 1;
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  const conv = (t) => {
+    let v = t;
+    if (v < 0) v += 1;
+    if (v > 1) v -= 1;
+    if (v < 1 / 6) return p + (q - p) * 6 * v;
+    if (v < 1 / 2) return q;
+    if (v < 2 / 3) return p + (q - p) * (2 / 3 - v) * 6;
+    return p;
+  };
+  return { r: conv(hue + 1 / 3) * 255, g: conv(hue) * 255, b: conv(hue - 1 / 3) * 255 };
+}
+
+/** 限亮度、降饱和的哑光色：避免糖果色高反光 / 高亮刺眼。 */
+function matteColor(value, maxS = 0.56, maxL = 0.5) {
+  const rgb = hexToRgb(toHex6(value)) || hexToRgb(DEFAULT_CONFIG.color);
+  const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+  const s = Math.min(hsl.s, maxS);
+  const l = Math.min(Math.max(hsl.l, 0.18), maxL);
+  const out = hslToRgb(hsl.h, s, l);
+  return rgbToHex(out.r, out.g, out.b);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1284,12 +1343,29 @@ function injectStyle() {
 .qre-ball{
   position:fixed; z-index:100000; cursor:grab; user-select:none; touch-action:none;
   transition: opacity .2s ease;
+  border-radius:12%;
+  -webkit-backdrop-filter:blur(10px) saturate(1.06);
+  backdrop-filter:blur(10px) saturate(1.06);
   will-change: left, top;
 }
 .qre-ball.qre-dragging{ cursor:grabbing; }
 .qre-ball.qre-idle{ filter:grayscale(.55) saturate(.7); opacity:.62; }
 .qre-ball.qre-hidden{ opacity:0; pointer-events:none; }
 .qre-ball *{ pointer-events:none; }
+
+/* 轻微星光高光：低透明度、缓慢呼吸，不做高亮反光 */
+.qre-ball::after{
+  content:""; position:absolute; z-index:3; width:40%; height:40%; right:9%; top:8%;
+  border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 30%, rgba(255,255,255,0) 66%);
+  filter:blur(.6px); opacity:.26; animation:qre-star-twinkle 4.2s ease-in-out infinite;
+  transition:opacity .2s ease;
+}
+@keyframes qre-star-twinkle{
+  0%,100%{ opacity:.14; transform:scale(.92); }
+  50%{ opacity:.36; transform:scale(1.06); }
+}
+.qre-ball.qre-wheel-open.qre-wheel-has-active::after{ opacity:.08; }
 
 /* ---------------- 轮盘按钮 ---------------- */
 .qre-ball .qre-wheel-stage{
@@ -1300,10 +1376,12 @@ function injectStyle() {
 .qre-ball .qre-wheel-item{
   position:absolute; z-index:10; box-sizing:border-box; pointer-events:none;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-  border:1px solid rgba(255,255,255,.36); border-radius:8px;
-  background:linear-gradient(145deg, rgba(44,32,22,.97), rgba(20,14,9,.97));
-  color:#fff; cursor:pointer; user-select:none;
-  box-shadow:0 4px 14px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.22); border-radius:8px;
+  background:linear-gradient(145deg, rgba(68,62,56,.78), rgba(28,25,23,.86));
+  color:#f1ebe4; cursor:pointer; user-select:none;
+  -webkit-backdrop-filter:blur(10px) saturate(1.06);
+  backdrop-filter:blur(10px) saturate(1.06);
+  box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
   opacity:0; transform:translate(var(--qre-tx,0), var(--qre-ty,0)) scale(.35);
   transition:transform .22s cubic-bezier(.2,.8,.2,1), opacity .18s ease,
              border-color .18s ease, box-shadow .18s ease;
@@ -1315,14 +1393,14 @@ function injectStyle() {
   transform:translate(0,0) scale(.84);
 }
 .qre-ball.qre-wheel-open .qre-wheel-item.qre-wheel-active{
-  transform:translate(0,0) scale(1.22); border-color:#ffb066;
-  box-shadow:0 0 0 2px rgba(255,138,0,.35), 0 6px 18px rgba(0,0,0,.55);
+  transform:translate(0,0) scale(1.22); border-color:#d8a376;
+  box-shadow:0 0 0 1px rgba(216,163,118,.35), 0 6px 18px rgba(0,0,0,.4);
 }
 .qre-wheel-item .qre-wheel-ico{ font-size:1.15em; line-height:1; }
 .qre-wheel-item .qre-wheel-label{ font-size:.78em; line-height:1; white-space:nowrap; }
 .qre-wheel-item.qre-wheel-move::before{
   content:""; position:absolute; inset:-1px; border-radius:9px; padding:2px;
-  background:linear-gradient(90deg,#ff7a18,#ffe066,#ff7a18,#ffe066);
+  background:linear-gradient(90deg,#b8693a,#d8a376,#b8693a,#d8a376);
   background-size:200% 100%; animation:qre-border-flow 1.3s linear infinite;
   -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
@@ -1335,10 +1413,10 @@ function injectStyle() {
 /* 一体形状：一条 path 负责填充与描边，左侧矩形从形状的上下顶点往左延伸 */
 .qre-shape{ position:absolute; overflow:visible; }
 .qre-shape .qre-shape-fill{ stroke:none; }
-.qre-shape .qre-shape-stroke{ fill:none; stroke:rgba(255,255,255,.75); stroke-width:2.5; transition:stroke .18s ease; }
+.qre-shape .qre-shape-stroke{ fill:none; stroke:rgba(255,255,255,.32); stroke-width:1.6; transition:stroke .18s ease; }
 .qre-shape .qre-shape-divider{ stroke:rgba(255,255,255,.5); stroke-width:1.5; }
-.qre-ball.qre-flash-ok .qre-shape-stroke{ stroke:#5ad24a; }
-.qre-ball.qre-flash-err .qre-shape-stroke{ stroke:#ff5a5a; }
+.qre-ball.qre-flash-ok .qre-shape-stroke{ stroke:#7fbf8c; }
+.qre-ball.qre-flash-err .qre-shape-stroke{ stroke:#c97f78; }
 
 /* 两个功能区：左侧矩形 = 移动到，右侧形状 = 运行 */
 .qre-zone{
@@ -1380,7 +1458,7 @@ function injectStyle() {
 
 .qre-badge{
   position:absolute; top:-7px; right:-9px; min-width:20px; padding:1px 5px; display:none;
-  background:#241407; color:#ffb066; border:1px solid rgba(255,138,0,.8);
+  background:#2a211b; color:#d8a376; border:1px solid rgba(216,163,118,.55);
   border-radius:999px; font-size:9px; font-weight:700; line-height:1.4; letter-spacing:.02em;
   text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.5);
 }
@@ -1742,9 +1820,10 @@ function applyBallLook() {
   ballEl.style.width = `${size}px`;
   ballEl.style.height = `${size}px`;
   ballEl.style.fontSize = `${size * 0.4}px`;
-  ballEl.style.setProperty("--qre-c1", shade(config.color, 0.42));
-  ballEl.style.setProperty("--qre-c2", config.color);
-  ballEl.style.setProperty("--qre-c3", shade(config.color, -0.34));
+  const base = matteColor(config.color);
+  ballEl.style.setProperty("--qre-c1", shade(base, 0.16));
+  ballEl.style.setProperty("--qre-c2", base);
+  ballEl.style.setProperty("--qre-c3", shade(base, -0.22));
   renderShape();
   applyGradients();
   layoutWheel();
@@ -1868,8 +1947,12 @@ function applyGradients() {
     linear.setAttribute("x2", String(g.size));
     linear.setAttribute("y2", String(g.size));
     const stops = linear.querySelectorAll("stop");
-    const colors = [shade(config.color, 0.42), config.color, shade(config.color, -0.34)];
-    stops.forEach((s, i) => s.setAttribute("stop-color", colors[i] ?? config.color));
+    const base = matteColor(config.color);
+    const colors = [shade(base, 0.16), base, shade(base, -0.22)];
+    stops.forEach((s, i) => {
+      s.setAttribute("stop-color", colors[i] ?? base);
+      s.setAttribute("stop-opacity", i === 1 ? "0.88" : "0.92");
+    });
   }
   const hl = ballSvgEl.querySelector("#qreHlGrad");
   if (hl) {
@@ -1877,14 +1960,15 @@ function applyGradients() {
     hl.setAttribute("cy", String(g.size * 0.22));
     hl.setAttribute("r", String(g.size * 0.95));
     const stops = hl.querySelectorAll("stop");
-    if (stops[0]) stops[0].setAttribute("stop-color", "rgba(255,255,255,0.45)");
+    if (stops[0]) stops[0].setAttribute("stop-color", "rgba(255,255,255,0.16)");
     if (stops[1]) stops[1].setAttribute("stop-color", "rgba(255,255,255,0)");
   }
 }
 
 /** 绑定框（高亮框）当前该用什么颜色 */
 function frameColor() {
-  return config.highlightFollow ? config.color : config.highlightColor || config.color;
+  const base = config.highlightFollow ? config.color : config.highlightColor || config.color;
+  return matteColor(base);
 }
 
 /** 当前绑定目标的自定义名字（跟随选择时没有名字） */
