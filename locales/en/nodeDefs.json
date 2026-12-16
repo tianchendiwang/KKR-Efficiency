@@ -1,0 +1,444 @@
+{
+  "ConditioningRebalanceV1": {
+    "display_name": "KKR Conditioning Rebalance v1",
+    "description": "Merge subject + enhancement conditioning. Text is encoded in-node with CLIP; non-empty text masks that side's conditioning input. t5xxl metadata is stitched so Anima keeps both prompts' tokens.",
+    "inputs": {
+      "text_a": {
+        "name": "subject",
+        "tooltip": "Subject text. Non-empty: encoded with CLIP and masks the subject conditioning input."
+      },
+      "text_b": {
+        "name": "enhancement",
+        "tooltip": "Enhancement text (material / brightening). Non-empty: encoded with the enhancement CLIP, or the shared CLIP if unconnected."
+      },
+      "order": {
+        "name": "order",
+        "tooltip": "Segment order. Default puts the subject first."
+      },
+      "priority_a": {
+        "name": "subject priority",
+        "tooltip": "Token-count multiplier for the subject segment: >1 duplicates tokens (more attention mass), <1 subsamples them. Structural, so it actually changes the result."
+      },
+      "priority_b": {
+        "name": "enhancement priority",
+        "tooltip": "Token-count multiplier for the enhancement segment: >1 duplicates tokens, <1 subsamples them."
+      },
+      "renormalize_priority": {
+        "name": "keep total length",
+        "tooltip": "When on, the other segment is shrunk to keep the total token count; when off only this segment changes. Off by default."
+      },
+      "clip": {
+        "name": "CLIP (subject)",
+        "tooltip": "CLIP used for the subject text; share it for both segments."
+      },
+      "clip_b": {
+        "name": "CLIP (enhancement)",
+        "tooltip": "Optional separate CLIP for the enhancement text; falls back to the subject CLIP."
+      },
+      "conditioning_a": {
+        "name": "subject conditioning",
+        "tooltip": "Optional. Used when subject text is empty; ignored when text is set."
+      },
+      "conditioning_b": {
+        "name": "enhancement conditioning",
+        "tooltip": "Optional. Used when enhancement text is empty; ignored when text is set."
+      },
+      "pooled_from": {
+        "name": "pooled from",
+        "tooltip": "Which segment supplies pooled_output."
+      },
+      "merge_attention_mask": {
+        "name": "merge attention mask",
+        "tooltip": "Concatenate attention_mask as well."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "conditioning",
+        "tooltip": "Merged and rebalanced CONDITIONING."
+      }
+    }
+  },
+  "ConditioningRebalanceABC": {
+    "display_name": "KKR Conditioning Rebalance ABC",
+    "description": "Schedules subject / enhancement / detail conditioning over step ranges (aba, abc, abac, abca) and outputs the ranged conditioning plus total steps.",
+    "inputs": {
+      "text_a": {
+        "name": "subject",
+        "tooltip": "Segment A text. Non-empty: encoded with CLIP and masks the subject conditioning input."
+      },
+      "text_b": {
+        "name": "enhancement",
+        "tooltip": "Segment B text (material / brightening)."
+      },
+      "text_c": {
+        "name": "detail",
+        "tooltip": "Segment C text (detail / texture)."
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "aba = A→B→A; abc = A→B→C; abac = A→B→A→C; abca = A→B→C→A."
+      },
+      "clip": {
+        "name": "CLIP (subject)",
+        "tooltip": "CLIP for the subject text; share it for all segments."
+      },
+      "clip_b": {
+        "name": "CLIP (enhancement)",
+        "tooltip": "Optional separate CLIP for segment B."
+      },
+      "clip_c": {
+        "name": "CLIP (detail)",
+        "tooltip": "Optional separate CLIP for segment C."
+      },
+      "conditioning_a": {
+        "name": "subject conditioning",
+        "tooltip": "Optional; used when text_a is empty."
+      },
+      "conditioning_b": {
+        "name": "enhancement conditioning",
+        "tooltip": "Optional; used when text_b is empty."
+      },
+      "conditioning_c": {
+        "name": "detail conditioning",
+        "tooltip": "Optional; used when text_c is empty."
+      },
+      "steps": {
+        "name": "steps",
+        "tooltip": "Total sampling steps (4–80); also output for the sampler."
+      },
+      "split1": {
+        "name": "split 1",
+        "tooltip": "Boundary between stage 1 and 2."
+      },
+      "split2": {
+        "name": "split 2",
+        "tooltip": "Boundary between stage 2 and 3."
+      },
+      "split3": {
+        "name": "split 3",
+        "tooltip": "Boundary between stage 3 and 4 (abac / abca only)."
+      },
+      "stage_merge": {
+        "name": "stage merge",
+        "tooltip": "progressive: B = subject+enhancement, C = subject+enhancement+detail; own: each stage alone."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "conditioning",
+        "tooltip": "Ranged CONDITIONING; one sampler switches stages automatically."
+      },
+      "1": {
+        "name": "steps",
+        "tooltip": "Total steps for the sampler."
+      }
+    }
+  },
+  "KSamplerAdvABCEfficiency": {
+    "display_name": "KKR KSampler Adv. ABC Efficiency",
+    "description": "KSampler Adv. (Efficient) with three segments (subject / enhancement / detail) switching at step splits, and per-stage CFG applied internally.",
+    "inputs": {
+      "model": {
+        "name": "model",
+        "tooltip": "Model to denoise with."
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Noise seed."
+      },
+      "text_a": {
+        "name": "subject",
+        "tooltip": "Segment A text."
+      },
+      "text_b": {
+        "name": "enhancement",
+        "tooltip": "Segment B text."
+      },
+      "text_c": {
+        "name": "detail",
+        "tooltip": "Segment C text."
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "aba / abc / abac / abca stage order."
+      },
+      "negative": {
+        "name": "negative",
+        "tooltip": "Negative conditioning shared by all stages."
+      },
+      "latent_image": {
+        "name": "latent",
+        "tooltip": "Latent to sample."
+      },
+      "sampler_name": {
+        "name": "sampler",
+        "tooltip": "Sampling algorithm."
+      },
+      "scheduler": {
+        "name": "scheduler",
+        "tooltip": "Noise schedule."
+      },
+      "preview_method": {
+        "name": "preview",
+        "tooltip": "Preview method while sampling."
+      },
+      "vae_decode": {
+        "name": "vae decode",
+        "tooltip": "Decode the result to an image."
+      },
+      "optional_vae": {
+        "name": "VAE",
+        "tooltip": "VAE used for decoding."
+      },
+      "clip": {
+        "name": "CLIP (subject)",
+        "tooltip": "CLIP for segment A; share it for all segments."
+      },
+      "clip_b": {
+        "name": "CLIP (enhancement)",
+        "tooltip": "Optional separate CLIP for B."
+      },
+      "clip_c": {
+        "name": "CLIP (detail)",
+        "tooltip": "Optional separate CLIP for C."
+      },
+      "conditioning_a": {
+        "name": "subject cond",
+        "tooltip": "Optional; used when text_a is empty."
+      },
+      "conditioning_b": {
+        "name": "enhancement cond",
+        "tooltip": "Optional; used when text_b is empty."
+      },
+      "conditioning_c": {
+        "name": "detail cond",
+        "tooltip": "Optional; used when text_c is empty."
+      },
+      "steps": {
+        "name": "steps",
+        "tooltip": "Total sampling steps (4–80)."
+      },
+      "split1": {
+        "name": "split 1",
+        "tooltip": "Boundary between stages 1 and 2."
+      },
+      "split2": {
+        "name": "split 2",
+        "tooltip": "Boundary between stages 2 and 3."
+      },
+      "split3": {
+        "name": "split 3",
+        "tooltip": "Boundary between stages 3 and 4 (abac / abca)."
+      },
+      "cfg_a": {
+        "name": "stage A CFG",
+        "tooltip": "CFG used internally for stage A."
+      },
+      "cfg_b": {
+        "name": "stage B CFG",
+        "tooltip": "CFG used internally for stage B."
+      },
+      "cfg_c": {
+        "name": "stage C CFG",
+        "tooltip": "CFG used internally for stage C."
+      },
+      "stage_merge": {
+        "name": "stage merge",
+        "tooltip": "progressive or own."
+      },
+      "add_noise": {
+        "name": "add noise",
+        "tooltip": "Add noise at stage 1 only; later stages continue."
+      },
+      "renoise_stages": {
+        "name": "renoise each stage",
+        "tooltip": "Re-noise at the start of every stage (like chaining KSampler Adv. with add_noise on). Sharper detail, harder seams."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "MODEL"
+      },
+      "1": {
+        "name": "CONDITIONING+"
+      },
+      "2": {
+        "name": "CONDITIONING-"
+      },
+      "3": {
+        "name": "LATENT"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "IMAGE"
+      }
+    }
+  },
+  "MyClothingColorReplace": {
+    "display_name": "KKR Clothing Dynamic Recolor",
+    "description": "Recolor clothing tags by part: top / skirt / gloves / socks / panties / shoes / accessory each get their own color; everything else uses the fallback color. All default to black.",
+    "inputs": {
+      "clothing": {
+        "name": "clothing tags",
+        "tooltip": "Clothing tag text (comma separated), usually from a string join."
+      },
+      "top_color": {
+        "name": "top color",
+        "tooltip": "Top / shirt color."
+      },
+      "skirt_color": {
+        "name": "skirt color",
+        "tooltip": "Skirt / dress color."
+      },
+      "gloves_color": {
+        "name": "gloves color",
+        "tooltip": "Gloves color."
+      },
+      "socks_color": {
+        "name": "socks color",
+        "tooltip": "Socks color."
+      },
+      "panties_color": {
+        "name": "panties color",
+        "tooltip": "Panties / underwear color."
+      },
+      "shoes_color": {
+        "name": "shoes color",
+        "tooltip": "Shoes color."
+      },
+      "accessory_color": {
+        "name": "accessory color",
+        "tooltip": "Accessory color."
+      },
+      "other_color": {
+        "name": "unspecified",
+        "tooltip": "Fallback color for unlisted parts (hat / cape, etc.)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "clothing tags",
+        "tooltip": "Recolored clothing tag text."
+      }
+    }
+  },
+  "KKRWildcard": {
+    "display_name": "KKR Wildcard Resolver",
+    "description": "Expands __wildcards__ and {dynamic options} into a string, and shows the currently selected lines inside the node while you edit, without waiting for a queue run.",
+    "inputs": {
+      "text": {
+        "name": "wildcard text",
+        "tooltip": "Wildcard syntax: __name__, {a|b|c}, {2$$a|b|c}, 2#__name__, weighted 3::option. Lines starting with # are comments."
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "random: determined by seed and identical between preview and execution. fixed: uses the index below. increment / decrement: advances one line per run; the preview shows the next value."
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Seed for random and increment/decrement modes; unused in fixed mode."
+      },
+      "index": {
+        "name": "index",
+        "tooltip": "Line index for fixed mode, zero-based; changing it switches mode to fixed automatically. The picker panel has prev/next buttons for browsing."
+      },
+      "break_mode": {
+        "name": "BREAK",
+        "tooltip": "off: strip BREAK tokens. keep: output BREAK exactly as written in the wildcard card. append: strip existing BREAK and add one at the end. ComfyUI's core CLIPTextEncode does not parse BREAK; enable only for nodes that support A1111 syntax."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "text",
+        "tooltip": "Expanded wildcard text."
+      },
+      "1": {
+        "name": "picks",
+        "tooltip": "Selected lines and their source files, for checking or saving with the workflow."
+      }
+    }
+  },
+  "KKRWildcardPicker": {
+    "display_name": "KKR Wildcard Picker",
+    "description": "Pick a wildcard file from a dropdown and output one line as a string. The panel has a filter, live preview, and font-size follows canvas zoom.",
+    "inputs": {
+      "wildcard_file": {
+        "name": "wildcard file",
+        "tooltip": "Maintained by the dropdown; normally no need to edit."
+      },
+      "mode": {
+        "name": "mode",
+        "tooltip": "random: determined by seed. fixed: uses index. increment/decrement: advances one line per run."
+      },
+      "seed": {
+        "name": "seed",
+        "tooltip": "Seed for random and increment/decrement modes."
+      },
+      "index": {
+        "name": "index",
+        "tooltip": "Line index for fixed mode, zero-based; changing it switches mode to fixed automatically. The picker panel has prev/next buttons for browsing."
+      },
+      "break_mode": {
+        "name": "BREAK",
+        "tooltip": "off: strip BREAK. keep: output as written. append: add one at the end. ComfyUI core CLIPTextEncode does not parse BREAK."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "text",
+        "tooltip": "The selected line."
+      },
+      "1": {
+        "name": "picks",
+        "tooltip": "File, line number, and total lines."
+      }
+    }
+  },
+  "KKRSaveImagePlus": {
+    "display_name": "KKR Image Output",
+      "description": "Save images and preview them in the node; toggle preview-only mode, privacy, filename, timestamp, output folder, and PNG metadata.",
+    "inputs": {
+      "images": {
+        "name": "images",
+        "tooltip": "Image batch to save or preview."
+      },
+      "filename": {
+        "name": "filename",
+        "tooltip": "Empty: random code. Filled: the random code is replaced. Save mode omits temp_; preview-only mode includes it."
+      },
+        "timestamp_mode": {
+          "name": "timestamp",
+          "tooltip": "Inserted between name and counter: none / date (YYYYMMDD) / day+hour+minute (DDHHMM)."
+        },
+      "output_folder": {
+        "name": "output folder",
+        "tooltip": "Empty: ComfyUI/output. Relative paths resolve under ComfyUI/output; absolute paths, environment variables, and ~ are supported."
+      },
+      "preview_only": {
+        "name": "preview only",
+        "tooltip": "When on, writes only to ComfyUI/temp and previews in the node; output_folder is never touched."
+      },
+      "save_metadata": {
+        "name": "save metadata",
+        "tooltip": "Whether to write prompt and workflow metadata into the PNG."
+      },
+      "privacy": {
+          "name": "privacy",
+          "tooltip": "on / off"
+      },
+      "auto_open_folder": {
+          "name": "auto-open folder",
+          "tooltip": "on / off"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "images",
+        "tooltip": "The input image batch, passed through."
+      }
+    }
+  }
+}

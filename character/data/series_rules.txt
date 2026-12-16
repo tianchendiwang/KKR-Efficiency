@@ -1,0 +1,58 @@
+# 按作品批量分类
+# 格式:  分类 | 作品名(取 tag 最后一个括号里的内容)
+# 分类可选: female / male / inhuman
+# 这里放的是"整个作品基本只有一个性别"的情况,用于减少角色清单里的噪音。
+# 混合性别的作品不要写在这里,交给 male.txt / inhuman.txt 逐个角色处理。
+
+# ---- 基本全是女性角色的作品 ----
+female | (kancolle)
+female | (azur lane)
+female | (umamusume)
+female | (blue archive)
+female | (blue archive the animation)
+female | (girls' frontline)
+female | (touhou)
+female | (touhou bougetsushou)
+female | (princess connect!)
+female | (nikke)
+female | (neptunia)
+female | (senran kagura)
+female | (idolmaster)
+female | (idolmaster cinderella girls anime)
+female | (girls und panzer)
+female | (love live!)
+female | (nekopara)
+female | (queen's blade)
+female | (taimanin asagi)
+female | (bombergirl)
+female | (wataten)
+female | (gochiusa)
+female | (machikado mazoku)
+female | (hidamari sketch)
+female | (dirty pair)
+female | (tokyo mew mew)
+female | (shoujo shuumatsu ryokou)
+female | (warship girls r)
+female | (precure)
+female | (fresh precure!)
+female | (suite precure)
+female | (smile precure!)
+female | (magical girl)
+
+# ---- 基本全不是人类外形的作品 ----
+inhuman | (digimon)
+inhuman | (monster musume)
+inhuman | (kemono friends)
+inhuman | (animal crossing)
+inhuman | (my little pony)
+inhuman | (zootopia)
+inhuman | (beastars)
+inhuman | (the lion king)
+inhuman | (how to train your dragon)
+inhuman | (transformers)
+inhuman | (tmnt)
+inhuman | (sonic)
+inhuman | (pikmin)
+
+# ---- 基本全是男性角色的作品 ----
+male | (housamo)

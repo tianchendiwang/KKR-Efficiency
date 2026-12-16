@@ -1,0 +1,7 @@
+# 额外通配符目录，每行一个；# 开头为注释。
+# 相对路径按 ComfyUI 根目录解析，例如：
+# models/wildcards
+# D:/my_wildcards
+#
+# 默认已扫描：ComfyUI/wildcards、ComfyUI/models/wildcards、
+# KKR_Efficiency/wildcard/wildcards、Impact Pack 与 Easy-Use 的 wildcards 目录。

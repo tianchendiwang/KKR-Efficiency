@@ -1,0 +1,14 @@
+[project]
+name = "kkr-efficiency"
+version = "1.0.0"
+description = "KKR efficiency — personal ComfyUI custom node pack"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/tianchendiwang/KKR-Efficiency"
+
+[tool.comfy]
+PublisherId = "tianchendiwang"
+DisplayName = "KKR efficiency"

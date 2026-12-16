@@ -1,0 +1,506 @@
+# 手动指定为"男性"的角色(英文 tag,每行一个,# 后面是注释)
+9s (nier automata)
+abarai renji (bleach)
+accelerator (toaru majutsu no index)
+adeptus astartes
+aether (genshin impact)
+afuro terumi
+agatsuma zenitsu
+alhaitham (genshin impact)
+alfonse (fire emblem)
+alphonse elric
+amakusa shirou (fate)
+america (hetalia)
+ansel (arknights)
+antonio salieri (fate)
+antonio salieri (second ascension) (fate)
+araragi koyomi
+arataki itto
+archer (fate)
+archer (fate/samurai remnant)
+argalia (project moon)
+argenti (honkai  star rail)
+arjuna (fate)
+arjuna alter (fate)
+armin arlert
+arthur pendragon (fate)
+arven (pokemon)
+asclepius (fate)
+ash ketchum
+ashiya douman (fate)
+assassin (fate/zero)
+asta (honkai  star rail)
+astolfo (fate)
+astolfo (memories at trifas) (fate)
+astolfo (saber) (fate)
+astolfo (sailor paladin) (fate)
+aventurine (honkai  star rail)
+baizhu (genshin impact)
+bakugou katsuki
+balthier (final fantasy xii)
+banzoin hakka
+barnaby brooks jr.
+barret wallace (ff7)
+basil (faraway) (omori)
+basil (headspace) (omori)
+basil (omori)
+beast boy (dc)
+bedivere (fate)
+bede (pokemon)
+berserker (fate/zero)
+big boss (metal gear solid)
+blade (honkai  star rail)
+blue oak
+boba fett (star wars)
+boothill (honkai  star rail)
+brendan (pokemon)
+brief (psg)
+bruce wayne
+bruno bucciarati
+bryan fury (tekken)
+calem (pokemon)
+captain america
+captain falcon
+captain nemo (fate)
+carmine (pokemon)
+char aznable
+chesed (project moon)
+chilchuck tims
+china (hetalia)
+chong yue (arknights)
+chongyun (genshin impact)
+chris redfield
+chrom (fire emblem)
+claude von riegan
+cloud strife
+crocodile (one piece)
+cu chulainn (fate)
+cu chulainn (fate/prototype)
+cyno (genshin impact)
+damian desmond
+dan heng (honkai  star rail)
+dark magician
+dark pit
+doomguy (doom)
+dr. eggman
+dr. ratio (honkai  star rail)
+dottore (genshin impact)
+ebenholz (arknights)
+edward elric
+edward teach (fate)
+eiden (nu carnival)
+elan ceres
+elias ainsworth (the ancient magus' bride)
+eliwood (fire emblem)
+elysium (arknights)
+emiya kiritsugu
+emiya shirou
+endeavor (boku no hero academia)
+eren yeager
+erio mondial
+ezreal
+felix argyle
+felix hugo fraldarius
+ferdinand von aegir
+firion
+florian (pokemon)
+floyd leech
+france (hetalia)
+freminet (genshin impact)
+fujisaki chihiro
+funny valentine
+fuuma kotarou (fate)
+g'raha tia
+gaara (naruto)
+gabriel tenma white
+gamagoori ira
+gaming (genshin impact)
+ganondorf
+garen (league of legends)
+garrosh hellscream (world of warcraft)
+garrus vakarian (mass effect)
+gavis bettel
+genji (overwatch)
+gepard landau
+germany (hetalia)
+getou suguru
+ghost (modern warfare 2)
+gilgamesh (caster) (fate)
+gilgamesh (fate)
+gilles de rais (caster) (fate)
+ginko (mushishi)
+giorno giovanna
+giovanni (pokemon)
+gladion (pokemon)
+gogeta (dragon ball)
+goh (pokemon)
+gojou satoru
+gokotai
+gokuhara gonta
+gorou (genshin impact)
+green (pokemon)
+gregor (project moon)
+griffith (berserk)
+grusha (pokemon)
+guido mista
+guts (berserk)
+gyro zeppeli
+hagakure yasuhiro
+hanamura yousuke
+hanzo (overwatch)
+hatsune mikuo
+hawks (boku no hero academia)
+hayakawa aki
+hazama
+hector (fate)
+heero yuy
+hei (darker than black)
+heiwajima shizuo
+heshikiri hasebe
+hibiki ryouga
+hibiki yuuta
+higekiri (touken ranbu)
+hilbert (pokemon)
+himmel (sousou no frieren)
+himura kenshin
+hinata hajime
+hinata shouyou
+hiraga saito
+hiro (darling in the franxx)
+hirose koichi
+hitsugaya toushirou (bleach)
+honebami toushirou
+hop (pokemon)
+horikawa raiko
+horkeu kamui (tokyo afterschool summoners)
+hoshino aquamarine
+houjou satoshi
+houjou tokiyuki (nige jouzu no wakagimi)
+howl (howl no ugoku shiro)
+hua cheng
+hubert von vestra
+hulk (marvel)
+hung (arknights)
+hythlodaeus
+hyuuga neji (naruto)
+ichikawa kyoutarou
+idia shroud
+ignis scientia
+ikari shinji
+ike (fire emblem)
+ike eveland
+illumi zoldyck
+iskandar (fate)
+itadori yuuji
+ivan karelin
+jack atlas
+jaune arc
+jean pierre polnareff
+jinbe (one piece)
+jing yuan
+johnny joestar
+jonathan joestar
+jonouchi katsuya
+joseph joestar
+kabru
+kaburagi t. kotetsu
+kaedehara kazuha
+kaeya (genshin impact)
+kageyama shien
+kageyama shigeo
+kaito (vocaloid)
+kaitou kid
+kaizuka inaho
+kakine teitoku
+kakyoin noriaki
+kamado tanjirou
+kamijou touma
+kamina (ttgl)
+kaminari denki
+kamisato ayato
+kamishiro rui
+kamui gakupo
+kamukura izuru
+kanade izuru
+kanae (nijisanji)
+kaneki ken
+kano shuuya
+kariya masaki
+karna (fate)
+kars (jojo)
+kashuu kiyomitsu
+kasen kanesada
+katsuki yuuri
+kaveh (genshin impact)
+kayneth el-melloi archibald
+kazuha's friend (genshin impact)
+kel (omori)
+kenmochi touya
+kihara tsumugu
+killua zoldyck
+kinagase tsumugu
+kinoshita hideyoshi
+kirino ranmaru
+kirishima eijiro
+kirito
+kirito (sao-alo)
+kirschtaria wodime
+kiryuuin ragyou
+kise ryouta
+kisaragi shintarou
+kishibe rohan
+kishido temma
+kitagawa yuusuke
+klavier gavin
+koga mitsuki
+kogami akira
+kokutou mikiya
+komaeda nagito
+konpaku youki
+kotomine kirei
+kousaka kyousuke
+kousetsu samonji
+kratos (god of war)
+kuja
+kujo jotaro
+kunihiro hajime
+kuroba kaito
+kuroko tetsuya
+kurosaki ichigo
+kururugi suzaku
+kusanagi kyou
+kuzuha (nijisanji)
+ky kiske
+kyon
+laios touden
+laharl
+lee (arknights)
+lelouch vi britannia
+leo (fire emblem fates)
+leo kliesen (tekken)
+leon (pokemon)
+leon s. kennedy
+leona kingscholar
+levi (shingeki no kyojin)
+li syaoran
+lilia vanrouge
+link
+lio fotia
+little mac (punch out)
+logos (arknights)
+loki (marvel)
+luca kaneshiro
+lucas (mother 3)
+lucas (pokemon)
+luigi
+luke fon fabre
+luocha (honkai  star rail)
+lyney (genshin impact)
+mad hatter (alice in wonderland)
+maebara keiichi
+mahito (jujutsu kaisen)
+marth (fire emblem)
+master chief (halo)
+matou kariya
+matsuno karamatsu
+merlin (fate)
+midoriya izuku
+miguel o'hara (marvel)
+mikazuki munechika
+mikisugi aikurou
+mikleo (tales)
+milo (pokemon)
+mithrun
+miyamoto iori (fate)
+mochizuki ryouji
+momota kaito
+mordekaiser (league of legends)
+morichika rinnosuke
+morisawa chiaki
+morty (pokemon)
+mouri motonari (sengoku basara)
+moze (honkai  star rail)
+mysta rias
+naegi makoto
+nagisa kaworu
+namazuo toushirou
+nanami kento
+naoi ayato
+napoleon bonaparte (fate)
+narciso anasui
+narukami yuu
+natsu dragneel
+natsuki subaru
+natsume kyousuke
+nate (pokemon)
+nemo (fate)
+nero (devil may cry)
+ness (mother 2)
+netzach (project moon)
+neuvillette (genshin impact)
+oberon (fate)
+oberon (third ascension) (fate)
+ogata hyakunosuke
+okabe rintarou
+okada izou (fate)
+okazaki tomoya
+olimar
+olivier mira armstrong (fullmetal alchemist)
+oma kokichi
+omori (omori)
+oreki houtarou
+orochimaru (naruto)
+peter parker
+phainon (honkai  star rail)
+phantom (arknights)
+phoenix wright
+piers (pokemon)
+pit (kid icarus)
+portgas d. ace
+professor turo (pokemon)
+raihan (pokemon)
+rean schwarzer
+red (pokemon)
+reiner braun
+rengoku kyoujurou
+rex (xenoblade)
+roland (project moon)
+romani archaman
+roronoa zoro
+roxas (kingdom hearts)
+roy (fire emblem)
+roy mustang (fullmetal alchemist)
+rudeus greyrat
+ruggie bucchi
+ryoma (fire emblem)
+ryoumen sukuna (jujutsu kaisen)
+ryu (street fighter)
+saihara shuichi
+saitou hajime (fate)
+sakamoto ryuuji
+sakata gintoki
+sandalphon (granblue fantasy)
+sanji (one piece)
+satou kazuma
+sayo samonji
+scaramouche (genshin impact)
+schezo wegey
+selim bradley (fullmetal alchemist)
+sephiroth
+shikanoin heizou
+shinonome akito
+shiota nagisa
+shu (arknights)
+shu yamino
+shulk (xenoblade)
+sieg (fate)
+simon (ttgl)
+sinclair (project moon)
+slaine troyard
+smoker (one piece)
+sol badguy
+solaire of astora (dark souls)
+soldier  76 (overwatch)
+soma peries
+sora (kingdom hearts)
+soren (fire emblem)
+spider-man
+spider-man (miles morales ver)
+squall leonhart
+stark (sousou no frieren)
+steve rogers
+steven stone
+sugimoto saichi
+sumeragi lee noriega
+suzumiya haruhiko
+tadano hitohito
+tailless (zenless zone zero)
+takumi (fire emblem)
+tatsumi kanji
+tenma tsukasa
+tequila (arknights)
+thistle (dungeon meshi)
+thoma (genshin impact)
+thor (marvel)
+tieria erde
+tighnari (genshin impact)
+todoroki hajime
+todoroki shouto
+togami byakuya
+tohsaka tokiomi
+tomioka giyuu
+toon link
+trunks (dragon ball)
+tsurumaru kuninaga
+uchiha itachi (naruto)
+uchiha madara (naruto)
+uchiha sasuke
+united kingdom (hetalia)
+ushiromiya battler
+uzui tengen
+uzumaki boruto (naruto)
+uzumaki naruto
+van arkride
+vegeta
+vegetto (dragon ball)
+venti (archon) (genshin impact)
+venti (genshin impact)
+ventus (kingdom hearts)
+vergil (devil may cry)
+victor (pokemon)
+viktor nikiforov
+vlad iii (fate/apocrypha)
+vox akuma
+vyn richter (tears of themis)
+wallace (pokemon)
+wally (pokemon)
+wamuu
+wanderer (genshin impact)
+waver velvet
+willard h. wright
+wolfgang amadeus mozart (fate)
+wolverine (x-men)
+wriothesley (genshin impact)
+xiao (genshin impact)
+xie lian
+xingqiu (genshin impact)
+yagami taichi
+yamato takeru (fate)
+yan vismok
+yanqing (honkai  star rail)
+yasuo (league of legends)
+yukihira souma
+yukoku roberu
+yuri lowell
+yuri plisetsky
+yuuki makoto (persona 3)
+zack fair
+zac (league of legends)
+zell dincht (ff8)
+zhongli (archon) (genshin impact)
+zhongli (genshin impact)
+zidane tribal
+ingo (pokemon)
+albedo (genshin impact)
+amami rantaro
+amamiya hibiya
+asgore (undertale)
+deadpool (marvel)
+doctor doom (x-men)
+dimitri alexandre blaiddyd
+dimitri alexandre blaiddyd (post timeskip)
+dio brando
+diarmuid ua duibhne (lancer) (fate)
+diluc (genshin impact)
+dick gumshoe
+diamant (fire emblem)
+elio (pokemon)
+emmet (pokemon)
+ethan (pokemon)
+falkner (pokemon)
+fushiguro megumi
+malleus draconia
+meta knight
+tartaglia (genshin impact)
+the mandalorian (star wars)
+yuri briar

@@ -1,0 +1,11 @@
+# 手动指定为"少女 / 年轻女性"的角色(英文 tag,每行一个)
+# 用于把某个角色从作品默认的 mature / loli 里拉回来。
+akai haato (gothic lolita)
+amiya (arknights)
+angelina (arknights)
+angelina (distinguished visitor) (arknights)
+angelina (summer flower) (arknights)
+dragon kid
+florina (fire emblem)
+lili (tekken)
+sonya (kill me baby)

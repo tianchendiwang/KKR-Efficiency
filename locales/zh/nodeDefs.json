@@ -1,0 +1,840 @@
+{
+  "ConditioningRebalanceV1": {
+    "display_name": "KKR 条件重平衡 v1",
+    "description": "主体 + 增强两段条件合并：文本在内置 CLIP 编码，文本非空时自动屏蔽对应的条件输入；合并时一并拼接 t5xxl 元数据，避免 Anima 只保留第一段 token。",
+    "inputs": {
+      "text_a": {
+        "name": "主体",
+        "tooltip": "主体文本。非空时用 CLIP 编码，并屏蔽主体条件输入；留空则使用主体条件。"
+      },
+      "text_b": {
+        "name": "增强",
+        "tooltip": "增强文本（材质/提亮）。非空时用增强 CLIP 编码（未接则共用主体 CLIP），并屏蔽增强条件输入。"
+      },
+      "order": {
+        "name": "拼接顺序",
+        "tooltip": "两段 token 的先后。默认主体在前。"
+      },
+      "priority_a": {
+        "name": "主体优先级",
+        "tooltip": "主体段的 token 数量倍率：大于 1 复制 token 提高注意力占比，小于 1 抽样减少。结构性调整，能真正改变结果。"
+      },
+      "priority_b": {
+        "name": "增强优先级",
+        "tooltip": "增强段的 token 数量倍率：大于 1 复制 token，小于 1 抽样减少。提亮不够时先加这个。"
+      },
+      "renormalize_priority": {
+        "name": "保持总长度",
+        "tooltip": "开启后压缩另一段以维持总 token 数；关闭则只增减当前段，另一段不变。默认关闭。"
+      },
+      "clip": {
+        "name": "CLIP（主体）",
+        "tooltip": "主体文本使用的 CLIP；两段共用时只接这一个。"
+      },
+      "clip_b": {
+        "name": "CLIP（增强）",
+        "tooltip": "增强文本可选的独立 CLIP；不接则共用主体 CLIP。"
+      },
+      "conditioning_a": {
+        "name": "主体条件",
+        "tooltip": "可选。主体文本为空时使用；文本非空时忽略。"
+      },
+      "conditioning_b": {
+        "name": "增强条件",
+        "tooltip": "可选。增强文本为空时使用；文本非空时忽略。"
+      },
+      "pooled_from": {
+        "name": "pooled 来源",
+        "tooltip": "由哪一段提供 pooled_output。Anima 不使用；SDXL 系才需要注意。"
+      },
+      "merge_attention_mask": {
+        "name": "合并注意力遮罩",
+        "tooltip": "把两段的 attention_mask 一起拼接，避免合并后被遮住的 token 重新生效。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "条件",
+        "tooltip": "合并并重平衡后的 CONDITIONING。"
+      }
+    }
+  },
+  "ConditioningRebalanceABC": {
+    "display_name": "KKR 条件重平衡 ABC",
+    "description": "主体 / 增强 / 细节雕琢三段条件按步数区间调度（aba、abc、abac、abca），输出带区间的条件与总步数。",
+    "inputs": {
+      "text_a": {
+        "name": "主体",
+        "tooltip": "A 段文本。非空时用 CLIP 编码，并屏蔽主体条件输入。"
+      },
+      "text_b": {
+        "name": "增强",
+        "tooltip": "B 段文本（材质/提亮）。非空时用增强 CLIP 编码（未接则共用），并屏蔽增强条件输入。"
+      },
+      "text_c": {
+        "name": "细节雕琢",
+        "tooltip": "C 段文本（细节/质感）。非空时用细节 CLIP 编码（未接则共用），并屏蔽细节条件输入。"
+      },
+      "mode": {
+        "name": "阶段模式",
+        "tooltip": "aba=A→B→A；abc=A→B→C；abac=A→B→A→C；abca=A→B→C→A。"
+      },
+      "clip": {
+        "name": "CLIP（主体）",
+        "tooltip": "主体文本使用的 CLIP；三段共用时只接这一个。"
+      },
+      "clip_b": {
+        "name": "CLIP（增强）",
+        "tooltip": "增强文本可选的独立 CLIP；不接则共用。"
+      },
+      "clip_c": {
+        "name": "CLIP（细节）",
+        "tooltip": "细节文本可选的独立 CLIP；不接则共用。"
+      },
+      "conditioning_a": {
+        "name": "主体条件",
+        "tooltip": "可选。主体文本为空时使用。"
+      },
+      "conditioning_b": {
+        "name": "增强条件",
+        "tooltip": "可选。增强文本为空时使用。"
+      },
+      "conditioning_c": {
+        "name": "细节条件",
+        "tooltip": "可选。细节文本为空时使用。"
+      },
+      "steps": {
+        "name": "总步数",
+        "tooltip": "总采样步数（4–80）。同时输出到采样器的 steps。"
+      },
+      "split1": {
+        "name": "分界 1",
+        "tooltip": "第 1/2 阶段之间的步数分界。"
+      },
+      "split2": {
+        "name": "分界 2",
+        "tooltip": "第 2/3 阶段之间的步数分界。"
+      },
+      "split3": {
+        "name": "分界 3",
+        "tooltip": "第 3/4 阶段之间的步数分界（仅 abac / abca）。"
+      },
+      "stage_merge": {
+        "name": "阶段合并方式",
+        "tooltip": "progressive：B 段=主体+增强，C 段=主体+增强+细节；own：每段只用自己。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "条件",
+        "tooltip": "带 start/end 区间的 CONDITIONING，单采样器会自动按区间切换。"
+      },
+      "1": {
+        "name": "总步数",
+        "tooltip": "总采样步数，接到采样器的 steps。"
+      }
+    }
+  },
+  "KSamplerAdvABCEfficiency": {
+    "display_name": "KKR 采样器 Adv. ABC",
+    "description": "以 KSampler Adv. (Efficient) 为基准的三段采样器：主体 / 增强 / 细节按步数分界切换，CFG 在内部按阶段切换。",
+    "inputs": {
+      "model": {
+        "name": "模型",
+        "tooltip": "用于去噪的模型。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "噪声种子。"
+      },
+      "text_a": {
+        "name": "主体",
+        "tooltip": "A 段文本。非空时用 CLIP 编码，并屏蔽主体条件输入。"
+      },
+      "text_b": {
+        "name": "增强",
+        "tooltip": "B 段文本（材质/提亮）。"
+      },
+      "text_c": {
+        "name": "细节雕琢",
+        "tooltip": "C 段文本（细节/质感）。"
+      },
+      "mode": {
+        "name": "阶段模式",
+        "tooltip": "aba=A→B→A；abc=A→B→C；abac=A→B→A→C；abca=A→B→C→A。"
+      },
+      "negative": {
+        "name": "负条件",
+        "tooltip": "整个采样过程共用的负条件。"
+      },
+      "latent_image": {
+        "name": "潜空间",
+        "tooltip": "要采样的 latent。"
+      },
+      "sampler_name": {
+        "name": "采样器",
+        "tooltip": "采样算法。"
+      },
+      "scheduler": {
+        "name": "调度器",
+        "tooltip": "噪声调度。"
+      },
+      "preview_method": {
+        "name": "预览方式",
+        "tooltip": "采样过程中的预览方式。"
+      },
+      "vae_decode": {
+        "name": "VAE 解码",
+        "tooltip": "是否解码为图像。"
+      },
+      "optional_vae": {
+        "name": "VAE",
+        "tooltip": "解码用的 VAE；不接则不解码。"
+      },
+      "clip": {
+        "name": "CLIP（主体）",
+        "tooltip": "主体文本使用的 CLIP；三段共用时只接这一个。"
+      },
+      "clip_b": {
+        "name": "CLIP（增强）",
+        "tooltip": "增强文本可选的独立 CLIP。"
+      },
+      "clip_c": {
+        "name": "CLIP（细节）",
+        "tooltip": "细节文本可选的独立 CLIP。"
+      },
+      "conditioning_a": {
+        "name": "主体条件",
+        "tooltip": "可选。主体文本为空时使用。"
+      },
+      "conditioning_b": {
+        "name": "增强条件",
+        "tooltip": "可选。增强文本为空时使用。"
+      },
+      "conditioning_c": {
+        "name": "细节条件",
+        "tooltip": "可选。细节文本为空时使用。"
+      },
+      "steps": {
+        "name": "总步数",
+        "tooltip": "总采样步数（4–80）。"
+      },
+      "split1": {
+        "name": "分界 1",
+        "tooltip": "第 1/2 阶段之间的步数分界。"
+      },
+      "split2": {
+        "name": "分界 2",
+        "tooltip": "第 2/3 阶段之间的步数分界。"
+      },
+      "split3": {
+        "name": "分界 3",
+        "tooltip": "第 3/4 阶段之间的步数分界（仅 abac / abca）。"
+      },
+      "cfg_a": {
+        "name": "A 阶段 CFG",
+        "tooltip": "A 段采样时内部使用的 CFG。"
+      },
+      "cfg_b": {
+        "name": "B 阶段 CFG",
+        "tooltip": "B 段采样时内部使用的 CFG。"
+      },
+      "cfg_c": {
+        "name": "C 阶段 CFG",
+        "tooltip": "C 段采样时内部使用的 CFG。"
+      },
+      "stage_merge": {
+        "name": "阶段合并方式",
+        "tooltip": "progressive：B=主体+增强，C=主体+增强+细节；own：每段只用自己。"
+      },
+      "add_noise": {
+        "name": "首段加噪",
+        "tooltip": "第一阶段是否加噪；后续阶段沿用残留噪声。"
+      },
+      "renoise_stages": {
+        "name": "每段重新加噪",
+        "tooltip": "开启后每段开始时重新加噪（等同串联多个 KSampler Adv. 并各自开启 add_noise），细节更锐但段间衔接更硬。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      },
+      "1": {
+        "name": "条件+"
+      },
+      "2": {
+        "name": "条件-"
+      },
+      "3": {
+        "name": "潜空间"
+      },
+      "4": {
+        "name": "VAE"
+      },
+      "5": {
+        "name": "图像"
+      }
+    }
+  },
+  "MyStringJoin": {
+    "display_name": "KKR 字符串连接",
+    "description": "把多段字符串按选定的分隔符合并输出。输入数量随连接自动增加（2～12 个），空白段会被跳过。",
+    "inputs": {
+      "separator": {
+        "name": "分隔符",
+        "tooltip": "段与段之间用什么分隔。选「自定义」时使用下面的自定义分隔符。"
+      },
+      "separator_custom": {
+        "name": "自定义分隔符",
+        "tooltip": "仅当分隔符选「自定义」时生效；留空表示直接相连、不加任何分隔。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文本",
+        "tooltip": "按分隔符合并后的字符串。"
+      }
+    }
+  },
+  "MyStringReplace": {
+    "display_name": "KKR 字符串替换",
+    "description": "按「查找 / 替换」成对输入依次替换文本。输入随连接按组自动增加（1～12 组），查找为空的组会被跳过。",
+    "inputs": {
+      "text": {
+        "name": "文本",
+        "tooltip": "要处理的原始文本；不连时按空字符串处理。"
+      },
+      "find1": {
+        "name": "查找 1",
+        "tooltip": "第 1 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace1": {
+        "name": "替换 1",
+        "tooltip": "第 1 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find2": {
+        "name": "查找 2",
+        "tooltip": "第 2 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace2": {
+        "name": "替换 2",
+        "tooltip": "第 2 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find3": {
+        "name": "查找 3",
+        "tooltip": "第 3 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace3": {
+        "name": "替换 3",
+        "tooltip": "第 3 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find4": {
+        "name": "查找 4",
+        "tooltip": "第 4 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace4": {
+        "name": "替换 4",
+        "tooltip": "第 4 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find5": {
+        "name": "查找 5",
+        "tooltip": "第 5 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace5": {
+        "name": "替换 5",
+        "tooltip": "第 5 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find6": {
+        "name": "查找 6",
+        "tooltip": "第 6 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace6": {
+        "name": "替换 6",
+        "tooltip": "第 6 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find7": {
+        "name": "查找 7",
+        "tooltip": "第 7 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace7": {
+        "name": "替换 7",
+        "tooltip": "第 7 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find8": {
+        "name": "查找 8",
+        "tooltip": "第 8 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace8": {
+        "name": "替换 8",
+        "tooltip": "第 8 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find9": {
+        "name": "查找 9",
+        "tooltip": "第 9 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace9": {
+        "name": "替换 9",
+        "tooltip": "第 9 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find10": {
+        "name": "查找 10",
+        "tooltip": "第 10 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace10": {
+        "name": "替换 10",
+        "tooltip": "第 10 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find11": {
+        "name": "查找 11",
+        "tooltip": "第 11 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace11": {
+        "name": "替换 11",
+        "tooltip": "第 11 组：替换成什么；不连则替换为空（相当于删除）。"
+      },
+      "find12": {
+        "name": "查找 12",
+        "tooltip": "第 12 组：要查找的文本；留空表示跳过这一组。"
+      },
+      "replace12": {
+        "name": "替换 12",
+        "tooltip": "第 12 组：替换成什么；不连则替换为空（相当于删除）。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文本",
+        "tooltip": "依次替换后的文本。"
+      }
+    }
+  },
+  "MyClothingHat": {
+    "display_name": "KKR 帽子选择",
+    "description": "帽子标签选择：从帽子列表里选一个，或用种子随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingAccessory": {
+    "display_name": "KKR 配饰选择",
+    "description": "配饰标签选择：从小装饰 / 首饰 / 耳饰列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingSocks": {
+    "display_name": "KKR 袜子选择",
+    "description": "袜子标签选择：从袜子列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingShoes": {
+    "display_name": "KKR 鞋子选择",
+    "description": "鞋子标签选择：从鞋子 / 靴子列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingSkirt": {
+    "display_name": "KKR 裙子选择",
+    "description": "裙子标签选择：从裙子列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingDress": {
+    "display_name": "KKR 连衣裙选择",
+    "description": "连衣裙标签选择：从连衣裙列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingGloves": {
+    "display_name": "KKR 手套选择",
+    "description": "手套标签选择：从手套列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "MyClothingTop": {
+    "display_name": "KKR 上衣选择",
+    "description": "上衣标签选择：从上衣列表里选一个，或随机抽一个。",
+    "inputs": {
+      "tag": {
+        "name": "标签",
+        "tooltip": "从这里选一个标签；列表内容由 clothing_tags.json 提供，可随时修改。"
+      },
+      "random": {
+        "name": "随机",
+        "tooltip": "打开后忽略下拉选择，按种子从列表里随机抽一个。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机种子。配合「运行后随机」可以在每条提示词里换一个部件。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "标签",
+        "tooltip": "选中的服装标签（英文 Danbooru 标签）。"
+      }
+    }
+  },
+  "SuperResolutionSelector": {
+    "display_name": "KKR 超级分辨率选择器",
+    "description": "由「宽高比 + 百万像素」计算输出尺寸。宽高比下拉只保留一个方向，竖屏用「翻转宽高比」开关得到；可开启高级输入用自定义宽高覆盖。",
+    "inputs": {
+      "aspect_ratio": {
+        "name": "宽高比",
+        "tooltip": "输出的宽高比（每个比例只保留一个方向）。需要竖屏时打开下面的「翻转宽高比」。"
+      },
+      "flip": {
+        "name": "翻转宽高比",
+        "tooltip": "把宽和高对调：3:2 变成 2:3、16:9 变成 9:16。"
+      },
+      "megapixels": {
+        "name": "百万像素",
+        "tooltip": "目标总像素数。1.0 MP ≈ 1024×1024（1:1 时）。"
+      },
+      "batch_size": {
+        "name": "批量大小",
+        "tooltip": "一次生成几张（空 latent 的批量大小）。"
+      },
+      "preview": {
+        "name": "预览",
+        "tooltip": "实时预览最终输出尺寸（会跟随翻转与自定义宽高变化）。"
+      },
+      "multiple": {
+        "name": "倍数",
+        "tooltip": "把算出的宽高对齐到该值的最近倍数（仅影响百万像素模式）。"
+      },
+      "custom_enabled": {
+        "name": "使用自定义宽高",
+        "tooltip": "打开后忽略宽高比与百万像素，直接使用下面的自定义宽高。"
+      },
+      "custom_width": {
+        "name": "自定义宽度",
+        "tooltip": "自定义宽度（像素）。按原样输出，不会自动对齐倍数。"
+      },
+      "custom_height": {
+        "name": "自定义高度",
+        "tooltip": "自定义高度（像素）。按原样输出，不会自动对齐倍数。"
+      },
+      "preview_ratio": {
+        "name": "预览比例",
+        "tooltip": "内部镜像控件，由前端自动同步，无需手动修改。"
+      },
+      "preview_megapixels": {
+        "name": "预览百万像素",
+        "tooltip": "内部镜像控件，由前端自动同步，无需手动修改。"
+      },
+      "preview_multiple": {
+        "name": "预览倍数",
+        "tooltip": "内部镜像控件，由前端自动同步，无需手动修改。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "宽度",
+        "tooltip": "计算出的宽度（像素）。"
+      },
+      "1": {
+        "name": "高度",
+        "tooltip": "计算出的高度（像素）。"
+      },
+      "2": {
+        "name": "分辨率",
+        "tooltip": "比例和尺寸合在一起，格式为「比例_宽x高」，例如 16:9_1368x768。"
+      },
+      "3": {
+        "name": "空Latent",
+        "tooltip": "空 latent，可直接接 KSampler，省掉 Empty Latent Image 节点。"
+      }
+    }
+  },
+  "MyClothingColorReplace": {
+    "display_name": "KKR 服装动态替换",
+    "description": "把服装标签文本按部件重新上色：上衣 / 裙子 / 手套 / 袜子 / 内裤 / 鞋子 / 配饰各自一个颜色，其余部件走「无具体指定」颜色，默认全部黑色。",
+    "inputs": {
+      "clothing": {
+        "name": "服装标签",
+        "tooltip": "服装标签文本（逗号分隔），通常接「字符串连接」的输出。"
+      },
+      "top_color": {
+        "name": "上衣颜色",
+        "tooltip": "上衣颜色。"
+      },
+      "skirt_color": {
+        "name": "裙子颜色",
+        "tooltip": "裙子 / 连衣裙颜色。"
+      },
+      "gloves_color": {
+        "name": "手套颜色",
+        "tooltip": "手套颜色。"
+      },
+      "socks_color": {
+        "name": "袜子颜色",
+        "tooltip": "袜子颜色。"
+      },
+      "panties_color": {
+        "name": "内裤颜色",
+        "tooltip": "内裤颜色。"
+      },
+      "shoes_color": {
+        "name": "鞋子颜色",
+        "tooltip": "鞋子颜色。"
+      },
+      "accessory_color": {
+        "name": "配饰颜色",
+        "tooltip": "配饰颜色。"
+      },
+      "other_color": {
+        "name": "无具体指定",
+        "tooltip": "无具体指定部件的颜色（帽子 / 斗篷等）。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "服装标签",
+        "tooltip": "按部件上色后的服装标签文本。"
+      }
+    }
+  },
+  "KKRWildcard": {
+    "display_name": "KKR 通配符解析",
+    "description": "解析 __通配符__ / {动态选项} 并输出字符串；编辑文本、seed 或模式时，节点内直接显示当前选中的行，不必等执行完再看输出。",
+    "inputs": {
+      "text": {
+        "name": "通配符文本",
+        "tooltip": "支持 __名称__、{a|b|c}、{2$$a|b|c}、2#__名称__、权重 3::选项；# 开头的行是注释。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "随机：由 seed 决定，预览与执行一致。固定：使用下面的行号。递增 / 递减：每执行一次换下一行，预览显示下一次的值。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机与递增/递减模式使用；固定模式不使用。"
+      },
+      "index": {
+        "name": "行号",
+        "tooltip": "固定模式的行号，从 0 开始；改动会自动切到固定模式。选择节点面板的 ◀ / ▶ 可逐行浏览。"
+      },
+      "break_mode": {
+        "name": "BREAK",
+        "tooltip": "关闭：删掉文本里的 BREAK。保留：按通配符卡原样输出 BREAK，用来分隔姿势段与角色段。末尾追加：先删掉原有 BREAK，再在结果末尾加一个。注意：ComfyUI 原生 CLIPTextEncode 不解析 BREAK，只有支持 A1111 语法的节点才需要打开。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文本",
+        "tooltip": "通配符展开后的文本。"
+      },
+      "1": {
+        "name": "选中明细",
+        "tooltip": "本次选中的行与来源文件，便于核对和随工作流保存。"
+      }
+    }
+  },
+  "KKRWildcardPicker": {
+    "display_name": "KKR 通配符选择",
+    "description": "从下拉框选择通配符文件，抽一行输出字符串。面板带筛选、实时预览，字号跟随画布缩放。",
+    "inputs": {
+      "wildcard_file": {
+        "name": "通配符文件",
+        "tooltip": "由下拉框维护，通常不需要手动填写。"
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "随机：由 seed 决定；固定：用行号；递增/递减：每次执行换一行。"
+      },
+      "seed": {
+        "name": "种子",
+        "tooltip": "随机与递增/递减模式的种子。"
+      },
+      "index": {
+        "name": "行号",
+        "tooltip": "固定模式的行号，从 0 开始；改动会自动切到固定模式。选择节点面板的 ◀ / ▶ 可逐行浏览。"
+      },
+      "break_mode": {
+        "name": "BREAK",
+        "tooltip": "关闭：删掉 BREAK；保留：原样输出；末尾追加：在末尾补一个。ComfyUI 原生 CLIPTextEncode 不解析 BREAK。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文本",
+        "tooltip": "选中的那一行。"
+      },
+      "1": {
+        "name": "选中明细",
+        "tooltip": "文件、行号和总行数。"
+      }
+    }
+  },
+  "KKRSaveImagePlus": {
+    "display_name": "KKR 图片输出",
+      "description": "保存图像并在节点内预览；可切换仅预览、隐私模式、文件名、时间戳、输出目录与 PNG 元数据。",
+    "inputs": {
+      "images": {
+        "name": "图像",
+        "tooltip": "要保存或预览的图像批次。"
+      },
+      "filename": {
+        "name": "图片名字",
+        "tooltip": "留空时使用随机代号；填写后随机代号替换为该内容。保存模式不带 temp_，仅预览模式带 temp_。"
+      },
+        "timestamp_mode": {
+          "name": "时间戳",
+          "tooltip": "放在名字与编号之间：不添加 / 年月日（YYYYMMDD）/ 日时分（DDHHMM）。"
+        },
+      "output_folder": {
+        "name": "输出文件夹",
+        "tooltip": "留空为 ComfyUI/output；相对路径基于 ComfyUI/output；支持绝对路径、环境变量与 ~。"
+      },
+      "preview_only": {
+        "name": "仅预览",
+        "tooltip": "打开后只写入 ComfyUI/temp 并在节点上预览，绝不会写入输出文件夹。"
+      },
+      "save_metadata": {
+        "name": "写入元数据",
+        "tooltip": "控制 PNG 中是否写入 prompt 与 workflow 元数据。"
+      },
+      "privacy": {
+          "name": "隐私开关",
+          "tooltip": "打开 / 关闭"
+      },
+      "auto_open_folder": {
+          "name": "自动打开文件夹",
+          "tooltip": "打开 / 关闭"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像",
+        "tooltip": "原样透传的图像批次。"
+      }
+    }
+  }
+}

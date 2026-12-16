@@ -1,0 +1,55 @@
+# 视角预设：一行一条，格式：名称 | 英文tag | 默认强度
+# 分类：[分类名] 单独一行，后面的预设归入该分类，下拉会按分组显示
+# 改完保存后，节点上点「刷新预设」，或直接执行（执行时会自动检测文件变化）
+[画幅景别]
+特写 | close-up shot | 1.0
+微距镜头 | macro_shot | 1.0
+半身像 | bust shot | 1.0
+上半身 | upper body | 1.0
+肖像 | portrait | 1.0
+上半身+上半大腿 | cowboy shot |  1.0
+中景 | medium shot | 1.0
+全身 | full body | 1.0
+全身2 | full_shot | 1.0
+全景镜头(广角镜头) | wide shot | 1.0
+风景镜头(远景) | landscape | 1.0
+全景 | panorama | 1.0
+[方向视角]
+正面 | front view | 1.0
+背面 | back view | 1.0
+侧面 | side view | 1.0
+四分之三侧 | three-quarter view | 1.0
+平视 | eye-level shot | 1.0
+俯视 | high angle, from above | 1.0
+仰视 | low angle, from below | 1.0
+越肩 | over-the-shoulder shot | 1.0
+第一人称 | POV | 1.0
+侧影 | profile view | 1.0
+[聚焦]
+单人聚焦 | solo_focus | 1.0
+聚焦脸部 | face_focus | 1.0
+聚焦眼睛 | eyes_focus | 1.0
+聚焦脚部 | foot_focus | 1.0
+聚焦臀部 | hip_focus | 1.0
+聚焦屁股 | ass_focust | 1.0
+聚焦载具 | vehicle_focus | 1.0
+(强调)两腿之间 | between_legs | 1.0
+(突出)胸部 | between_breasts | 1.0
+(突出)指间 | between_fingers | 1.0
+[偷窥走光]
+偷窥 | peeking | 1.0
+偷窥(强调视角) | peeping | 1.0
+偷看肚脐| midriff_peek | 1.0
+偷看腋窝 | armpit_peek | 1.0
+偷看浦西 | pussy_peek | 1.0
+偷看内裤 | panty_peek | 1.0
+走光视角 | pantyshot | 1.0
+裙底视角 | upskirt | 1.0
+从外向里 | from_outside | 1.0
+[特殊镜头]
+上下颠倒 | top_down view | 1.0
+动态视角 | dynamic_angle | 1.0
+倾斜视角 | dutch angle | 1.0
+电影视角 | cinematic_angle | 1.0
+透视 | foreshortening | 1.0
+鱼眼镜头 | fisheye | 1.0

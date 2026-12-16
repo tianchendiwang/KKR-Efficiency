@@ -1,0 +1,184 @@
+# 手动指定为"成熟女性"的角色(英文 tag,每行一个)
+# 优先级最高,用来覆盖作品规则与关键词规则。
+acheron (honkai  star rail)
+ada wong
+adepta sororitas
+admiral (kancolle)
+aegir (azur lane)
+aesc (fate)
+aesc (rain witch) (fate)
+aether foundation employee
+agnes claudel
+agrias oaks
+akizuki ritsuko
+albedo (overlord)
+alcina dimitrescu
+alice liddell (american mcgee's alice)
+alicia florence
+alipheese fateburn xvi
+aozaki touko
+aponia (honkai impact)
+asami sato
+august von parseval (azur lane)
+aura (sousou no frieren)
+azuma (azur lane)
+baiken
+barghest (fate)
+barghest (second ascension) (fate)
+barghest (swimsuit archer) (fate)
+bayonetta
+beatrice (umineko)
+belfast (azur lane)
+belfast (shopping with the head maid) (azur lane)
+binah (project moon)
+bismarck (azur lane)
+bismarck (kancolle)
+blue mary
+blue rose (tiger & bunny)
+boa hancock
+dehya (genshin impact)
+han juri
+hange zoe (shingeki no kyojin)
+harley quinn
+heles
+helena blavatsky (fate)
+friedrich der grosse (azur lane)
+himeko (honkai  star rail)
+himeno (chainsaw man)
+hisau maiya
+houshou marine
+houshou marine (businesswoman)
+houshou marine (marching band)
+houshou marine (summer)
+irisviel von einzbern
+irisviel von einzbern (angel's song)
+ise nanao (bleach)
+jade (honkai  star rail)
+jane doe (zenless zone zero)
+jessica rabbit
+jill valentine
+jill warrick
+jingliu (honkai  star rail)
+jinhsi (wuthering waves)
+kafka (honkai  star rail)
+kai'sa
+katalina (granblue fantasy)
+katsuragi misato
+kawashima ami
+kazami mizuho
+koyanskaya (fate)
+koyanskaya (assassin) (first ascension) (fate)
+koyanskaya (chinese lostbelt outfit) (fate)
+lara croft
+leona heidern
+leonardo da vinci (fate)
+lisa (genshin impact)
+lisa lisa
+litchi faye ling
+lilith (saikin yatotta maid ga ayashii)
+lilith aensland
+lust (fullmetal alchemist)
+luviagelita edelfelt
+makima (chainsaw man)
+malenia blade of miquella
+malenia goddess of rot
+mavuika (genshin impact)
+medb (fate)
+medea (fate)
+medusa (fate)
+medusa (lancer) (fate)
+mei mei (jujutsu kaisen)
+meiko (vocaloid)
+melony (pokemon)
+memcho
+minamoto no raikou (fate)
+minase akiko
+mine fujiko
+miriam (pokemon)
+mirko
+mitarashi anko (naruto)
+miura azusa
+miyamoto musashi (fate)
+miyamoto musashi (first ascension) (fate)
+miyamoto musashi (swimsuit berserker) (fate)
+mochizuki chiyome (fate)
+mobius (honkai impact)
+naga the serpent
+nerissa ravencroft
+nico robin
+nidalee
+ningguang (genshin impact)
+nyotengu
+oleana (pokemon)
+olga marie animusphere
+palutena
+panty (psg)
+penthesilea (fate)
+poison (final fight)
+poison ivy
+quetzalcoatl (fate)
+raiden shogun
+rhea (fire emblem)
+rita mordio
+rita rossweisse
+rita rossweisse (umbral rose)
+riza hawkeye (fullmetal alchemist)
+ruan mei (honkai  star rail)
+ryoshu (project moon)
+shenhe (frostflower dew) (genshin impact)
+shenhe (genshin impact)
+shihouin yoruichi
+shiranui mai
+shirogane noel
+shirogane noel (casual)
+shirogane noel (summer 2020)
+shishiro botan
+shishiro botan (1st costume)
+shishiro botan (button-down)
+shishiro botan (casual)
+silva (granblue fantasy)
+sui-feng
+taihou (azur lane)
+takanashi kiara
+takanashi kiara (1st costume)
+takanashi kiara (casual)
+takanashi kiara (fever night)
+takane lui
+takemi tae
+tamamo (fate)
+tamamo no mae (fate/extra)
+tamamo no mae (spring casual) (fate)
+tamamo no mae (swimsuit lancer) (fate)
+tatsumaki
+terumi mei (naruto)
+tifa lockhart
+tifa lockhart (refined dress)
+tifa lockhart (shining spirit)
+topaz (honkai  star rail)
+tsunade (naruto)
+unohana retsu
+urbosa
+uzumaki kushina (naruto)
+videl (dragon ball)
+vladilena millize
+wii fit trainer (female)
+wraith (apex legends)
+wu zetian (fate)
+xianyun (genshin impact)
+xilonen (genshin impact)
+y'shtola rhul
+yae miko
+yamato (one piece)
+yang guifei (fate)
+yelan (genshin impact)
+yinlin (wuthering waves)
+yoko littner
+yor briar
+yu mei-ren (fate)
+yu mei-ren (second ascension) (fate)
+yu mei-ren (swimsuit lancer) (fate)
+yukihana lamy
+yukihana lamy (1st costume)
+yukihana lamy (casual)
+yukihana lamy (loungewear)
+zhu yuan

@@ -1,0 +1,1465 @@
+[
+  {
+    "color_phrase": "pure white",
+    "hex": "#FFFFFF",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "snow white",
+    "hex": "#FFFAFA",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "cool white",
+    "hex": "#F4FBFF",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "ivory white",
+    "hex": "#FFFFF0",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "ivory",
+    "hex": "#FFFFF0",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel ivory"
+  },
+  {
+    "color_phrase": "warm white",
+    "hex": "#FFF8E7",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "cream white",
+    "hex": "#FFFDD0",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "cream",
+    "hex": "#FFFDD0",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel cream"
+  },
+  {
+    "color_phrase": "milky white",
+    "hex": "#FEFDF7",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "soft white",
+    "hex": "#F8F8F2",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "pearl white",
+    "hex": "#F8F6F0",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "porcelain white",
+    "hex": "#F6F2EF",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "silver white",
+    "hex": "#E8E8E8",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "platinum white",
+    "hex": "#E5E4E2",
+    "family": "white",
+    "family_cn": "白",
+    "pastel": "pastel white"
+  },
+  {
+    "color_phrase": "charcoal grey",
+    "hex": "#36454F",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "smoky grey",
+    "hex": "#747474",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "taupe grey",
+    "hex": "#8B8589",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "slate grey",
+    "hex": "#708090",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "warm grey",
+    "hex": "#A49A91",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "cool grey",
+    "hex": "#8C92AC",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "soft grey",
+    "hex": "#B8B8B8",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "ash grey",
+    "hex": "#B2BEB5",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "silver grey",
+    "hex": "#C0C0C0",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "silver",
+    "hex": "#C0C0C0",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel silver"
+  },
+  {
+    "color_phrase": "light grey",
+    "hex": "#D3D3D3",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "pearl grey",
+    "hex": "#D9DDDC",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "pale grey",
+    "hex": "#E5E4E2",
+    "family": "grey",
+    "family_cn": "灰",
+    "pastel": "pastel grey"
+  },
+  {
+    "color_phrase": "jet black",
+    "hex": "#050505",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "glossy black",
+    "hex": "#070707",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "raven black",
+    "hex": "#08090D",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "matte black",
+    "hex": "#111111",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "inky black",
+    "hex": "#0B0D13",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "warm black",
+    "hex": "#17110D",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "cool black",
+    "hex": "#101419",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "soft black",
+    "hex": "#1A1715",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "charcoal black",
+    "hex": "#222222",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "blue black",
+    "hex": "#0A1024",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "midnight black",
+    "hex": "#0B1026",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "smoky black",
+    "hex": "#2A2726",
+    "family": "black",
+    "family_cn": "黑",
+    "pastel": "pastel black"
+  },
+  {
+    "color_phrase": "strawberry blonde",
+    "hex": "#D99A6C",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "champagne",
+    "hex": "#F7E7CE",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel champagne"
+  },
+  {
+    "color_phrase": "pastel beige",
+    "hex": "#E8DCC8",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel beige"
+  },
+  {
+    "color_phrase": "sandy blonde",
+    "hex": "#C8AD78",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "honey blonde",
+    "hex": "#C99A3A",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "warm blonde",
+    "hex": "#E2B858",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "champagne blonde",
+    "hex": "#E7D3A3",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "ash blonde",
+    "hex": "#B8AE95",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "golden blonde",
+    "hex": "#D9A92E",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "platinum blonde",
+    "hex": "#E5DDC8",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "cream blonde",
+    "hex": "#F1E2B8",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "light blonde",
+    "hex": "#F3D77A",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "light beige",
+    "hex": "#F0EAD6",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel beige"
+  },
+  {
+    "color_phrase": "butter blonde",
+    "hex": "#F3D35C",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "pale blonde",
+    "hex": "#F2E6B8",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel blonde"
+  },
+  {
+    "color_phrase": "beige",
+    "hex": "#F5F5DC",
+    "family": "blonde",
+    "family_cn": "金发",
+    "pastel": "pastel beige"
+  },
+  {
+    "color_phrase": "honey yellow",
+    "hex": "#F6C453",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "amber yellow",
+    "hex": "#FFBF00",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "mustard yellow",
+    "hex": "#FFDB58",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "mustard",
+    "hex": "#FFDB58",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel mustard"
+  },
+  {
+    "color_phrase": "butter yellow",
+    "hex": "#F6E27F",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "golden yellow",
+    "hex": "#FFD700",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "gold",
+    "hex": "#FFD700",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel gold"
+  },
+  {
+    "color_phrase": "bright yellow",
+    "hex": "#FFEA00",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "lemon yellow",
+    "hex": "#FFF44F",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "cream yellow",
+    "hex": "#FFFDD0",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "light yellow",
+    "hex": "#FFFFE0",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "pale yellow",
+    "hex": "#FFFF99",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "neon yellow",
+    "hex": "#FFFF33",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "electric yellow",
+    "hex": "#FFFF33",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "clear yellow",
+    "hex": "#FFFF00",
+    "family": "yellow",
+    "family_cn": "黄",
+    "pastel": "pastel yellow"
+  },
+  {
+    "color_phrase": "salmon",
+    "hex": "#FA8072",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel salmon"
+  },
+  {
+    "color_phrase": "deep orange",
+    "hex": "#FF5722",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "coral",
+    "hex": "#FF7F50",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel coral"
+  },
+  {
+    "color_phrase": "rust orange",
+    "hex": "#B7410E",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "apricot orange",
+    "hex": "#FBCEB1",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "apricot",
+    "hex": "#FBCEB1",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel apricot"
+  },
+  {
+    "color_phrase": "electric orange",
+    "hex": "#FF6600",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "burnt orange",
+    "hex": "#CC5500",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "peach orange",
+    "hex": "#FFCBA4",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "copper orange",
+    "hex": "#B87333",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "warm orange",
+    "hex": "#F28C28",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "carrot orange",
+    "hex": "#ED9121",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "bright orange",
+    "hex": "#FF8C00",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "dark orange",
+    "hex": "#FF8C00",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "tangerine orange",
+    "hex": "#F28500",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "peach",
+    "hex": "#FFE5B4",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel peach"
+  },
+  {
+    "color_phrase": "amber orange",
+    "hex": "#FFBF00",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel orange"
+  },
+  {
+    "color_phrase": "dark chocolate brown",
+    "hex": "#2C1810",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel chocolate brown"
+  },
+  {
+    "color_phrase": "chocolate brown",
+    "hex": "#4E2F22",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel brown"
+  },
+  {
+    "color_phrase": "dark chestnut brown",
+    "hex": "#4E2A1A",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel chestnut brown"
+  },
+  {
+    "color_phrase": "chestnut brown",
+    "hex": "#7B3F24",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel brown"
+  },
+  {
+    "color_phrase": "milk chocolate brown",
+    "hex": "#7A4A32",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel chocolate brown"
+  },
+  {
+    "color_phrase": "coffee brown",
+    "hex": "#4B2E1F",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel brown"
+  },
+  {
+    "color_phrase": "warm chestnut brown",
+    "hex": "#8A4B2A",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel chestnut brown"
+  },
+  {
+    "color_phrase": "light chestnut brown",
+    "hex": "#A8643A",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel chestnut brown"
+  },
+  {
+    "color_phrase": "taupe brown",
+    "hex": "#7A6A5E",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel brown"
+  },
+  {
+    "color_phrase": "ash brown",
+    "hex": "#6B5C50",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel brown"
+  },
+  {
+    "color_phrase": "caramel brown",
+    "hex": "#A56A32",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel brown"
+  },
+  {
+    "color_phrase": "honey brown",
+    "hex": "#B2773A",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel brown"
+  },
+  {
+    "color_phrase": "tan",
+    "hex": "#D2B48C",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel tan"
+  },
+  {
+    "color_phrase": "dark beige",
+    "hex": "#BFAA8C",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel beige"
+  },
+  {
+    "color_phrase": "dark red",
+    "hex": "#5C0000",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "blood red",
+    "hex": "#660000",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "maroon",
+    "hex": "#800000",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel maroon"
+  },
+  {
+    "color_phrase": "deep red",
+    "hex": "#8B0000",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "scarlet red",
+    "hex": "#FF2400",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "auburn red",
+    "hex": "#8B3A24",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "copper red",
+    "hex": "#B65C3A",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "rose red",
+    "hex": "#C21E56",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "burgundy",
+    "hex": "#800020",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel burgundy"
+  },
+  {
+    "color_phrase": "cherry red",
+    "hex": "#D2042D",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "crimson red",
+    "hex": "#B80F2F",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "burgundy red",
+    "hex": "#4C1C24",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "wine red",
+    "hex": "#722F37",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "ruby red",
+    "hex": "#9B111E",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel red"
+  },
+  {
+    "color_phrase": "coral pink",
+    "hex": "#F88379",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "salmon pink",
+    "hex": "#FA8072",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "magenta pink",
+    "hex": "#FF00FF",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "magenta",
+    "hex": "#FF00FF",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel magenta"
+  },
+  {
+    "color_phrase": "fuchsia",
+    "hex": "#FF00FF",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel fuchsia"
+  },
+  {
+    "color_phrase": "neon pink",
+    "hex": "#FF10F0",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "hot pink",
+    "hex": "#FF1493",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "electric pink",
+    "hex": "#FF1493",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "bubblegum pink",
+    "hex": "#FF69B4",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "rose pink",
+    "hex": "#FF66A3",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "dark pink",
+    "hex": "#C2185B",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "soft pink",
+    "hex": "#F8BBD0",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "baby pink",
+    "hex": "#FFD9E6",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "pastel pink",
+    "hex": "#FFD1DC",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "cherry blossom pink",
+    "hex": "#FFB7C5",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "pink",
+    "hex": "#FFC0CB",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "light pink",
+    "hex": "#FFB6C1",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "rose gold",
+    "hex": "#B76E79",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel gold"
+  },
+  {
+    "color_phrase": "dusty pink",
+    "hex": "#D8A0A6",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "pale pink",
+    "hex": "#FADADD",
+    "family": "pink",
+    "family_cn": "粉",
+    "pastel": "pastel pink"
+  },
+  {
+    "color_phrase": "lavender",
+    "hex": "#E6E6FA",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel lavender"
+  },
+  {
+    "color_phrase": "pale purple",
+    "hex": "#D8B4FE",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "pastel purple",
+    "hex": "#D8B4FE",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "light purple",
+    "hex": "#C084FC",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "amethyst purple",
+    "hex": "#9966CC",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "soft purple",
+    "hex": "#BFA2DB",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "deep purple",
+    "hex": "#5B2A86",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "violet purple",
+    "hex": "#8F00FF",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "royal purple",
+    "hex": "#6A0DAD",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "lavender purple",
+    "hex": "#B57EDC",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "neon purple",
+    "hex": "#BC13FE",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "electric purple",
+    "hex": "#BF00FF",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "dark purple",
+    "hex": "#301934",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "lilac purple",
+    "hex": "#C8A2C8",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "lilac",
+    "hex": "#C8A2C8",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel lilac"
+  },
+  {
+    "color_phrase": "purple",
+    "hex": "#800080",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "plum",
+    "hex": "#8E4585",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel plum"
+  },
+  {
+    "color_phrase": "mauve purple",
+    "hex": "#B784A7",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "plum purple",
+    "hex": "#673147",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel purple"
+  },
+  {
+    "color_phrase": "powder blue",
+    "hex": "#B0E0E6",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "light blue",
+    "hex": "#ADD8E6",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "pastel blue",
+    "hex": "#AEC6CF",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "icy blue",
+    "hex": "#D7F4FF",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "sky blue",
+    "hex": "#87CEEB",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "baby blue",
+    "hex": "#89CFF0",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "steel blue",
+    "hex": "#4682B4",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "clear blue",
+    "hex": "#1E90FF",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "bright blue",
+    "hex": "#007BFF",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "cobalt blue",
+    "hex": "#0047AB",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "sapphire blue",
+    "hex": "#0F52BA",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "deep blue",
+    "hex": "#003E9F",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "midnight blue",
+    "hex": "#191970",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "navy blue",
+    "hex": "#000080",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "dark blue",
+    "hex": "#00008B",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "blue",
+    "hex": "#0000FF",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "seafoam aqua",
+    "hex": "#93E9BE",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aqua"
+  },
+  {
+    "color_phrase": "mint aqua",
+    "hex": "#7FFFD4",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aqua"
+  },
+  {
+    "color_phrase": "turquoise",
+    "hex": "#40E0D0",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel turquoise"
+  },
+  {
+    "color_phrase": "light turquoise",
+    "hex": "#A0EDE6",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel turquoise"
+  },
+  {
+    "color_phrase": "pale aqua",
+    "hex": "#C9FFFF",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aqua"
+  },
+  {
+    "color_phrase": "dark teal",
+    "hex": "#004C4C",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel teal"
+  },
+  {
+    "color_phrase": "teal",
+    "hex": "#008080",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel teal"
+  },
+  {
+    "color_phrase": "deep aqua",
+    "hex": "#008C8C",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aqua"
+  },
+  {
+    "color_phrase": "bright aqua",
+    "hex": "#00E5E5",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aqua"
+  },
+  {
+    "color_phrase": "aqua",
+    "hex": "#00FFFF",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aqua"
+  },
+  {
+    "color_phrase": "light aqua",
+    "hex": "#8FFBFF",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aqua"
+  },
+  {
+    "color_phrase": "electric blue",
+    "hex": "#7DF9FF",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel blue"
+  },
+  {
+    "color_phrase": "blue green",
+    "hex": "#0D98BA",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "olive green",
+    "hex": "#808000",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "lime",
+    "hex": "#BFFF00",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel lime"
+  },
+  {
+    "color_phrase": "moss green",
+    "hex": "#6B8E23",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "sage green",
+    "hex": "#9CAF88",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "pale green",
+    "hex": "#98FB98",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "light green",
+    "hex": "#90EE90",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "mint green",
+    "hex": "#98FF98",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "forest green",
+    "hex": "#228B22",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "lime green",
+    "hex": "#32CD32",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "dark green",
+    "hex": "#006400",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "emerald green",
+    "hex": "#50C878",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "emerald",
+    "hex": "#50C878",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel emerald"
+  },
+  {
+    "color_phrase": "bright green",
+    "hex": "#00C853",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "deep green",
+    "hex": "#006B3C",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "jade green",
+    "hex": "#00A86B",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "green",
+    "hex": "#008000",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "pastel green",
+    "hex": "#77DD77",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel green"
+  },
+  {
+    "color_phrase": "khaki",
+    "hex": "#C3B091",
+    "family": "brown",
+    "family_cn": "棕",
+    "pastel": "pastel khaki"
+  },
+  {
+    "color_phrase": "violet",
+    "hex": "#8F00FF",
+    "family": "purple",
+    "family_cn": "紫",
+    "pastel": "pastel violet"
+  },
+  {
+    "color_phrase": "aquamarine",
+    "hex": "#7FFFD4",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel aquamarine"
+  },
+  {
+    "color_phrase": "olive",
+    "hex": "#808000",
+    "family": "green",
+    "family_cn": "绿",
+    "pastel": "pastel olive"
+  },
+  {
+    "color_phrase": "rust",
+    "hex": "#B7410E",
+    "family": "red",
+    "family_cn": "红",
+    "pastel": "pastel rust"
+  },
+  {
+    "color_phrase": "terracotta",
+    "hex": "#E2725B",
+    "family": "orange",
+    "family_cn": "橙",
+    "pastel": "pastel terracotta"
+  },
+  {
+    "color_phrase": "indigo",
+    "hex": "#4B0082",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel indigo"
+  },
+  {
+    "color_phrase": "periwinkle",
+    "hex": "#CCCCFF",
+    "family": "blue",
+    "family_cn": "蓝",
+    "pastel": "pastel periwinkle"
+  },
+  {
+    "color_phrase": "electric cyan",
+    "hex": "#00FFFF",
+    "family": "aqua",
+    "family_cn": "水色",
+    "pastel": "pastel cyan"
+  }
+]

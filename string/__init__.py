@@ -1,0 +1,11 @@
+"""KKR efficiency/文本：字符串连接与字符串替换。"""
+
+from .join import NODE_CLASS_MAPPINGS as _JOIN_M
+from .join import NODE_DISPLAY_NAME_MAPPINGS as _JOIN_D
+from .replace import NODE_CLASS_MAPPINGS as _REPLACE_M
+from .replace import NODE_DISPLAY_NAME_MAPPINGS as _REPLACE_D
+
+NODE_CLASS_MAPPINGS = {**_JOIN_M, **_REPLACE_M}
+NODE_DISPLAY_NAME_MAPPINGS = {**_JOIN_D, **_REPLACE_D}
+
+__all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]

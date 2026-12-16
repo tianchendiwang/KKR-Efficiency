@@ -1,0 +1,107 @@
+# 手动指定为"萝莉 / 幼女"的角色(英文 tag,每行一个)
+2k-tan
+3.1-tan
+95-tan
+98-tan
+abercrombie (azur lane)
+abigail williams (emerald float) (fate)
+abigail williams (fate)
+abigail williams (festival outfit) (fate)
+abigail williams (second ascension) (fate)
+abigail williams (swimsuit foreigner) (fate)
+abigail williams (swimsuit foreigner) (third ascension) (fate)
+abigail williams (third ascension) (fate)
+abigail williams (traveling outfit) (fate)
+akagi-chan (azur lane)
+akatsuki (kancolle)
+akatsuki kai ni (kancolle)
+albacore (azur lane)
+alice (alice in wonderland)
+amae koromo
+amagi-chan (azur lane)
+anchorage (azur lane)
+annie (league of legends)
+anya (spy x family)
+arona (blue archive)
+beatrice (re zero)
+becky blackbell
+beni-enma
+blossom (ppg)
+bonnie (pokemon)
+cygnet (azur lane)
+eldridge (azur lane)
+frisk (undertale)
+hammann (azur lane)
+hibiki (kancolle)
+ichijou hotaru
+ifrit (arknights)
+illyasviel von einzbern
+illyasviel von einzbern (beast style)
+illyasviel von einzbern (swimsuit archer)
+inaba tewi
+jack the ripper (fate/apocrypha)
+jeanne d'arc alter santa lily (fate)
+kanna kamui
+kinomoto sakura
+kinomoto sakura (magic dream costume)
+kinomoto sakura (platinum star dress)
+kingprotea (fate)
+kisume
+klee (blossoming starlight) (genshin impact)
+klee (genshin impact)
+komekko
+krul tepes
+last order (toaru majutsu no index)
+lillie (pokemon)
+loly aivirrne (bleach)
+mihama chiyo
+milim nava
+minato tomoka
+miyauchi renge
+miyu edelfelt
+miyu edelfelt (magical girl)
+momoe nagisa
+momoe nagisa (magical girl)
+nahida (genshin impact)
+nanachi (made in abyss)
+nowi (fire emblem)
+nursery rhyme (fate)
+oshino shinobu
+paul bunyan (fate)
+platinum the trinity
+queen elizabeth (azur lane)
+rebecca (cyberpunk)
+renne (eiyuu densetsu)
+riko (made in abyss)
+rosmontis (arknights)
+sailor chibi moon
+sakura chiyo
+sasasegawa sasami
+satanichia kurumizawa mcdowell
+sayu (genshin impact)
+sessyoin kiara (lily)
+shamare (arknights)
+shiro (no game no life)
+shuten douji (fate)
+shuten douji (halloween caster) (fate)
+sigewinne (genshin impact)
+sitonai (fate)
+sothis (fire emblem)
+stheno (fate)
+sukuna shinmyoumaru
+suou pavlichenko
+suzuran (arknights)
+suzuran (spring praise) (arknights)
+suzuran (yukibare) (arknights)
+tiki (young) (fire emblem)
+unicorn (azur lane)
+uzumaki himawari (naruto)
+vampy
+veyle (fire emblem)
+vita (nanoha)
+vivio
+yaoyao (genshin impact)
+chloe von einzbern
+chloe von einzbern (archer install)
+diona (genshin impact)
+qiqi (genshin impact)

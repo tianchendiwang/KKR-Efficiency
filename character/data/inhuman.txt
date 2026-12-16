@@ -1,0 +1,181 @@
+# 手动指定为"非人类"的角色(英文 tag,每行一个,# 后面是注释)
+alolan vulpix
+altaria
+amaterasu (ookami)
+angewomon
+aranara (genshin impact)
+argonians (elder scrolls)
+artemis (sailor moon)
+aurelion sol (league of legends)
+boo tao (genshin impact)
+bowser
+braixen
+brook (one piece)
+bulbasaur
+buneary
+chandelure
+chain chomp
+changsheng (genshin impact)
+charizard
+charmander
+chikorita
+chimecho
+chocobo
+chomusuke
+cinnamoroll
+clefairy
+crewmate (among us)
+cutiefly
+cyndaquil
+darkrai
+death (puss in boots)
+death-sensei (mori calliope)
+dialga (pokemon)
+dodoco (genshin impact)
+donkey kong
+dragonite (pokemon)
+dreepy
+drifloon
+eevee
+emperor (arknights)
+espeon
+failure penguin
+flareon
+fou (fate)
+frieza (dragon ball)
+funky kong (donkey kong)
+galarian ponyta
+garchomp
+gardevoir
+gengar
+glaceon
+glamrock freddy (five nights at freddy's)
+godzilla
+goomba
+grookey
+groudon (pokemon)
+guoba (genshin impact)
+gurren-lagann
+hatenna
+hello kitty (character)
+hierophant green
+hilichurl (genshin impact)
+hoppip
+hourai doll
+jigglypuff
+jirachi
+jolteon
+jumpy dumpty
+junketsu
+kaburamaru
+kero
+kero (cardcaptor sakura)
+king k. rool (donkey kong)
+kirby
+kirlia
+kuromi
+kyubey
+latias
+leafeon
+lilligant
+litwick
+lopunny
+luma (mario)
+luo xiaohei
+lycanroc (midnight)
+mega gardevoir
+meowscarada
+meowth
+mightyena
+milotic
+miltank
+mimikyu
+minun
+mismagius
+mon3tr (arknights)
+monokuma
+monomi (danganronpa)
+montgomery gator (five nights at freddy's)
+moogle
+morgana (persona 5)
+mudkip
+musharna
+my melody
+nasus (league of legends)
+natu
+neferpitou
+neutral chao
+nihilego
+oshawott
+oz (genshin impact)
+paimon (genshin impact)
+pichu
+pikachu
+piplup
+plain doll
+poliwag
+popplio
+primal groudon (pokemon)
+primal kyogre (pokemon)
+raichu
+red toad (mario)
+red xiii (ff7)
+rengar (league of legends)
+repede (tales)
+reshiram
+ridley (metroid)
+rouge the bat
+rowlet
+sangheili (halo)
+scorbunny
+senketsu
+sentret
+shanghai doll
+sharkboo (zenless zone zero)
+shaymin
+shiver (splatoon)
+slime (dragon quest)
+snivy
+sobble
+sommie (fire emblem)
+spyro
+sprigatito
+squirtle
+starscream
+strelizia
+subaru duck
+suicune
+surtr's golem (arknights)
+swablu
+swanna
+sylveon
+takodachi (ninomae ina'nis)
+tepig
+titan (shingeki no kyojin)
+tome of the night sky
+tony tony chopper
+toriel
+torchic
+typhlosion
+umbreon
+vaporeon
+venom (marvel)
+volibear (league of legends)
+vulpix
+walpurgisnacht (madoka magica)
+wigglytuff
+wishiwashi (solo)
+wobbuffet
+yoshi
+zaku ii
+zangoose
+zundamon
+azumarill
+boo (mario)
+magnemite
+peroro (blue archive)
+pom-pom (honkai  star rail)
+meowy (chainsaw man)
+mr. squeaks (hakos baelz)
+pochita (chainsaw man)
+princess king boo
