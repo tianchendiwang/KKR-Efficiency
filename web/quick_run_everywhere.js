@@ -1,5 +1,5 @@
 /**
- * Quick Run Everywhere —— ComfyUI 悬浮运行球
+ * KKR eff. button — ComfyUI 便捷按钮
  * ---------------------------------------------------------------------------
  * 需求：
  *   1) 选中某个节点时，出现一个悬浮球；点击悬浮球即可「运行到该节点」。
@@ -21,7 +21,7 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
 const EXT_NAME = "QuickRunEverywhere";
-const VERSION = "1.8.0";
+const VERSION = "1.9.0";
 
 /* -------------------------------------------------------------------------- */
 /* i18n                                                                       */
@@ -46,7 +46,7 @@ const I18N = {
     tipScrollSwitch: "滚轮切换目标",
     tipPinMissing: "绑定的节点不在当前工作流里",
     tipClickToRun: "点击运行到该节点",
-    menuTitle: "Quick Run Everywhere",
+    menuTitle: "KKR eff. button",
     menuRun: "运行到该节点",
     menuPin: "绑定选中节点",
     menuBindSelected: "绑定选中节点",
@@ -59,6 +59,23 @@ const I18N = {
     menuShow: "显示悬浮球",
     menuSettings: "设置…",
     menuHelp: "使用说明",
+    wheelMove: "移动",
+    wheelBind: "绑定",
+    wheelEdit: "编辑",
+    wheelSettings: "设置",
+    wheelColor: "颜色",
+    wheelBindNoSelection: "先选中要绑定的节点",
+    wheelBindHint: "绑定当前选中的节点",
+    wheelEditHint: "编辑绑定",
+    wheelSettingsHint: "打开设置",
+    wheelColorHint: "打开颜色更换界面",
+    editBindingsTitle: "编辑绑定",
+    useBinding: "切换",
+    currentBinding: "当前",
+    noBindings: "还没有绑定目标",
+    colorTitle: "KKR eff. button 颜色",
+    hotkey: "自定义热键（默认 Alt + -）",
+    noNonRunningBound: "没有绑定的非运行节点",
     noTarget: "没有可运行的目标节点",
     noTargetHint: "请先选中一个节点，或右键悬浮球固定绑定一个节点。",
     nodeDisabled: "目标节点被禁用（静音/绕过）或未连接到可执行图，无法运行。",
@@ -113,7 +130,7 @@ const I18N = {
     onlyOnePin: "只绑定了 1 个目标，绑定更多节点后可用滚轮切换",
     ballShown: "已显示悬浮球",
     ballHidden: "已隐藏悬浮球",
-    settingsTitle: "Quick Run Everywhere 设置",
+    settingsTitle: "KKR eff. button 设置",
     size: "悬浮球大小",
     autoHide: "跟随选择时，未选中节点自动隐藏悬浮球",
     usePreviewAny: "目标不是输出节点时，自动用 PreviewAny 汇点运行（推荐开启）",
@@ -123,16 +140,18 @@ const I18N = {
     resetPos: "重置悬浮球位置",
     save: "保存",
     close: "关闭",
-    helpTitle: "Quick Run Everywhere 使用说明",
+    helpTitle: "KKR eff. button 使用说明",
     helpBody: `左键点击悬浮球 = 运行到目标节点（只跑该节点及其依赖，其它分支不动）。
 拖拽悬浮球 = 移动到任意位置（自动记忆）。
+鼠标悬停悬浮球 = 展开轮盘：移动 / 绑定 / 编辑绑定 / 设置 / 颜色。
 右键悬浮球 = 打开菜单：绑定 / 重命名 / 移除绑定 / 清空绑定 / 隐藏 / 设置。
 鼠标悬停在悬浮球上 + 滚轮 = 在多个绑定目标之间切换。
 Ctrl + 滚轮 = 快速调整悬浮球大小。
+Alt + - = 在绑定的非运行节点之间依次快速移动（可在设置中修改热键）。
 
 给绑定起的名字会显示在悬浮球上（大字），下面用小字标出它的 #编号；
 绑定框（目标节点外框）上方也会显示「名字 + #编号」，方便对照。
-设置里可以改悬浮球形状、颜色，以及单独设置绑定框颜色（可勾选跟随悬浮球颜色）。
+设置里可以改悬浮球颜色、绑定框颜色和自定义热键（形状固定为方形）。
 
 「跟随选择」模式：悬浮球自动指向当前选中的节点。
 「绑定」模式：不管选中谁，悬浮球永远运行当前绑定的节点（可以绑定多个，滚轮切换）。
@@ -159,7 +178,7 @@ Ctrl + 滚轮 = 快速调整悬浮球大小。
     tipScrollSwitch: "wheel to switch",
     tipPinMissing: "Bound node is not in this workflow",
     tipClickToRun: "Click to run up to this node",
-    menuTitle: "Quick Run Everywhere",
+    menuTitle: "KKR eff. button",
     menuRun: "Run to this node",
     menuPin: "Bind selected node",
     menuBindSelected: "Bind selected node",
@@ -172,6 +191,23 @@ Ctrl + 滚轮 = 快速调整悬浮球大小。
     menuShow: "Show ball",
     menuSettings: "Settings…",
     menuHelp: "How to use",
+    wheelMove: "Move",
+    wheelBind: "Bind",
+    wheelEdit: "Edit",
+    wheelSettings: "Settings",
+    wheelColor: "Color",
+    wheelBindNoSelection: "Select a node to bind first",
+    wheelBindHint: "Bind the currently selected node",
+    wheelEditHint: "Edit bindings",
+    wheelSettingsHint: "Open settings",
+    wheelColorHint: "Open color settings",
+    editBindingsTitle: "Edit bindings",
+    useBinding: "Use",
+    currentBinding: "Current",
+    noBindings: "No bound targets yet",
+    colorTitle: "KKR eff. button colors",
+    hotkey: "Custom hotkey (default Alt + -)",
+    noNonRunningBound: "No bound non-running nodes",
     noTarget: "No runnable target",
     noTargetHint: "Select a node first, or right-click the ball to pin one.",
     nodeDisabled: "Target node is muted/bypassed or not part of the executable graph.",
@@ -227,7 +263,7 @@ Ctrl + 滚轮 = 快速调整悬浮球大小。
     onlyOnePin: "Only 1 target bound — bind more nodes to switch with the wheel",
     ballShown: "Ball shown",
     ballHidden: "Ball hidden",
-    settingsTitle: "Quick Run Everywhere settings",
+    settingsTitle: "KKR eff. button settings",
     size: "Ball size",
     autoHide: "Auto-hide the ball when nothing is selected",
     usePreviewAny: "Wrap non-output nodes with PreviewAny (recommended)",
@@ -237,16 +273,18 @@ Ctrl + 滚轮 = 快速调整悬浮球大小。
     resetPos: "Reset ball position",
     save: "Save",
     close: "Close",
-    helpTitle: "Quick Run Everywhere — how to use",
+    helpTitle: "KKR eff. button — how to use",
     helpBody: `Left click the ball = run up to the target node (only that node and its dependencies).
 Drag the ball = move it anywhere (position is remembered).
+Hover the ball = open the wheel: Move / Bind / Edit bindings / Settings / Color.
 Right click the ball = menu: bind / rename / remove binding / clear bindings / hide / settings.
 Wheel over the ball = switch between multiple bound targets.
 Ctrl + wheel = quickly resize the ball.
+Alt + - = cycle through bound non-running nodes in binding order (customizable in settings).
 
 A custom name shows as the big text on the ball with its #id underneath in small text;
 the frame drawn around the target node also shows "name + #id" above it.
-Settings let you change the ball shape, the ball color, and a separate frame color (which can follow the ball color).
+Settings let you change the ball color, the frame color, and the custom hotkey (shape is fixed to square).
 
 "Follow selection" mode: the ball always targets the currently selected node.
 "Pinned" mode: no matter what you select, the ball always runs the bound node (bind several, switch with the wheel).
@@ -280,14 +318,7 @@ const T = (key, vars) => {
 /* -------------------------------------------------------------------------- */
 
 const SHAPES = [
-  { key: "circle", zh: "圆形", en: "Circle" },
-  { key: "rounded", zh: "圆角矩形", en: "Rounded square" },
   { key: "square", zh: "方形", en: "Square" },
-  { key: "triangle", zh: "三角形", en: "Triangle" },
-  { key: "triangleRound", zh: "圆角三角形", en: "Rounded triangle" },
-  { key: "triangleDown", zh: "倒三角", en: "Triangle (down)" },
-  { key: "triangleDownRound", zh: "圆角倒三角", en: "Rounded triangle (down)" },
-  { key: "diamond", zh: "菱形", en: "Diamond" },
 ];
 
 const shapeLabel = (key) => {
@@ -413,12 +444,13 @@ const DEFAULT_CONFIG = {
   highlight: true,
   showId: true,
   color: "#ff7a18",
-  shape: "circle",
+  shape: "square",
   highlightFollow: true,
   highlightColor: "#ff7a18",
   labelOnNode: true,
   framePadding: 12,
-  showPaddle: true,
+  showPaddle: false,
+  hotkey: "Alt+-",
 };
 
 // 设置面板 id <-> 配置字段
@@ -434,7 +466,7 @@ const SETTING_IDS = {
   "QuickRunEverywhere.HighlightColor": "highlightColor",
   "QuickRunEverywhere.ShowLabelOnNode": "labelOnNode",
   "QuickRunEverywhere.FramePadding": "framePadding",
-  "QuickRunEverywhere.ShowPaddle": "showPaddle",
+  "QuickRunEverywhere.Hotkey": "hotkey",
 };
 
 const FIELD_TO_SETTING_ID = Object.fromEntries(
@@ -1009,7 +1041,7 @@ function addSink(prompt, execId) {
   prompt[sinkId] = {
     inputs: { source: [execId, 0] },
     class_type: "PreviewAny",
-    _meta: { title: "Quick Run Everywhere" },
+    _meta: { title: "KKR eff. button" },
   };
   return sinkId;
 }
@@ -1188,6 +1220,61 @@ let menuEl = null;
 let dialogEl = null;
 let rafPending = false;
 
+/* 轮盘按钮：鼠标停在主按钮上展开，悬停某项时该项放大、其余与主按钮缩小 */
+let wheelStageEl = null;
+let wheelEl = null;
+let wheelItems = [];
+let wheelOpen = false;
+let wheelActiveId = null;
+let wheelCloseTimer = null;
+let hotkeyCycleIndex = 0;
+
+const WHEEL_SPEC = [
+  {
+    id: "move",
+    icon: "⇤",
+    labelKey: "wheelMove",
+    titleKey: "moveToHint",
+    className: "qre-wheel-move",
+    action: () => focusTargets(),
+  },
+  {
+    id: "bind",
+    icon: "📌",
+    labelKey: "wheelBind",
+    titleKey: "wheelBindHint",
+    action: () => {
+      const selected = getSelectedNodesArray();
+      if (!selected.length) {
+        toast(T("wheelBindNoSelection"), "warn");
+        return;
+      }
+      bindNodes(selected);
+    },
+  },
+  {
+    id: "edit",
+    icon: "✎",
+    labelKey: "wheelEdit",
+    titleKey: "wheelEditHint",
+    action: () => openBindingsDialog(),
+  },
+  {
+    id: "settings",
+    icon: "⚙",
+    labelKey: "wheelSettings",
+    titleKey: "wheelSettingsHint",
+    action: () => openSettings(),
+  },
+  {
+    id: "color",
+    icon: "🎨",
+    labelKey: "wheelColor",
+    titleKey: "wheelColorHint",
+    action: () => openColorDialog(),
+  },
+];
+
 function injectStyle() {
   if (document.getElementById("qre-style")) return;
   const style = el("style");
@@ -1203,6 +1290,47 @@ function injectStyle() {
 .qre-ball.qre-idle{ filter:grayscale(.55) saturate(.7); opacity:.62; }
 .qre-ball.qre-hidden{ opacity:0; pointer-events:none; }
 .qre-ball *{ pointer-events:none; }
+
+/* ---------------- 轮盘按钮 ---------------- */
+.qre-ball .qre-wheel-stage{
+  position:absolute; z-index:0; pointer-events:none; border-radius:50%;
+}
+.qre-ball.qre-wheel-open .qre-wheel-stage{ pointer-events:auto; }
+.qre-wheel-items{ position:absolute; inset:0; }
+.qre-ball .qre-wheel-item{
+  position:absolute; z-index:10; box-sizing:border-box; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  border:1px solid rgba(255,255,255,.36); border-radius:8px;
+  background:linear-gradient(145deg, rgba(44,32,22,.97), rgba(20,14,9,.97));
+  color:#fff; cursor:pointer; user-select:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
+  opacity:0; transform:translate(var(--qre-tx,0), var(--qre-ty,0)) scale(.35);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1), opacity .18s ease,
+             border-color .18s ease, box-shadow .18s ease;
+}
+.qre-ball.qre-wheel-open .qre-wheel-item{
+  opacity:1; pointer-events:auto; transform:translate(0,0) scale(1);
+}
+.qre-ball.qre-wheel-open.qre-wheel-has-active .qre-wheel-item:not(.qre-wheel-active){
+  transform:translate(0,0) scale(.84);
+}
+.qre-ball.qre-wheel-open .qre-wheel-item.qre-wheel-active{
+  transform:translate(0,0) scale(1.22); border-color:#ffb066;
+  box-shadow:0 0 0 2px rgba(255,138,0,.35), 0 6px 18px rgba(0,0,0,.55);
+}
+.qre-wheel-item .qre-wheel-ico{ font-size:1.15em; line-height:1; }
+.qre-wheel-item .qre-wheel-label{ font-size:.78em; line-height:1; white-space:nowrap; }
+.qre-wheel-item.qre-wheel-move::before{
+  content:""; position:absolute; inset:-1px; border-radius:9px; padding:2px;
+  background:linear-gradient(90deg,#ff7a18,#ffe066,#ff7a18,#ffe066);
+  background-size:200% 100%; animation:qre-border-flow 1.3s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+}
+@keyframes qre-border-flow{ from{ background-position:0 0; } to{ background-position:200% 0; } }
+.qre-shape-host, .qre-zone-run{ transform-origin:50% 50%; transition:transform .18s ease; }
+.qre-ball.qre-wheel-open.qre-wheel-has-active .qre-shape-host,
+.qre-ball.qre-wheel-open.qre-wheel-has-active .qre-zone-run{ transform:scale(.82); }
 
 /* 一体形状：一条 path 负责填充与描边，左侧矩形从形状的上下顶点往左延伸 */
 .qre-shape{ position:absolute; overflow:visible; }
@@ -1416,11 +1544,109 @@ function defaultPosition(size) {
   return { x: Math.max(12, w - size - 28), y: Math.max(12, Math.round(h * 0.52)) };
 }
 
+function createWheel() {
+  if (!ballEl || wheelStageEl) return;
+  wheelStageEl = el("div", "qre-wheel-stage");
+  wheelEl = el("div", "qre-wheel-items");
+  wheelStageEl.appendChild(wheelEl);
+
+  wheelItems = WHEEL_SPEC.map((spec) => {
+    const itemEl = el("div", `qre-wheel-item${spec.className ? ` ${spec.className}` : ""}`);
+    itemEl.title = T(spec.titleKey);
+    itemEl.append(
+      el("span", "qre-wheel-ico", spec.icon),
+      el("span", "qre-wheel-label", T(spec.labelKey))
+    );
+    itemEl.addEventListener("pointerdown", (e) => e.stopPropagation());
+    itemEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeWheel();
+      spec.action?.();
+    });
+    itemEl.addEventListener("mouseenter", () => {
+      if (wheelOpen) setActiveWheelItem(spec.id);
+    });
+    return { ...spec, el: itemEl };
+  });
+  for (const item of wheelItems) wheelEl.appendChild(item.el);
+  ballEl.appendChild(wheelStageEl);
+  layoutWheel();
+}
+
+function layoutWheel() {
+  if (!ballEl || !wheelStageEl || !wheelItems.length) return;
+  const size = config.ballSize;
+  const small = Math.max(30, Math.round(size * 0.56));
+  const moveSize = Math.round(small * 1.2);
+  const radius = Math.max(42, Math.round(size * 0.98));
+  const maxItem = Math.max(small, moveSize);
+  const stageSize = Math.ceil(radius * 2 + maxItem + 8);
+  wheelStageEl.style.width = `${stageSize}px`;
+  wheelStageEl.style.height = `${stageSize}px`;
+  wheelStageEl.style.left = `${size / 2 - stageSize / 2}px`;
+  wheelStageEl.style.top = `${size / 2 - stageSize / 2}px`;
+
+  const angles = [0, -52, -104, -156, -208];
+  const cx = stageSize / 2;
+  const cy = stageSize / 2;
+  wheelItems.forEach((item, i) => {
+    const s = item.id === "move" ? moveSize : small;
+    const rad = (angles[i % angles.length] * Math.PI) / 180;
+    const dx = Math.cos(rad) * radius;
+    const dy = Math.sin(rad) * radius;
+    item.el.style.width = `${s}px`;
+    item.el.style.height = `${s}px`;
+    item.el.style.left = `${cx + dx - s / 2}px`;
+    item.el.style.top = `${cy + dy - s / 2}px`;
+    item.el.style.fontSize = `${Math.max(9, Math.round(s * 0.24))}px`;
+    item.el.style.setProperty("--qre-tx", `${-dx}px`);
+    item.el.style.setProperty("--qre-ty", `${-dy}px`);
+    item.el.style.transitionDelay = `${i * 32}ms`;
+  });
+}
+
+function openWheel() {
+  if (!ballEl || wheelOpen || !wheelItems.length) return;
+  wheelOpen = true;
+  wheelActiveId = null;
+  ballEl.classList.add("qre-wheel-open");
+  ballEl.classList.remove("qre-wheel-has-active");
+  for (const item of wheelItems) item.el.classList.remove("qre-wheel-active");
+  layoutWheel();
+  hideTip();
+}
+
+function closeWheel() {
+  clearTimeout(wheelCloseTimer);
+  wheelCloseTimer = null;
+  if (!wheelOpen) return;
+  wheelOpen = false;
+  wheelActiveId = null;
+  ballEl?.classList.remove("qre-wheel-open", "qre-wheel-has-active");
+  for (const item of wheelItems) item.el.classList.remove("qre-wheel-active");
+}
+
+function setActiveWheelItem(id) {
+  wheelActiveId = id;
+  for (const item of wheelItems) item.el.classList.toggle("qre-wheel-active", item.id === id);
+  ballEl?.classList.toggle("qre-wheel-has-active", Boolean(id));
+}
+
+function scheduleCloseWheel() {
+  clearTimeout(wheelCloseTimer);
+  wheelCloseTimer = setTimeout(() => {
+    if (wheelOpen && ballEl && !ballEl.matches(":hover")) closeWheel();
+  }, 120);
+}
+
 function ensureBall() {
   if (ballEl) return;
   injectStyle();
 
   ballEl = el("div", "qre-ball");
+
+  // 轮盘容器放在主按钮下面，展开后小按钮围绕主按钮分布
+  createWheel();
 
   // 一体形状：一条 path 同时画填充与描边（左侧矩形是从形状上下顶点延伸出去的）
   ballSvgEl = el("div", "qre-shape-host");
@@ -1447,14 +1673,7 @@ function ensureBall() {
   ballDividerEl = ballSvgEl.querySelector(".qre-shape-divider");
   ballEl.appendChild(ballSvgEl);
 
-  // 两个功能区：左边矩形 = 移动到，右边形状 = 运行
-  zoneFocusEl = el("div", "qre-zone qre-zone-focus");
-  zoneFocusEl.title = T("moveToHint");
-  moveOutlineEl = el("div", "qre-move-outline");
-  moveBodyEl = el("div", "qre-move-body");
-  moveTextEl = el("div", "qre-move-text");
-  zoneFocusEl.append(moveOutlineEl, moveBodyEl, moveTextEl);
-  zoneFocusEl.addEventListener("pointerdown", onPaddlePointerDown);
+  // 主按钮（运行）；移动按钮已移入轮盘
   zoneRunEl = el("div", "qre-zone qre-zone-run");
   zoneRunEl.addEventListener("pointerdown", onBallPointerDown);
 
@@ -1463,7 +1682,7 @@ function ensureBall() {
   ballNameEl = el("span", "qre-name");
   ballIdEl = el("span", "qre-id");
   zoneRunEl.append(ballIconEl, ballNameEl, ballIdEl);
-  ballEl.append(zoneFocusEl, zoneRunEl);
+  ballEl.append(zoneRunEl);
 
   ballBadgeEl = el("span", "qre-badge");
   ballEl.appendChild(ballBadgeEl);
@@ -1473,13 +1692,23 @@ function ensureBall() {
   applyBallLook();
   ballEl.addEventListener("pointerdown", onBallPointerDown);
   ballEl.addEventListener("mouseenter", () => {
+    clearTimeout(wheelCloseTimer);
     runtime.hover = true;
+    openWheel();
     showTip();
   });
   ballEl.addEventListener("mouseleave", () => {
     runtime.hover = false;
     hideTip();
+    scheduleCloseWheel();
   });
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (wheelOpen && ballEl && !ballEl.contains(e.target)) closeWheel();
+    },
+    true
+  );
   ballEl.addEventListener("contextmenu", (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -1518,6 +1747,7 @@ function applyBallLook() {
   ballEl.style.setProperty("--qre-c3", shade(config.color, -0.34));
   renderShape();
   applyGradients();
+  layoutWheel();
   positionBall();
 }
 
@@ -1832,7 +2062,10 @@ function beginDrag(e, onTap) {
 }
 
 function onBallPointerDown(e) {
-  beginDrag(e, () => runToTarget());
+  beginDrag(e, () => {
+    closeWheel();
+    runToTarget();
+  });
 }
 
 /** 左侧拨片：点一下 = 把画布移动到目标节点 / 节点组 */
@@ -1918,7 +2151,7 @@ function escapeHtml(s) {
 }
 
 function showTip() {
-  if (!ballEl || !runtime.hover) return;
+  if (!ballEl || !runtime.hover || wheelOpen) return;
   if (!tipEl) {
     tipEl = el("div", "qre-tip");
     document.body.appendChild(tipEl);
@@ -1964,6 +2197,7 @@ function openMenu() {
   closeMenu();
   ensureBall();
   injectStyle();
+  closeWheel();
   runtime.menuOpen = true;
   menuEl = el("div", "qre-menu");
   document.body.appendChild(menuEl);
@@ -2312,7 +2546,93 @@ function toHex6(value) {
   return DEFAULT_CONFIG.color;
 }
 
+/** 轮盘「编辑绑定」：列出全部绑定，可切换 / 改名 / 移除 / 清空 */
+function openBindingsDialog() {
+  closeWheel();
+  closeMenu();
+  buildDialog(
+    T("editBindingsTitle"),
+    (body) => {
+      if (!pinState.items.length) {
+        body.appendChild(el("div", "qre-sub2", T("noBindings")));
+        return;
+      }
+      pinState.items.forEach((item, index) => {
+        const row = el("div", "qre-row");
+        row.appendChild(el("label", null, `${index + 1}. ${pinLabel(item)} ${pinIdText(item)}`.trim()));
+        const actions = el("div", "qre-colorwrap");
+
+        const use = el("button", "qre-btn qre-tiny", index === pinState.index ? T("currentBinding") : T("useBinding"));
+        use.addEventListener("click", () => {
+          usePin(index);
+          closeDialog();
+        });
+        const rename = el("button", "qre-btn qre-tiny", "✎");
+        rename.title = T("menuRename");
+        rename.addEventListener("click", () => openRenameDialog(item));
+        const del = el("button", "qre-btn qre-tiny", "✕");
+        del.title = T("menuUnbindOne");
+        del.addEventListener("click", () => {
+          removePin(item, true);
+          closeDialog();
+          openBindingsDialog();
+        });
+        actions.append(use, rename, del);
+        row.appendChild(actions);
+        body.appendChild(row);
+      });
+
+      const clear = el("button", "qre-btn qre-tiny", T("menuClearPins"));
+      clear.addEventListener("click", () => {
+        clearPins(true);
+        closeDialog();
+      });
+      body.appendChild(clear);
+    },
+    [{ text: T("close"), primary: true, onClick: closeDialog }]
+  );
+}
+
+/** 轮盘「颜色」：直接修改悬浮球颜色与绑定框颜色 */
+function openColorDialog() {
+  closeWheel();
+  closeMenu();
+  const draft = {
+    color: config.color,
+    highlightColor: config.highlightColor,
+    highlightFollow: config.highlightFollow,
+  };
+  let frameCtl = null;
+  buildDialog(
+    T("colorTitle"),
+    (body) => {
+      body.appendChild(
+        colorRow(T("color"), draft.color, (v) => {
+          draft.color = v;
+          setConfigValue("color", v, true);
+        }).row
+      );
+      body.appendChild(
+        booleanRow(T("highlightFollow"), draft.highlightFollow, (v) => {
+          draft.highlightFollow = v;
+          setConfigValue("highlightFollow", v, true);
+          frameCtl?.setEnabled(!v);
+        })
+      );
+      frameCtl = colorRow(T("highlightColor"), draft.highlightColor, (v) => {
+        draft.highlightColor = v;
+        setConfigValue("highlightColor", v, true);
+      });
+      body.appendChild(frameCtl.row);
+      frameCtl.setEnabled(!draft.highlightFollow);
+    },
+    [{ text: T("close"), primary: true, onClick: closeDialog }]
+  );
+}
+
 function openSettings() {
+  closeWheel();
+  closeMenu();
   const draft = { ...config };
   let frameColorControl = null;
   buildDialog(
@@ -2350,7 +2670,7 @@ function openSettings() {
         )
       );
       body.appendChild(booleanRow(T("showId"), draft.showId, (v) => (draft.showId = v)));
-      body.appendChild(booleanRow(T("showPaddle"), draft.showPaddle, (v) => (draft.showPaddle = v)));
+      body.appendChild(textRow(T("hotkey"), draft.hotkey, (v) => (draft.hotkey = String(v || "Alt+-"))));
       body.appendChild(booleanRow(T("autoHide"), draft.autoHide, (v) => (draft.autoHide = v)));
       body.appendChild(booleanRow(T("usePreviewAny"), draft.usePreviewAny, (v) => (draft.usePreviewAny = v)));
       const reset = el("button", "qre-btn", T("resetPos"));
@@ -2390,7 +2710,7 @@ function showQueueErrorDialog(err, targetNode) {
   const nodes = collectNodeErrors(err);
   const summary = errorSummary(err);
   const text = [
-    `[Quick Run Everywhere] ${T("queueFailTitle")}`,
+    `[KKR eff. button] ${T("queueFailTitle")}`,
     summary,
     `${T("targetLabel")}: ${targetNode ? nodeLabel(targetNode) : "-"}`,
     ...nodes.map((n) => `- #${n.id} ${n.classType}: ${n.message}${n.details ? ` (${n.details})` : ""}`),
@@ -2495,6 +2815,7 @@ function applyNativeSetting(settingId, rawValue) {
   else if (key === "framePadding") value = clamp(Math.round(Number(value) || 0), 0, 60);
   else if (key === "color" || key === "highlightColor") value = String(value || DEFAULT_CONFIG[key]);
   else if (key === "shape") value = shapeKey(value);
+  else if (key === "hotkey") value = String(value || DEFAULT_CONFIG.hotkey);
   else value = Boolean(value);
   setConfigValue(key, value, false);
 }
@@ -3072,6 +3393,106 @@ function switchPin(step) {
   return usePin(pinState.index + step);
 }
 
+/* ------------------------------ 自定义热键 --------------------------------- */
+
+function normalizeHotkeyKey(key) {
+  const k = String(key ?? "").trim().toLowerCase();
+  if (k === "-" || k === "minus" || k === "numpadsubtract" || k === "subtract") return "minus";
+  return k;
+}
+
+function parseHotkey(spec) {
+  const raw = String(spec || DEFAULT_CONFIG.hotkey).trim();
+  const parts = raw.split("+").map((s) => s.trim()).filter(Boolean);
+  if (!parts.length) {
+    return { alt: true, ctrl: false, shift: false, meta: false, key: "minus" };
+  }
+  const key = normalizeHotkeyKey(parts[parts.length - 1]);
+  const mods = new Set(parts.slice(0, -1).map((m) => m.toLowerCase()));
+  return {
+    alt: mods.has("alt"),
+    ctrl: mods.has("ctrl") || mods.has("control"),
+    shift: mods.has("shift"),
+    meta: mods.has("meta") || mods.has("cmd") || mods.has("win"),
+    key,
+  };
+}
+
+function hotkeyMatches(e, spec) {
+  const p = parseHotkey(spec);
+  if (
+    Boolean(e.altKey) !== p.alt ||
+    Boolean(e.ctrlKey) !== p.ctrl ||
+    Boolean(e.shiftKey) !== p.shift ||
+    Boolean(e.metaKey) !== p.meta
+  ) {
+    return false;
+  }
+  const key = String(e.key || "").toLowerCase();
+  if (p.key === "minus") {
+    return key === "-" || e.code === "Minus" || e.code === "NumpadSubtract";
+  }
+  return key === p.key || String(e.code || "").toLowerCase() === p.key;
+}
+
+/** 非运行节点：不是输出节点（例如 String / primitive / 中间处理节点），或当前被静音/旁路。 */
+function isNonRunningNode(node) {
+  if (!node) return false;
+  if (isDisabledNode(node)) return true;
+  const type = node.comfyClass ?? node.type;
+  const localOut = Boolean(node?.constructor?.nodeData?.output_node);
+  return !(localOut || Boolean(outputNodeTypes?.has(type)));
+}
+
+/** 按绑定先后顺序收集所有绑定的非运行节点。 */
+function collectNonRunningBoundNodes() {
+  const out = [];
+  const seen = new Set();
+  for (const item of pinState.items) {
+    for (const node of resolvePinNodes(item)) {
+      if (!isNonRunningNode(node)) continue;
+      const id = String(node.id);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push(node);
+    }
+  }
+  return out;
+}
+
+/** 热键：在绑定的非运行节点之间按绑定顺序循环定位，不切换运行目标、不触发执行。 */
+function cycleNonRunningBoundNode() {
+  const nodes = collectNonRunningBoundNodes();
+  if (!nodes.length) {
+    hint(T("noNonRunningBound"));
+    return null;
+  }
+  const node = nodes[hotkeyCycleIndex % nodes.length];
+  hotkeyCycleIndex = (hotkeyCycleIndex + 1) % nodes.length;
+  focusNode(node);
+  toast(T("movedTo", { name: nodeLabel(node) }), "info", 1200);
+  return node;
+}
+
+function onGlobalHotkey(e) {
+  if (e.repeat) return;
+  if (dialogEl || menuEl) return;
+  const target = e.target;
+  if (
+    target &&
+    (target.tagName === "INPUT" ||
+      target.tagName === "TEXTAREA" ||
+      target.tagName === "SELECT" ||
+      target.isContentEditable)
+  ) {
+    return;
+  }
+  if (!hotkeyMatches(e, config.hotkey)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  cycleNonRunningBoundNode();
+}
+
 let lastHintAt = 0;
 function hint(message) {
   const now = Date.now();
@@ -3098,21 +3519,21 @@ const extension = {
   settings: [
     {
       id: "QuickRunEverywhere.BallSize",
-      name: "Quick Run Everywhere · " + T("size"),
+      name: "KKR eff. button · " + T("size"),
       type: "number",
       defaultValue: DEFAULT_CONFIG.ballSize,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.BallSize", v),
     },
     {
       id: "QuickRunEverywhere.Color",
-      name: "Quick Run Everywhere · " + T("color"),
+      name: "KKR eff. button · " + T("color"),
       type: "text",
       defaultValue: DEFAULT_CONFIG.color,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.Color", v),
     },
     {
       id: "QuickRunEverywhere.Shape",
-      name: "Quick Run Everywhere · " + T("shape"),
+      name: "KKR eff. button · " + T("shape"),
       type: "combo",
       options: SHAPES.map((s) => (LANG === "zh" ? s.zh : s.en)),
       defaultValue: shapeLabel("circle"),
@@ -3120,63 +3541,63 @@ const extension = {
     },
     {
       id: "QuickRunEverywhere.HighlightFollow",
-      name: "Quick Run Everywhere · " + T("highlightFollow"),
+      name: "KKR eff. button · " + T("highlightFollow"),
       type: "boolean",
       defaultValue: DEFAULT_CONFIG.highlightFollow,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.HighlightFollow", v),
     },
     {
       id: "QuickRunEverywhere.HighlightColor",
-      name: "Quick Run Everywhere · " + T("highlightColor"),
+      name: "KKR eff. button · " + T("highlightColor"),
       type: "text",
       defaultValue: DEFAULT_CONFIG.highlightColor,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.HighlightColor", v),
     },
     {
       id: "QuickRunEverywhere.ShowLabelOnNode",
-      name: "Quick Run Everywhere · " + T("labelOnNode"),
+      name: "KKR eff. button · " + T("labelOnNode"),
       type: "boolean",
       defaultValue: DEFAULT_CONFIG.labelOnNode,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.ShowLabelOnNode", v),
     },
     {
       id: "QuickRunEverywhere.FramePadding",
-      name: "Quick Run Everywhere · " + T("framePadding"),
+      name: "KKR eff. button · " + T("framePadding"),
       type: "number",
       defaultValue: DEFAULT_CONFIG.framePadding,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.FramePadding", v),
     },
     {
-      id: "QuickRunEverywhere.ShowPaddle",
-      name: "Quick Run Everywhere · " + T("showPaddle"),
-      type: "boolean",
-      defaultValue: DEFAULT_CONFIG.showPaddle,
-      onChange: (v) => applyNativeSetting("QuickRunEverywhere.ShowPaddle", v),
+      id: "QuickRunEverywhere.Hotkey",
+      name: "KKR eff. button · " + T("hotkey"),
+      type: "text",
+      defaultValue: DEFAULT_CONFIG.hotkey,
+      onChange: (v) => applyNativeSetting("QuickRunEverywhere.Hotkey", v),
     },
     {
       id: "QuickRunEverywhere.AutoHide",
-      name: "Quick Run Everywhere · " + T("autoHide"),
+      name: "KKR eff. button · " + T("autoHide"),
       type: "boolean",
       defaultValue: DEFAULT_CONFIG.autoHide,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.AutoHide", v),
     },
     {
       id: "QuickRunEverywhere.UsePreviewAny",
-      name: "Quick Run Everywhere · " + T("usePreviewAny"),
+      name: "KKR eff. button · " + T("usePreviewAny"),
       type: "boolean",
       defaultValue: DEFAULT_CONFIG.usePreviewAny,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.UsePreviewAny", v),
     },
     {
       id: "QuickRunEverywhere.HighlightTarget",
-      name: "Quick Run Everywhere · " + T("highlight"),
+      name: "KKR eff. button · " + T("highlight"),
       type: "boolean",
       defaultValue: DEFAULT_CONFIG.highlight,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.HighlightTarget", v),
     },
     {
       id: "QuickRunEverywhere.ShowNodeId",
-      name: "Quick Run Everywhere · " + T("showId"),
+      name: "KKR eff. button · " + T("showId"),
       type: "boolean",
       defaultValue: DEFAULT_CONFIG.showId,
       onChange: (v) => applyNativeSetting("QuickRunEverywhere.ShowNodeId", v),
@@ -3186,13 +3607,13 @@ const extension = {
   commands: [
     {
       id: "QuickRunEverywhere.RunToTarget",
-      label: "Quick Run Everywhere: " + T("menuRun"),
+      label: "KKR eff. button: " + T("menuRun"),
       icon: "pi pi-bolt",
       function: () => runToTarget(),
     },
     {
       id: "QuickRunEverywhere.BindSelected",
-      label: "Quick Run Everywhere: " + T("menuBindSelected"),
+      label: "KKR eff. button: " + T("menuBindSelected"),
       icon: "pi pi-thumbtack",
       function: () => {
         const selected = getSelectedNodesArray();
@@ -3203,25 +3624,25 @@ const extension = {
     },
     {
       id: "QuickRunEverywhere.NextTarget",
-      label: "Quick Run Everywhere: " + T("menuNextTarget"),
+      label: "KKR eff. button: " + T("menuNextTarget"),
       icon: "pi pi-arrow-right-arrow-left",
       function: () => switchPin(1),
     },
     {
       id: "QuickRunEverywhere.MoveToTarget",
-      label: "Quick Run Everywhere: " + T("moveToHint"),
+      label: "KKR eff. button: " + T("moveToHint"),
       icon: "pi pi-crosshairs",
       function: () => focusTargets(),
     },
     {
       id: "QuickRunEverywhere.Unbind",
-      label: "Quick Run Everywhere: " + T("menuUnpin"),
+      label: "KKR eff. button: " + T("menuUnpin"),
       icon: "pi pi-times-circle",
       function: () => clearPins(),
     },
     {
       id: "QuickRunEverywhere.ToggleBall",
-      label: "Quick Run Everywhere: " + T("menuShow") + " / " + T("menuHide"),
+      label: "KKR eff. button: " + T("menuShow") + " / " + T("menuHide"),
       icon: "pi pi-eye",
       function: () => setBallVisible(ballState.hidden),
     },
@@ -3234,6 +3655,7 @@ const extension = {
     ensureBall();
     installCanvasHooks();
     bindApiEvents();
+    window.addEventListener("keydown", onGlobalHotkey, true);
     syncFromNativeSettings();
     await loadOutputNodeTypes().catch(() => {});
     syncTarget();
@@ -3254,7 +3676,7 @@ const extension = {
     }, 400);
 
     console.log(
-      `%c[Quick Run Everywhere] v${VERSION} 已加载%c  选中节点后点击橙色悬浮球即可运行到该节点；` +
+      `%c[KKR eff. button] v${VERSION} 已加载%c  选中节点后点击橙色悬浮球即可运行到该节点；` +
         `控制台可使用 qre.run() / qre.bind(id) / qre.list()`,
       "color:#ff7a18;font-weight:700",
       "color:#888"
