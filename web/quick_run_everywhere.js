@@ -1719,7 +1719,8 @@ function injectStyle() {
 }
 
 /* 一体形状：一条 path 负责填充与描边，左侧矩形从形状的上下顶点往左延伸 */
-.qre-shape{ position:absolute; overflow:visible; }
+.qre-shape-host{ position:absolute; }
+.qre-shape{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
 .qre-shape .qre-shape-fill{ stroke:none; }
 .qre-shape .qre-shape-stroke{ fill:none; stroke:rgba(255,255,255,.32); stroke-width:1.6; transition:stroke .18s ease; }
 .qre-shape .qre-shape-divider{ stroke:rgba(255,255,255,.5); stroke-width:1.5; }

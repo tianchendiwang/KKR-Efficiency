@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6
+
+- Fixed main-button circle/label misalignment: the SVG shape host is now absolutely positioned so the 6px viewBox padding is actually applied and the circle is centered on the label container.
+
 ## 1.1.5
 
 - Fixed KKR eff. button main-button label centering in the normal (non-wheel) state:
