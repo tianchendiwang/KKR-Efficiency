@@ -1680,7 +1680,7 @@ function injectStyle() {
   opacity:1; pointer-events:auto; transform:translate(0,0) scale(1);
 }
 .qre-ball.qre-wheel-open.qre-wheel-has-active .qre-wheel-item:not(.qre-wheel-active){
-  transform:translate(0,0) scale(.84);
+  transform:translate(0,0) scale(.78);
 }
 .qre-ball.qre-wheel-open .qre-wheel-item.qre-wheel-active{
   transform:translate(0,0) scale(1.22); border-color:#d8a376;
@@ -2019,7 +2019,11 @@ function closeWheel() {
 
 function setActiveWheelItem(id) {
   wheelActiveId = id;
-  for (const item of wheelItems) item.el.classList.toggle("qre-wheel-active", item.id === id);
+  for (const item of wheelItems) {
+    item.el.classList.toggle("qre-wheel-active", item.id === id);
+    // 错峰延迟只用于展开；悬停切换时立即缩放
+    item.el.style.transitionDelay = "0ms";
+  }
   ballEl?.classList.toggle("qre-wheel-has-active", Boolean(id));
 }
 
@@ -2089,6 +2093,12 @@ function ensureBall() {
   // 主按钮（运行）；移动按钮已移入轮盘
   zoneRunEl = el("div", "qre-zone qre-zone-run");
   zoneRunEl.addEventListener("pointerdown", onBallPointerDown);
+  zoneRunEl.addEventListener("mouseenter", () => {
+    if (wheelOpen) {
+      setActiveWheelItem(null);
+      hideWheelTip();
+    }
+  });
 
   ballIconEl = el("span", "qre-ico");
   ballIconEl.innerHTML = BOLT_SVG;

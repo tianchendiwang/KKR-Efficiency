@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3
+
+- Fixed KKR eff. button wheel hover bug: moving the pointer from a wheel item back to the main button now clears the active state and restores the main shape and label size.
+- Hovering a wheel item now immediately shrinks the other wheel items (removed stagger delay during hover switching; stronger shrink scale).
+
 ## 1.1.2
 
 - Added a circular red-X Stop button to the KKR eff. button wheel.
