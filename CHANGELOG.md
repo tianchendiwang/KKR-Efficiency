@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4
+
+- KKR eff. button wheel: main button no longer shrinks; it shifts slightly away from the hovered wheel item.
+- Wheel item sizes now grade by distance from the hovered item: hovered item 1.22×, adjacent items stay 1×, further items shrink smoothly to 0.78× at the farthest item (reversed automatically when hovering Cancel).
+
 ## 1.1.3
 
 - Fixed KKR eff. button wheel hover bug: moving the pointer from a wheel item back to the main button now clears the active state and restores the main shape and label size.

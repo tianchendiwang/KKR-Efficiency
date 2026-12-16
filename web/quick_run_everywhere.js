@@ -1622,6 +1622,8 @@ const WHEEL_SPEC = [
   },
 ];
 
+const WHEEL_ANGLES = [0, -48, -96, -144, -192, -240];
+
 function injectStyle() {
   if (document.getElementById("qre-style")) return;
   const style = el("style");
@@ -1677,13 +1679,10 @@ function injectStyle() {
              border-color .18s ease, box-shadow .18s ease;
 }
 .qre-ball.qre-wheel-open .qre-wheel-item{
-  opacity:1; pointer-events:auto; transform:translate(0,0) scale(1);
-}
-.qre-ball.qre-wheel-open.qre-wheel-has-active .qre-wheel-item:not(.qre-wheel-active){
-  transform:translate(0,0) scale(.78);
+  opacity:1; pointer-events:auto; transform:translate(0,0) scale(var(--qre-item-scale,1));
 }
 .qre-ball.qre-wheel-open .qre-wheel-item.qre-wheel-active{
-  transform:translate(0,0) scale(1.22); border-color:#d8a376;
+  border-color:#d8a376;
   box-shadow:0 0 0 1px rgba(216,163,118,.35), 0 6px 18px rgba(0,0,0,.4);
 }
 .qre-wheel-item .qre-wheel-ico{ font-size:1.15em; line-height:1; }
@@ -1714,9 +1713,10 @@ function injectStyle() {
   transition:opacity .15s ease, transform .15s ease;
 }
 .qre-wheel-tip.show{ opacity:1; transform:translateY(0); }
-.qre-shape-host, .qre-zone-run{ transform-origin:50% 50%; transition:transform .18s ease; }
-.qre-ball.qre-wheel-open.qre-wheel-has-active .qre-shape-host,
-.qre-ball.qre-wheel-open.qre-wheel-has-active .qre-zone-run{ transform:scale(.82); }
+.qre-shape-host, .qre-zone-run{
+  transform-origin:50% 50%; transition:transform .18s ease;
+  transform:translate(var(--qre-main-dx,0px), var(--qre-main-dy,0px));
+}
 
 /* 一体形状：一条 path 负责填充与描边，左侧矩形从形状的上下顶点往左延伸 */
 .qre-shape{ position:absolute; overflow:visible; }
@@ -1975,7 +1975,7 @@ function layoutWheel() {
   wheelStageEl.style.left = `${size / 2 - stageSize / 2}px`;
   wheelStageEl.style.top = `${size / 2 - stageSize / 2}px`;
 
-  const angles = [0, -48, -96, -144, -192, -240];
+  const angles = WHEEL_ANGLES;
   const cx = stageSize / 2;
   const cy = stageSize / 2;
   wheelItems.forEach((item, i) => {
@@ -2000,7 +2000,12 @@ function openWheel() {
   wheelActiveId = null;
   ballEl.classList.add("qre-wheel-open");
   ballEl.classList.remove("qre-wheel-has-active");
-  for (const item of wheelItems) item.el.classList.remove("qre-wheel-active");
+  ballEl.style.setProperty("--qre-main-dx", "0px");
+  ballEl.style.setProperty("--qre-main-dy", "0px");
+  for (const item of wheelItems) {
+    item.el.classList.remove("qre-wheel-active");
+    item.el.style.setProperty("--qre-item-scale", "1");
+  }
   layoutWheel();
   hideTip();
   hideWheelTip();
@@ -2013,18 +2018,47 @@ function closeWheel() {
   wheelOpen = false;
   wheelActiveId = null;
   ballEl?.classList.remove("qre-wheel-open", "qre-wheel-has-active");
-  for (const item of wheelItems) item.el.classList.remove("qre-wheel-active");
+  ballEl?.style.setProperty("--qre-main-dx", "0px");
+  ballEl?.style.setProperty("--qre-main-dy", "0px");
+  for (const item of wheelItems) {
+    item.el.classList.remove("qre-wheel-active");
+    item.el.style.setProperty("--qre-item-scale", "1");
+  }
   hideWheelTip();
 }
 
 function setActiveWheelItem(id) {
   wheelActiveId = id;
-  for (const item of wheelItems) {
-    item.el.classList.toggle("qre-wheel-active", item.id === id);
+  const activeIndex = id ? wheelItems.findIndex((item) => item.id === id) : -1;
+  const maxDist =
+    activeIndex >= 0
+      ? Math.max(1, ...wheelItems.map((_, i) => Math.abs(i - activeIndex)))
+      : 1;
+  for (let i = 0; i < wheelItems.length; i += 1) {
+    const item = wheelItems[i];
+    const active = item.id === id;
+    item.el.classList.toggle("qre-wheel-active", active);
     // 错峰延迟只用于展开；悬停切换时立即缩放
     item.el.style.transitionDelay = "0ms";
+    let scale = 1;
+    if (activeIndex >= 0) {
+      const d = Math.abs(i - activeIndex);
+      if (d === 0) scale = 1.22;
+      else if (d === 1) scale = 1;
+      else scale = 1 - ((d - 1) / Math.max(1, maxDist - 1)) * (1 - 0.78);
+    }
+    item.el.style.setProperty("--qre-item-scale", scale.toFixed(3));
   }
   ballEl?.classList.toggle("qre-wheel-has-active", Boolean(id));
+  if (activeIndex >= 0) {
+    const rad = (WHEEL_ANGLES[activeIndex % WHEEL_ANGLES.length] * Math.PI) / 180;
+    const offset = Math.max(4, Math.round(config.ballSize * 0.08));
+    ballEl?.style.setProperty("--qre-main-dx", `${(-Math.cos(rad) * offset).toFixed(2)}px`);
+    ballEl?.style.setProperty("--qre-main-dy", `${(-Math.sin(rad) * offset).toFixed(2)}px`);
+  } else {
+    ballEl?.style.setProperty("--qre-main-dx", "0px");
+    ballEl?.style.setProperty("--qre-main-dy", "0px");
+  }
 }
 
 function scheduleCloseWheel() {
