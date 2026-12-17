@@ -3259,7 +3259,7 @@
       }
     }
   },
-  "MyStringJoin": {
+  "KKRStringJoin": {
     "display_name": "KKR String Join",
     "inputs": {
       "separator": {
@@ -3311,7 +3311,7 @@
       }
     }
   },
-  "MyStringReplace": {
+  "KKRStringReplace": {
     "display_name": "KKR String Replace",
     "inputs": {
       "text": {
@@ -3396,132 +3396,8 @@
       }
     }
   },
-  "POSPromptComposer": {
+  "KKRPromptComposer": {
     "display_name": "KKR Structured Prompt",
-    "inputs": {
-      "view_mode": {
-        "name": "View Mode"
-      },
-      "view_preset": {
-        "name": "View Preset"
-      },
-      "view_strength": {
-        "name": "View Strength"
-      },
-      "separator": {
-        "name": "Separator"
-      },
-      "separator_custom": {
-        "name": "Custom Separator"
-      },
-      "seed": {
-        "name": "Seed"
-      },
-      "fix_punctuation": {
-        "name": "Fix Punctuation"
-      },
-      "slot_states": {
-        "name": "Slot States"
-      },
-      "wildcard_config": {
-        "name": "Wildcard Config"
-      },
-      "slot_order": {
-        "name": "Slot Order"
-      },
-      "quality": {
-        "name": "Quality"
-      },
-      "style": {
-        "name": "Style"
-      },
-      "material": {
-        "name": "Material"
-      },
-      "char_name": {
-        "name": "Character Name"
-      },
-      "body": {
-        "name": "Body"
-      },
-      "clothing": {
-        "name": "Clothing"
-      },
-      "clothing2": {
-        "name": "Clothing 2"
-      },
-      "pose": {
-        "name": "Pose"
-      },
-      "camera": {
-        "name": "Camera"
-      },
-      "camera2": {
-        "name": "Camera 2"
-      },
-      "scene": {
-        "name": "Scene"
-      },
-      "man": {
-        "name": "Man"
-      },
-      "nsfw": {
-        "name": "NSFW"
-      },
-      "cum": {
-        "name": "Cum"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "Text"
-      },
-      "1": {
-        "name": "Quality"
-      },
-      "2": {
-        "name": "Style"
-      },
-      "3": {
-        "name": "Material"
-      },
-      "4": {
-        "name": "Character Name"
-      },
-      "5": {
-        "name": "Body"
-      },
-      "6": {
-        "name": "Clothing"
-      },
-      "7": {
-        "name": "Clothing 2"
-      },
-      "8": {
-        "name": "Pose"
-      },
-      "9": {
-        "name": "Camera"
-      },
-      "10": {
-        "name": "Camera 2"
-      },
-      "11": {
-        "name": "Scene"
-      },
-      "12": {
-        "name": "Man"
-      },
-      "13": {
-        "name": "NSFW"
-      },
-      "14": {
-        "name": "Cum"
-      }
-    }
-  },
-  "POSPromptComposerV2": {
-    "display_name": "KKR Structured Prompt V2",
     "inputs": {
       "camera_mode": {
         "name": "Camera Mode"

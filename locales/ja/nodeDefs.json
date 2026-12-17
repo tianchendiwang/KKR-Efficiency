@@ -3167,7 +3167,7 @@
       }
     }
   },
-  "MyStringJoin": {
+  "KKRStringJoin": {
     "display_name": "KKR String Join",
     "inputs": {
       "separator": {
@@ -3219,7 +3219,7 @@
       }
     }
   },
-  "MyStringReplace": {
+  "KKRStringReplace": {
     "display_name": "KKR String Replace",
     "inputs": {
       "text": {
@@ -3304,132 +3304,8 @@
       }
     }
   },
-  "POSPromptComposer": {
+  "KKRPromptComposer": {
     "display_name": "KKR Structured Prompt",
-    "inputs": {
-      "view_mode": {
-        "name": "ビューモード"
-      },
-      "view_preset": {
-        "name": "ビュープリセット"
-      },
-      "view_strength": {
-        "name": "ビュー強度"
-      },
-      "separator": {
-        "name": "区切り文字"
-      },
-      "separator_custom": {
-        "name": "カスタム区切り文字"
-      },
-      "seed": {
-        "name": "シード"
-      },
-      "fix_punctuation": {
-        "name": "句読点を修正"
-      },
-      "slot_states": {
-        "name": "スロット状態"
-      },
-      "wildcard_config": {
-        "name": "ワイルドカード設定"
-      },
-      "slot_order": {
-        "name": "スロット順"
-      },
-      "quality": {
-        "name": "品質"
-      },
-      "style": {
-        "name": "スタイル"
-      },
-      "material": {
-        "name": "素材"
-      },
-      "char_name": {
-        "name": "キャラクター名"
-      },
-      "body": {
-        "name": "身体"
-      },
-      "clothing": {
-        "name": "服装"
-      },
-      "clothing2": {
-        "name": "服装 2"
-      },
-      "pose": {
-        "name": "ポーズ"
-      },
-      "camera": {
-        "name": "カメラ"
-      },
-      "camera2": {
-        "name": "カメラ 2"
-      },
-      "scene": {
-        "name": "シーン"
-      },
-      "man": {
-        "name": "男性"
-      },
-      "nsfw": {
-        "name": "NSFW"
-      },
-      "cum": {
-        "name": "射精"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "テキスト"
-      },
-      "1": {
-        "name": "品質"
-      },
-      "2": {
-        "name": "スタイル"
-      },
-      "3": {
-        "name": "素材"
-      },
-      "4": {
-        "name": "キャラクター名"
-      },
-      "5": {
-        "name": "身体"
-      },
-      "6": {
-        "name": "服装"
-      },
-      "7": {
-        "name": "服装 2"
-      },
-      "8": {
-        "name": "ポーズ"
-      },
-      "9": {
-        "name": "カメラ"
-      },
-      "10": {
-        "name": "カメラ 2"
-      },
-      "11": {
-        "name": "シーン"
-      },
-      "12": {
-        "name": "男性"
-      },
-      "13": {
-        "name": "NSFW"
-      },
-      "14": {
-        "name": "射精"
-      }
-    }
-  },
-  "POSPromptComposerV2": {
-    "display_name": "KKR Structured Prompt V2",
     "inputs": {
       "camera_mode": {
         "name": "カメラモード"

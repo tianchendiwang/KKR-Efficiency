@@ -1,7 +1,7 @@
-// POS Prompt Composer / POS-PromptV2 - 前端扩展（ComfyUI 2.0 兼容）
+// POS 结构化提示词 - 前端扩展（ComfyUI 2.0 兼容）
 const { app } = window.comfyAPI.app;
 
-const NODE_TYPES = new Set(["POSPromptComposer", "POSPromptComposerV2"]);
+const NODE_TYPES = new Set(["KKRPromptComposer"]);
 
 const SLOTS = [
   ["quality", "质量"],
@@ -82,8 +82,6 @@ function ensureStyle() {
     .pp-select{width:100%;background:#262626;color:#eee;border:1px solid #444;border-radius:3px;font-size:10px;padding:1px 2px}
     .pp-num{width:100%;background:#262626;color:#eee;border:1px solid #444;border-radius:3px;font-size:10px;padding:1px 2px;box-sizing:border-box}
     .pp-num:disabled,.pp-select:disabled{color:#777}
-    .pp-preview-title{color:#9a9a9a;font-size:10px}
-    .pp-preview{margin:0;max-height:110px;overflow:auto;background:#141414;border:1px solid #333;border-radius:3px;padding:4px 6px;color:#cfe3cf;font:10px/1.5 monospace;white-space:pre-wrap;word-break:break-all;user-select:text}
     .pp-foot{color:#8a8a8a;font-size:10px}
   `;
   document.head.appendChild(style);
@@ -185,7 +183,6 @@ app.registerExtension({
   name: "pos.prompt.composer",
   beforeRegisterNodeDef(nodeType, nodeData) {
     if (!NODE_TYPES.has(nodeData.name)) return;
-    const isV2 = nodeData.name === "POSPromptComposerV2";
 
     const originalOnCreated = nodeType.prototype.onNodeCreated;
     nodeType.prototype.onNodeCreated = function () {
@@ -194,16 +191,16 @@ app.registerExtension({
       const node = this;
       ensureStyle();
 
-      // ---------- 版本相关控件 ----------
+      // ---------- 镜头控件 ----------
       // 镜头键 -> { mode 控件, preset 载体, strength 控件, 端口名 }
-      const camKeys = isV2 ? ["camera", "camera2"] : ["camera"];
+      const camKeys = ["camera", "camera2"];
       const modeWidgets = {};
       const presetWidgets = {};
       const strengthWidgets = {};
       for (const k of camKeys) {
-        modeWidgets[k] = findWidget(node, isV2 ? `${k}_mode` : "view_mode");
-        presetWidgets[k] = findWidget(node, isV2 ? `${k}_preset` : "view_preset");
-        strengthWidgets[k] = findWidget(node, isV2 ? `${k}_strength` : "view_strength");
+        modeWidgets[k] = findWidget(node, `${k}_mode`);
+        presetWidgets[k] = findWidget(node, `${k}_preset`);
+        strengthWidgets[k] = findWidget(node, `${k}_strength`);
       }
 
       const statesWidget = findWidget(node, "slot_states");
@@ -396,20 +393,12 @@ app.registerExtension({
         };
       }
 
-      // ---------- 输出预览 ----------
-      const previewTitle = document.createElement("div");
-      previewTitle.className = "pp-preview-title";
-      previewTitle.textContent = "输出预览";
-      const preview = document.createElement("pre");
-      preview.className = "pp-preview";
-      preview.textContent = "（执行后显示拼接结果）";
-
       const foot = document.createElement("div");
       foot.className = "pp-foot";
       foot.textContent =
         "通配符目录: models/wildcards（另支持本节点 wildcards/ 目录）· 固定=序号行 · 随机=每次随机 · 递增/递减=按执行次数+seed 取行";
 
-      wrap.append(head, viewSection, table, previewTitle, preview, foot);
+      wrap.append(head, viewSection, table, foot);
 
       node.addDOMWidget("pos_prompt_config", "POS Config", wrap, {
         serialize: false,
@@ -459,16 +448,7 @@ app.registerExtension({
         none.value = "—";
         none.textContent = "— 不使用 —";
         sel.appendChild(none);
-        if (!isV2) {
-          for (const p of list) {
-            const opt = document.createElement("option");
-            opt.value = p.name;
-            opt.textContent = `${p.name} · ${p.tags} · ${p.strength}`;
-            sel.appendChild(opt);
-          }
-          return;
-        }
-        // V2：按分类分组（保持文件里出现的顺序）
+        // 按分类分组（保持文件里出现的顺序）
         const catOrder = [];
         const byCat = new Map();
         for (const p of list) {
@@ -530,12 +510,6 @@ app.registerExtension({
           markDirty();
         });
       }
-
-      // ---------- 执行后回填预览 ----------
-      node.onExecuted = function (message) {
-        const text = message?.text ?? "";
-        preview.textContent = text ? String(text) : "（该次输出为空）";
-      };
 
       // ---------- 输入端口开关指示点 ----------
       node.onDrawForeground = function (ctx) {

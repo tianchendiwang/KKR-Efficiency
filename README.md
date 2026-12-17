@@ -21,8 +21,8 @@ git clone https://github.com/tianchendiwang/KKR-Efficiency.git
 | `conditioning/` | 条件重平衡 v1 / ABC、KKR 采样器 Adv. ABC |
 | `color/` | 色彩超级调用器、色彩迁移调度器 |
 | `resolution/` | 超级分辨率选择器（宽高比 + 百万像素） |
-| `posprompt/` | 结构化提示词 v1 / V2（支持「空格」分隔符） |
-| `string/` | 字符串连接、字符串替换（保留空格，支持标点边界回退） |
+| `posprompt/` | 结构化提示词（14 分区 / 双镜头 / 通配符；支持「空格」分隔符） |
+| `string/` | 字符串连接、字符串替换（分隔符支持无/空格/换行；非空白文本保留首尾空格） |
 | `wildcard/` | 通配符解析 / 下拉选择（节点内实时预览） |
 | `clothing/` | 服装标签选择（8 个部件）+ 动态颜色替换 |
 | `character/` | 角色选择（成熟 / 少女 / 萝莉 / 男性 / 非人类） |
@@ -35,8 +35,10 @@ git clone https://github.com/tianchendiwang/KKR-Efficiency.git
 
 ## 节点 ID
 
-- 通用节点保留稳定 type id（如 `SuperResolutionSelector`、`MyStringJoin`、
-  `ColorSuperCaller`），方便旧工作流继续使用。
+- 通用节点保留稳定 type id（如 `SuperResolutionSelector`、`ColorSuperCaller`）。
+- 文本节点 type id 为 `KKRStringJoin` / `KKRStringReplace`；旧 `MyStringJoin` /
+  `MyStringReplace` 工作流已通过迁移脚本同步更新。
+- 结构化提示词的 type id 为 `KKRPromptComposer`，显示名为 `KKR 结构化提示词`。
 - Efficiency 移植版统一使用 `KKR efficiency ...` 前缀。
 - Set / Get 为 `KKRSetNode` / `KKRGetNode`；图片输出为 `KKRSaveImagePlus`。
 

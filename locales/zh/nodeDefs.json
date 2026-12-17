@@ -3301,13 +3301,13 @@
       }
     }
   },
-  "MyStringJoin": {
+  "KKRStringJoin": {
     "display_name": "KKR 字符串连接",
-    "description": "把多段字符串按选定的分隔符合并输出。输入数量随连接自动增加（2～12 个），空白段会被跳过。",
+    "description": "把多段字符串按选定的分隔符合并输出。输入数量随连接自动增加（2～12 个），空白段会被跳过，非空白文本首尾空格原样保留。",
     "inputs": {
       "separator": {
         "name": "分隔符",
-        "tooltip": "段与段之间用什么分隔。选「自定义」时使用下面的自定义分隔符。"
+        "tooltip": "段与段之间用什么分隔。选「无」直接首尾相接；选「自定义」时使用下面的自定义分隔符。"
       },
       "separator_custom": {
         "name": "自定义分隔符",
@@ -3357,7 +3357,7 @@
       }
     }
   },
-  "MyStringReplace": {
+  "KKRStringReplace": {
     "display_name": "KKR 字符串替换",
     "description": "按「查找 / 替换」成对输入依次替换文本。输入随连接按组自动增加（1～12 组），查找为空的组会被跳过。",
     "inputs": {
@@ -3469,132 +3469,8 @@
       }
     }
   },
-  "POSPromptComposer": {
+  "KKRPromptComposer": {
     "display_name": "KKR 结构化提示词",
-    "inputs": {
-      "view_mode": {
-        "name": "视角模式"
-      },
-      "view_preset": {
-        "name": "视角预设"
-      },
-      "view_strength": {
-        "name": "视角强度"
-      },
-      "separator": {
-        "name": "分隔符"
-      },
-      "separator_custom": {
-        "name": "自定义分隔符"
-      },
-      "seed": {
-        "name": "种子"
-      },
-      "fix_punctuation": {
-        "name": "修正标点"
-      },
-      "slot_states": {
-        "name": "槽位状态"
-      },
-      "wildcard_config": {
-        "name": "通配符配置"
-      },
-      "slot_order": {
-        "name": "槽位顺序"
-      },
-      "quality": {
-        "name": "质量"
-      },
-      "style": {
-        "name": "风格"
-      },
-      "material": {
-        "name": "材质"
-      },
-      "char_name": {
-        "name": "角色名"
-      },
-      "body": {
-        "name": "身体"
-      },
-      "clothing": {
-        "name": "服装"
-      },
-      "clothing2": {
-        "name": "服装 2"
-      },
-      "pose": {
-        "name": "姿势"
-      },
-      "camera": {
-        "name": "镜头"
-      },
-      "camera2": {
-        "name": "镜头 2"
-      },
-      "scene": {
-        "name": "场景"
-      },
-      "man": {
-        "name": "男性"
-      },
-      "nsfw": {
-        "name": "NSFW"
-      },
-      "cum": {
-        "name": "射精"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "文本"
-      },
-      "1": {
-        "name": "质量"
-      },
-      "2": {
-        "name": "风格"
-      },
-      "3": {
-        "name": "材质"
-      },
-      "4": {
-        "name": "角色名"
-      },
-      "5": {
-        "name": "身体"
-      },
-      "6": {
-        "name": "服装"
-      },
-      "7": {
-        "name": "服装 2"
-      },
-      "8": {
-        "name": "姿势"
-      },
-      "9": {
-        "name": "镜头"
-      },
-      "10": {
-        "name": "镜头 2"
-      },
-      "11": {
-        "name": "场景"
-      },
-      "12": {
-        "name": "男性"
-      },
-      "13": {
-        "name": "NSFW"
-      },
-      "14": {
-        "name": "射精"
-      }
-    }
-  },
-  "POSPromptComposerV2": {
-    "display_name": "KKR 结构化提示词 V2",
     "inputs": {
       "camera_mode": {
         "name": "镜头模式"

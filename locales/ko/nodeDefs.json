@@ -3167,7 +3167,7 @@
       }
     }
   },
-  "MyStringJoin": {
+  "KKRStringJoin": {
     "display_name": "KKR String Join",
     "inputs": {
       "separator": {
@@ -3219,7 +3219,7 @@
       }
     }
   },
-  "MyStringReplace": {
+  "KKRStringReplace": {
     "display_name": "KKR String Replace",
     "inputs": {
       "text": {
@@ -3304,132 +3304,8 @@
       }
     }
   },
-  "POSPromptComposer": {
+  "KKRPromptComposer": {
     "display_name": "KKR Structured Prompt",
-    "inputs": {
-      "view_mode": {
-        "name": "뷰 모드"
-      },
-      "view_preset": {
-        "name": "뷰 프리셋"
-      },
-      "view_strength": {
-        "name": "뷰 강도"
-      },
-      "separator": {
-        "name": "구분자"
-      },
-      "separator_custom": {
-        "name": "사용자 지정 구분자"
-      },
-      "seed": {
-        "name": "시드"
-      },
-      "fix_punctuation": {
-        "name": "문장부호 수정"
-      },
-      "slot_states": {
-        "name": "슬롯 상태"
-      },
-      "wildcard_config": {
-        "name": "와일드카드 설정"
-      },
-      "slot_order": {
-        "name": "슬롯 순서"
-      },
-      "quality": {
-        "name": "품질"
-      },
-      "style": {
-        "name": "스타일"
-      },
-      "material": {
-        "name": "재질"
-      },
-      "char_name": {
-        "name": "캐릭터 이름"
-      },
-      "body": {
-        "name": "신체"
-      },
-      "clothing": {
-        "name": "의상"
-      },
-      "clothing2": {
-        "name": "의상 2"
-      },
-      "pose": {
-        "name": "포즈"
-      },
-      "camera": {
-        "name": "카메라"
-      },
-      "camera2": {
-        "name": "카메라 2"
-      },
-      "scene": {
-        "name": "장면"
-      },
-      "man": {
-        "name": "남성"
-      },
-      "nsfw": {
-        "name": "NSFW"
-      },
-      "cum": {
-        "name": "사정"
-      }
-    },
-    "outputs": {
-      "0": {
-        "name": "텍스트"
-      },
-      "1": {
-        "name": "품질"
-      },
-      "2": {
-        "name": "스타일"
-      },
-      "3": {
-        "name": "재질"
-      },
-      "4": {
-        "name": "캐릭터 이름"
-      },
-      "5": {
-        "name": "신체"
-      },
-      "6": {
-        "name": "의상"
-      },
-      "7": {
-        "name": "의상 2"
-      },
-      "8": {
-        "name": "포즈"
-      },
-      "9": {
-        "name": "카메라"
-      },
-      "10": {
-        "name": "카메라 2"
-      },
-      "11": {
-        "name": "장면"
-      },
-      "12": {
-        "name": "남성"
-      },
-      "13": {
-        "name": "NSFW"
-      },
-      "14": {
-        "name": "사정"
-      }
-    }
-  },
-  "POSPromptComposerV2": {
-    "display_name": "KKR Structured Prompt V2",
     "inputs": {
       "camera_mode": {
         "name": "카메라 모드"

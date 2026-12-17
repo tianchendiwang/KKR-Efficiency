@@ -6,7 +6,7 @@
 
 import { app } from "../../scripts/app.js";
 
-const NODE_TYPE = "MyStringJoin";
+const NODE_TYPE = "KKRStringJoin";
 const SLOT_KEYS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"];
 const MIN_SLOTS = 2;
 const MAX_SLOTS = SLOT_KEYS.length;
@@ -115,7 +115,7 @@ function setup(node) {
 }
 
 app.registerExtension({
-  name: "my.string.join",
+  name: "kkr.string.join",
   async beforeRegisterNodeDef(nodeType, nodeData) {
     if (nodeData.name !== NODE_TYPE) return;
 

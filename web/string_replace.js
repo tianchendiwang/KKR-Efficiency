@@ -6,7 +6,7 @@
 
 import { app } from "../../scripts/app.js";
 
-const NODE_TYPE = "MyStringReplace";
+const NODE_TYPE = "KKRStringReplace";
 const MAX_GROUPS = 12;
 const MIN_GROUPS = 1;
 const GROUP_PATTERN = /^(find|replace)(\d+)$/;
@@ -61,7 +61,7 @@ function reflow(node, prune) {
 }
 
 app.registerExtension({
-  name: "my.string.replace",
+  name: "kkr.string.replace",
   async beforeRegisterNodeDef(nodeType, nodeData) {
     if (nodeData.name !== NODE_TYPE) return;
 

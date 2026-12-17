@@ -5,7 +5,7 @@
 - find 为空/未连接 = 跳过该组；replace 未连接 = 替换为空（相当于删除）。
 """
 
-NODE_TYPE = "MyStringReplace"
+NODE_TYPE = "KKRStringReplace"
 MAX_GROUPS = 12
 
 

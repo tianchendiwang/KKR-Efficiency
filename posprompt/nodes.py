@@ -7,7 +7,7 @@ import threading
 import folder_paths
 
 
-NODE_NAME = "POSPromptComposer"
+NODE_NAME = "KKRPromptComposer"
 DISPLAY_NAME = "KKR 结构化提示词"
 CATEGORY = "KKR efficiency/提示词"
 
@@ -286,133 +286,7 @@ def _safe_json(value, fallback):
 
 
 # ---------------------------------------------------------------------------
-# 节点
-# ---------------------------------------------------------------------------
-class POSPromptComposer:
-    @classmethod
-    def INPUT_TYPES(cls):
-        optional = {key: ("STRING", {"forceInput": True}) for key, _ in SLOTS}
-        return {
-            "required": {
-                "view_mode": (["外部输入", "内置预设"], {"default": "外部输入"}),
-                # 由前端 JS 维护的隐藏 STRING（底部面板里的预设下拉）
-                "view_preset": ("STRING", {"default": "—"}),
-                "view_strength": ("FLOAT", {"default": 1.0, "min": 0.5, "max": 2.0, "step": 0.05}),
-                "separator": (["逗号", "换行", "自定义"], {"default": "逗号"}),
-                "separator_custom": ("STRING", {"default": ", "}),
-                "seed": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFFFFFFFFFF}),
-                "fix_punctuation": ("BOOLEAN", {"default": True}),
-                # 隐藏 widget（前端 JS 维护）
-                "slot_states": ("STRING", {"default": "{}"}),
-                "wildcard_config": ("STRING", {"default": "{}"}),
-                "slot_order": ("STRING", {"default": "[]"}),
-            },
-            "optional": optional,
-            "hidden": {"unique_id": "UNIQUE_ID"},
-        }
-
-    RETURN_TYPES = ("STRING",) * (1 + len(SLOTS))
-    RETURN_NAMES = ("text",) + tuple(k for k, _ in SLOTS)
-    FUNCTION = "compose"
-    CATEGORY = CATEGORY
-
-    def compose(
-        self,
-        view_mode="外部输入",
-        view_preset="—",
-        view_strength=1.0,
-        separator="逗号",
-        separator_custom=", ",
-        seed=0,
-        fix_punctuation=True,
-        slot_states="{}",
-        wildcard_config="{}",
-        slot_order="[]",
-        unique_id="",
-        **kwargs,
-    ):
-        refresh_view_presets()
-        states = _safe_json(slot_states, {})
-        wc = _safe_json(wildcard_config, {})
-        order = _safe_json(slot_order, None)
-        if isinstance(order, list):
-            order = [k for k in order if k in SLOT_KEYS]
-            for k in SLOT_KEYS:
-                if k not in order:
-                    order.append(k)
-        else:
-            order = list(SLOT_KEYS)
-
-        try:
-            seed = int(seed)
-        except (TypeError, ValueError):
-            seed = 0
-        try:
-            view_strength = float(view_strength)
-        except (TypeError, ValueError):
-            view_strength = 1.0
-
-        if separator == "换行":
-            sep = "\n"
-        elif separator == "自定义":
-            sep = separator_custom if isinstance(separator_custom, str) and separator_custom else ", "
-        else:
-            sep = ", "
-
-        results = {k: "" for k in SLOT_KEYS}
-        parts = []
-        for key in order:
-            if not states.get(key, True):
-                continue
-
-            text = kwargs.get(key)
-            if text is None:
-                text = ""
-            if not isinstance(text, str):
-                text = str(text)
-
-            # 视角：内置预设 + 强度
-            if key == "camera" and view_mode == "内置预设" and view_preset not in ("", "—"):
-                preset = _find_preset(view_preset)
-                if preset is not None:
-                    tags = preset["tags"]
-                    if abs(view_strength - 1.0) > 1e-6:
-                        text = "({}:{})".format(tags, ("%g" % view_strength))
-                    else:
-                        text = tags
-
-            # 槽位通配符
-            cfg = wc.get(key) or {}
-            wfile = str(cfg.get("file") or "").strip()
-            wmode = str(cfg.get("mode") or "random").strip()
-            try:
-                windex = int(cfg.get("index") or 0)
-            except (TypeError, ValueError):
-                windex = 0
-
-            if wfile:
-                lines = _load_lines(wfile)
-                if lines is not None:
-                    resolved = _pick_line(lines, wmode, windex, seed, unique_id, key)
-                    if resolved:
-                        text = (text + ", " + resolved) if text.strip() else resolved
-
-            # 内联 __通配符__
-            if text.strip():
-                text = _resolve_tokens(text, wmode, windex, seed, unique_id, key)
-
-            if text and text.strip():
-                clean = _sanitize(text) if fix_punctuation else text.strip()
-                results[key] = clean
-                parts.append(clean)
-
-        joined = sep.join(parts)
-        joined = _sanitize(joined) if fix_punctuation else joined.strip()
-        return (joined,) + tuple(results[k] for k in SLOT_KEYS)
-
-
-# ---------------------------------------------------------------------------
-# POS-PromptV2：镜头/镜头2 可各自选择内置预设与强度
+# POS 结构化提示词：镜头/镜头2 可各自选择内置预设与强度
 # ---------------------------------------------------------------------------
 def _builtin_preset_text(preset, strength):
     """返回内置预设应用强度后的文本；未命中返回 None。"""
@@ -431,7 +305,7 @@ def _builtin_preset_text(preset, strength):
     return tags
 
 
-class POSPromptComposerV2:
+class KKRPromptComposer:
     @classmethod
     def INPUT_TYPES(cls):
         optional = {key: ("STRING", {"forceInput": True}) for key, _ in SLOTS}
@@ -561,14 +435,8 @@ class POSPromptComposerV2:
         return (joined,) + tuple(results[k] for k in SLOT_KEYS)
 
 
-NODE_CLASS_MAPPINGS = {
-    NODE_NAME: POSPromptComposer,
-    "POSPromptComposerV2": POSPromptComposerV2,
-}
-NODE_DISPLAY_NAME_MAPPINGS = {
-    NODE_NAME: DISPLAY_NAME,
-    "POSPromptComposerV2": "KKR 结构化提示词 V2",
-}
+NODE_CLASS_MAPPINGS = {NODE_NAME: KKRPromptComposer}
+NODE_DISPLAY_NAME_MAPPINGS = {NODE_NAME: DISPLAY_NAME}
 
 __all__ = [
     "NODE_CLASS_MAPPINGS",
