@@ -11,6 +11,8 @@ const SLOT_KEYS = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"];
 const MIN_SLOTS = 2;
 const MAX_SLOTS = SLOT_KEYS.length;
 const INPUT_TYPE = 1;
+// ComfyUI frontend SlotShape.HollowCircle；可选输入端口用空心圆并参与连线吸附
+const OPTIONAL_SHAPE = 7;
 
 function findWidget(node, name) {
   return (node.widgets || []).find((widget) => widget.name === name);
@@ -18,6 +20,22 @@ function findWidget(node, name) {
 
 function slotIndex(name) {
   return SLOT_KEYS.indexOf(name);
+}
+
+function slotLabel(node, key) {
+  // 沿用后端 a/b 已本地化的前缀（如「输入 A」→「输入 」），生成 c..l 的同款标签
+  const sample = (node.inputs || []).find((input) => slotIndex(input?.name) === 0);
+  const template = sample?.localized_name || sample?.label || "输入 A";
+  const prefix = template.replace(/[A-Za-z]\s*$/, "");
+  return `${prefix}${key.toUpperCase()}`;
+}
+
+function normalizeSlotMeta(node, name) {
+  const input = (node.inputs || []).find((item) => item?.name === name);
+  if (!input) return null;
+  if (!input.localized_name) input.localized_name = slotLabel(node, name);
+  if (input.shape == null) input.shape = OPTIONAL_SHAPE;
+  return input;
 }
 
 function resize(node) {
@@ -47,8 +65,13 @@ function reflow(node, prune) {
 
   for (let i = 0; i < target; i += 1) {
     const name = SLOT_KEYS[i];
-    if (!node.inputs.some((input) => input?.name === name)) {
-      node.addInput(name, "STRING");
+    let input = normalizeSlotMeta(node, name);
+    if (!input) {
+      input = node.addInput(name, "STRING", {
+        shape: OPTIONAL_SHAPE,
+        localized_name: slotLabel(node, name),
+      });
+      normalizeSlotMeta(node, name);
     }
   }
 

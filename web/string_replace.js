@@ -11,10 +11,27 @@ const MAX_GROUPS = 12;
 const MIN_GROUPS = 1;
 const GROUP_PATTERN = /^(find|replace)(\d+)$/;
 const INPUT_TYPE = 1;
+// ComfyUI frontend SlotShape.HollowCircle；可选输入端口用空心圆并参与连线吸附
+const OPTIONAL_SHAPE = 7;
 
 function slotGroup(name) {
   const match = GROUP_PATTERN.exec(name || "");
   return match ? Number(match[2]) : 0;
+}
+
+function labelPrefix(node, kind) {
+  // 沿用后端 find1/replace1 已本地化的前缀（如「查找 1」→「查找」）
+  const sample = (node.inputs || []).find((input) => input?.name === `${kind}1`);
+  const template = sample?.localized_name || sample?.label || (kind === "find" ? "查找 1" : "替换 1");
+  return template.replace(/\s*\d+\s*$/, "");
+}
+
+function normalizeInputMeta(node, name, label) {
+  const input = (node.inputs || []).find((item) => item?.name === name);
+  if (!input) return null;
+  if (!input.localized_name) input.localized_name = label;
+  if (input.shape == null) input.shape = OPTIONAL_SHAPE;
+  return input;
 }
 
 function resize(node) {
@@ -39,13 +56,22 @@ function reflow(node, prune) {
 
   // 只要当前组被碰过，就留出下一组
   const target = Math.min(MAX_GROUPS, Math.max(MIN_GROUPS, maxUsed + 1));
+  const prefixes = {
+    find: labelPrefix(node, "find"),
+    replace: labelPrefix(node, "replace"),
+  };
 
   for (let group = 1; group <= target; group += 1) {
     for (const kind of ["find", "replace"]) {
       const name = `${kind}${group}`;
-      if (!node.inputs.some((input) => input?.name === name)) {
-        const input = node.addInput(name, "STRING");
-        if (input) input.label = (kind === "find" ? "查找 " : "替换 ") + group;
+      const label = `${prefixes[kind]} ${group}`;
+      let input = normalizeInputMeta(node, name, label);
+      if (!input) {
+        input = node.addInput(name, "STRING", {
+          shape: OPTIONAL_SHAPE,
+          localized_name: label,
+        });
+        normalizeInputMeta(node, name, label);
       }
     }
   }
