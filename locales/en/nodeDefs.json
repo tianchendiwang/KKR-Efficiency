@@ -2702,7 +2702,7 @@
     }
   },
   "KKRSaveImagePlus": {
-    "display_name": "KKR Image Output",
+    "display_name": "KKR Image Output eff.",
     "description": "Save images and preview them in the node; toggle preview-only mode, privacy, filename, timestamp, output folder, and PNG metadata.",
     "inputs": {
       "images": {
@@ -2719,7 +2719,7 @@
       },
       "output_folder": {
         "name": "output folder",
-        "tooltip": "Empty: ComfyUI/output. Relative paths resolve under ComfyUI/output; absolute paths, environment variables, and ~ are supported."
+        "tooltip": "Output folder. Defaults to ComfyUI root / Image output eff. (created only when saving); remembers the last actually-used save folder; relative paths resolve under ComfyUI/output; absolute paths and environment variables are supported."
       },
       "preview_only": {
         "name": "preview only",

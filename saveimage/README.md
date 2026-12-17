@@ -1,4 +1,4 @@
-# KKR Image Output / KKR 图片输出
+# KKR Image Output eff. / KKR 图片输出 eff.
 
 保存图像并在节点内显示 ComfyUI 标准预览。
 
@@ -9,7 +9,7 @@
 | `images` | 要处理的图像批次 |
 | `filename` | 图片名字。留空时用 5 位随机代号；填写后随机代号替换为该内容 |
 | `timestamp_mode` | 时间戳：不添加 / 仅年月日（YYYYMMDD）/ 仅日时分（DDHHMM） |
-| `output_folder` | 保存目录。留空为 `ComfyUI/output`；相对路径基于 `ComfyUI/output`；支持绝对路径、`%VAR%` / `$VAR%` 环境变量与 `~` |
+| `output_folder` | 保存目录。默认是 ComfyUI 根目录下的 `Image output eff.`（**只有运行保存时才创建目录**）；会记住上次实际保存的目录；相对路径基于 `ComfyUI/output`；支持绝对路径、`%VAR%` / `$VAR%` 环境变量与 `~` |
 | `preview_only` | 打开后只写 `ComfyUI/temp` 并在节点内预览，**不会创建或写入 `output_folder`** |
 | `save_metadata` | 打开时 PNG 写入 `prompt` 与 `workflow`；关闭时写入纯 PNG |
 | `privacy` | 显示在“显示高级输入”折叠中（显示名“隐私开关”）；打开后节点画布不显示图片，文件仍保存到 `output_folder`，并保留在资产与活动任务栏中 |
@@ -37,6 +37,13 @@ preview_only = 打开（只写 temp）
 文件名中的 `<>:"/\|?*` 与控制字符会替换为 `_`；`%batch_num%`、`%year%`、`%month%`、`%day%`、`%hour%`、`%minute%`、`%second%`、`%width%`、`%height%` 由 ComfyUI 的保存路径逻辑展开。
 
 编号在保存与仅预览之间共用：同一个名字会扫描 `ComfyUI/output` 与 `ComfyUI/temp` 两边的文件，取最大编号继续递增，不会因为切换 `preview_only` 而重置。
+
+## 默认目录与最近保存路径
+
+- 新节点/新工作流的 `output_folder` 初始值是 `ComfyUI 根目录/Image output eff.`。
+- 拉取节点、打开工作流都不会提前创建该目录；只有实际运行保存（`preview_only` 关闭）时才创建。
+- 每次实际保存后，目录会持久化到 ComfyUI 的 user 配置；重启 ComfyUI 后，新拉取的节点仍会预填上次实际使用的保存目录。
+- `preview_only` 打开时只写 temp，不覆盖“最近保存路径”。
 
 ## 预览
 

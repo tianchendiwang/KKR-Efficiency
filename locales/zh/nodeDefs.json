@@ -2703,7 +2703,7 @@
     }
   },
   "KKRSaveImagePlus": {
-    "display_name": "KKR 图片输出",
+    "display_name": "KKR 图片输出 eff.",
     "description": "保存图像并在节点内预览；可切换仅预览、隐私模式、文件名、时间戳、输出目录与 PNG 元数据。",
     "inputs": {
       "images": {
@@ -2720,7 +2720,7 @@
       },
       "output_folder": {
         "name": "输出文件夹",
-        "tooltip": "留空为 ComfyUI/output；相对路径基于 ComfyUI/output；支持绝对路径、环境变量与 ~。"
+        "tooltip": "保存目录。默认是 ComfyUI 根目录下的 Image output eff.（仅运行保存时创建）；会记住上次实际保存的路径；相对路径基于 ComfyUI/output，也支持绝对路径与环境变量。"
       },
       "preview_only": {
         "name": "仅预览",

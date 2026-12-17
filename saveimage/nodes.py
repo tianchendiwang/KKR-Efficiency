@@ -17,8 +17,11 @@ import folder_paths
 from comfy.cli_args import args
 
 from .folder_utils import (
+    default_output_dir,
+    get_recent_output_dir,
     is_inside,
     open_folder,
+    remember_recent_output_dir,
     relative_subfolder,
     remember_last_folder,
     resolve_output_dir,
@@ -26,7 +29,7 @@ from .folder_utils import (
 
 
 NODE_ID = "KKRSaveImagePlus"
-DISPLAY_NAME = "KKR 图片输出"
+DISPLAY_NAME = "KKR 图片输出 eff."
 CATEGORY = "KKR efficiency/图像"
 
 _INVALID_NAME_CHARS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
@@ -127,6 +130,7 @@ class SaveImagePlus:
 
     @classmethod
     def INPUT_TYPES(cls):
+        default_folder = get_recent_output_dir() or default_output_dir()
         return {
             "required": {
                 "images": ("IMAGE", {"tooltip": "要保存或预览的图像批次。"}),
@@ -140,9 +144,9 @@ class SaveImagePlus:
                     "tooltip": "时间戳放在名字与编号之间：不添加 / 年月日（YYYYMMDD）/ 日时分（DDHHMM）。",
                 }),
                 "output_folder": ("STRING", {
-                    "default": "",
+                    "default": default_folder,
                     "multiline": False,
-                    "tooltip": "保存目录。留空为 ComfyUI/output；相对路径基于 ComfyUI/output；支持绝对路径与环境变量。",
+                    "tooltip": "保存目录。默认是 ComfyUI 根目录下的 Image output eff.（仅运行保存时创建）；会记住上次实际保存的路径；相对路径基于 ComfyUI/output，也支持绝对路径与环境变量。",
                 }),
                 "preview_only": ("BOOLEAN", {
                     "default": False,
@@ -258,6 +262,7 @@ class SaveImagePlus:
             counter=counter,
         )
 
+        remember_recent_output_dir(target_dir)
         remember_last_folder(unique_id, target_dir)
         if auto_open_folder and not privacy:
             try:

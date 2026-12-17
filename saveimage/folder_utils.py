@@ -1,5 +1,6 @@
 """输出目录解析、最近保存目录记录，以及本地打开资源管理器。"""
 
+import json
 import os
 import subprocess
 import sys
@@ -8,12 +9,55 @@ import folder_paths
 
 
 _LAST_FOLDER = {}
+_RECENT_FOLDER = None
+_RECENT_LOADED = False
+
+
+def default_output_dir():
+    """默认输出路径：ComfyUI 根目录下的 Image output eff.（不创建目录）。"""
+    return os.path.abspath(os.path.join(folder_paths.base_path, "Image output eff."))
+
+
+def _recent_file():
+    return os.path.join(folder_paths.get_user_directory(), "kkr_saveimage_last_folder.json")
+
+
+def get_recent_output_dir():
+    """读取最近一次实际保存使用的 output_folder（跨重启、跨节点）。"""
+    global _RECENT_FOLDER, _RECENT_LOADED
+    if not _RECENT_LOADED:
+        _RECENT_LOADED = True
+        try:
+            with open(_recent_file(), "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+            value = data.get("output_folder") if isinstance(data, dict) else None
+            if isinstance(value, str) and value.strip() and os.path.isabs(value):
+                _RECENT_FOLDER = os.path.abspath(value)
+        except (OSError, ValueError, TypeError):
+            _RECENT_FOLDER = None
+    return _RECENT_FOLDER
+
+
+def remember_recent_output_dir(folder):
+    """记住最近实际保存的目录；只写 user 配置，不提前创建目标目录。"""
+    global _RECENT_FOLDER, _RECENT_LOADED
+    path = os.path.abspath(folder)
+    _RECENT_FOLDER = path
+    _RECENT_LOADED = True
+    try:
+        target = _recent_file()
+        tmp = target + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump({"output_folder": path}, handle, ensure_ascii=False, indent=2)
+        os.replace(tmp, target)
+    except OSError:
+        pass
 
 
 def resolve_output_dir(raw):
     raw = (raw or "").strip().strip('"').strip("'")
     if not raw:
-        return folder_paths.get_output_directory()
+        return default_output_dir()
     raw = os.path.expandvars(os.path.expanduser(raw))
     if not os.path.isabs(raw):
         raw = os.path.join(folder_paths.get_output_directory(), raw)
@@ -75,7 +119,6 @@ def resolve_request_folder(node_id, raw_folder, preview_only):
 
     path = resolve_output_dir(raw_folder)
     if is_inside(folder_paths.get_output_directory(), path):
-        os.makedirs(path, exist_ok=True)
         return path
     if os.path.isdir(path):
         return path

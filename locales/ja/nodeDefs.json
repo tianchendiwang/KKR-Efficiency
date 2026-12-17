@@ -2672,7 +2672,7 @@
     }
   },
   "KKRSaveImagePlus": {
-    "display_name": "KKR Image Output",
+    "display_name": "KKR Image Output eff.",
     "description": "Save images and preview them in the node; toggle preview-only mode, privacy, filename, timestamp, output folder, and PNG metadata.",
     "inputs": {
       "images": {
@@ -2685,7 +2685,8 @@
         "name": "タイムスタンプモード"
       },
       "output_folder": {
-        "name": "出力フォルダー"
+        "name": "出力フォルダー",
+        "tooltip": "出力フォルダー。既定は ComfyUI ルートの Image output eff.（保存実行時のみ作成）；最後に実際に保存したパスを記憶します。相対パスは ComfyUI/output 基準、絶対パスと環境変数も使用可能。"
       },
       "preview_only": {
         "name": "プレビューのみ"

@@ -2672,7 +2672,7 @@
     }
   },
   "KKRSaveImagePlus": {
-    "display_name": "KKR Image Output",
+    "display_name": "KKR Image Output eff.",
     "description": "Save images and preview them in the node; toggle preview-only mode, privacy, filename, timestamp, output folder, and PNG metadata.",
     "inputs": {
       "images": {
@@ -2685,7 +2685,8 @@
         "name": "타임스탬프 모드"
       },
       "output_folder": {
-        "name": "출력 폴더"
+        "name": "출력 폴더",
+        "tooltip": "출력 폴더. 기본값은 ComfyUI 루트의 Image output eff.(실제 저장 시에만 생성)이며, 마지막으로 실제 저장한 경로를 기억합니다. 상대 경로는 ComfyUI/output 기준, 절대 경로와 환경 변수도 지원합니다."
       },
       "preview_only": {
         "name": "미리보기만"
