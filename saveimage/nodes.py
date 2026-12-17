@@ -97,7 +97,15 @@ def _max_counter(directory, prefix):
 
 def _shared_counter(code, target_dir):
     temp_dir = folder_paths.get_temp_directory()
-    return max(_max_counter(target_dir, code), _max_counter(temp_dir, f"temp_{code}"))
+    # 预览模式下预览文件先写到 temp；用户点预览的保存按钮后，浏览器会把
+    # temp_<name>_xxxxx_.png 下载到浏览器保存目录。若该目录恰好等于
+    # output_folder，下一次预览必须避开这个已存在的 temp_ 文件，否则浏览器
+    # 会对同名文件追加 "(1)"。
+    return max(
+        _max_counter(target_dir, code),
+        _max_counter(target_dir, f"temp_{code}"),
+        _max_counter(temp_dir, f"temp_{code}"),
+    )
 
 
 def _build_metadata(prompt, extra_pnginfo, enabled):
